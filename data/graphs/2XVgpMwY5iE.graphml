@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d11" for="edge" attr.name="type" attr.type="string" />
+  <key id="d10" for="edge" attr.name="seq" attr.type="string" />
+  <key id="d9" for="edge" attr.name="notes" attr.type="string" />
+  <key id="d8" for="edge" attr.name="flow_id" attr.type="long" />
+  <key id="d7" for="node" attr.name="notes" attr.type="string" />
+  <key id="d6" for="node" attr.name="service" attr.type="string" />
+  <key id="d5" for="node" attr.name="name" attr.type="string" />
+  <key id="d4" for="graph" attr.name="graph_usable" attr.type="boolean" />
+  <key id="d3" for="graph" attr.name="categories" attr.type="string" />
+  <key id="d2" for="graph" attr.name="notes" attr.type="string" />
+  <key id="d1" for="graph" attr.name="link" attr.type="string" />
+  <key id="d0" for="graph" attr.name="name" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="0">
+      <data key="d5">Hospital</data>
+      <data key="d6">UserConsumerHospital</data>
+      <data key="d7">Client hospital providing medical imaging data</data>
+    </node>
+    <node id="1">
+      <data key="d5">Pathologist</data>
+      <data key="d6">UserCompanyDomainExpert</data>
+      <data key="d7">Medical expert who annotates images and validates trained models</data>
+    </node>
+    <node id="2">
+      <data key="d5">S3 (Input Data)</data>
+      <data key="d6">S3</data>
+      <data key="d7">Stores around 5TB of input medical image data per project</data>
+    </node>
+    <node id="3">
+      <data key="d5">EKS</data>
+      <data key="d6">EKS</data>
+      <data key="d7">Kubernetes cluster hosting the labeling application and running inference</data>
+    </node>
+    <node id="4">
+      <data key="d5">SAGEMAKER</data>
+      <data key="d6">SageMaker</data>
+      <data key="d7">Trains machine learning models in Docker containers</data>
+    </node>
+    <node id="5">
+      <data key="d5">S3 (Model Storage)</data>
+      <data key="d6">S3</data>
+      <data key="d7">Stores trained model artifacts</data>
+    </node>
+    <node id="6">
+      <data key="d5">FSx</data>
+      <data key="d6">FSX</data>
+      <data key="d7">High performance file system for SageMaker training I/O</data>
+    </node>
+    <node id="7">
+      <data key="d5">IAM</data>
+      <data key="d6">IAM</data>
+      <data key="d7">Provides data security, access control, and compliance governance</data>
+    </node>
+    <edge source="0" target="2" id="0">
+      <data key="d8">0</data>
+      <data key="d9">Hospital uploads medical images into S3 input bucket</data>
+      <data key="d10">0</data>
+      <data key="d11">data</data>
+    </edge>
+    <edge source="0" target="3" id="0">
+      <data key="d8">0</data>
+      <data key="d9">Hospital connects to the platform on EKS</data>
+      <data key="d10">2</data>
+      <data key="d11">control</data>
+    </edge>
+    <edge source="1" target="3" id="0">
+      <data key="d8">0</data>
+      <data key="d9">Pathologist accesses labeling application hosted on EKS</data>
+      <data key="d10">1</data>
+      <data key="d11">control</data>
+    </edge>
+    <edge source="2" target="3" id="0">
+      <data key="d8">0</data>
+      <data key="d9">Images are retrieved from S3 into EKS for labeling</data>
+      <data key="d10">3</data>
+      <data key="d11">data</data>
+    </edge>
+    <edge source="2" target="4" id="0">
+      <data key="d8">1</data>
+      <data key="d9">Annotated data is fed into SageMaker for model training</data>
+      <data key="d10">0</data>
+      <data key="d11">data</data>
+    </edge>
+    <edge source="3" target="4" id="0">
+      <data key="d8">1</data>
+      <data key="d9">EKS triggers or manages training pipeline jobs in SageMaker</data>
+      <data key="d10">1</data>
+      <data key="d11">control</data>
+    </edge>
+    <edge source="4" target="6" id="0">
+      <data key="d8">1</data>
+      <data key="d9">SageMaker integrates with FSx for fast training I/O</data>
+      <data key="d10">2</data>
+      <data key="d11">meta</data>
+    </edge>
+    <edge source="4" target="7" id="0">
+      <data key="d8">1</data>
+      <data key="d9">SageMaker utilizes IAM roles for access control and compliance</data>
+      <data key="d10">3</data>
+      <data key="d11">meta</data>
+    </edge>
+    <edge source="4" target="5" id="0">
+      <data key="d8">2</data>
+      <data key="d9">SageMaker exports trained model artifacts to model S3 bucket</data>
+      <data key="d10">0</data>
+      <data key="d11">data</data>
+    </edge>
+    <edge source="5" target="3" id="0">
+      <data key="d8">2</data>
+      <data key="d9">Model artifacts are exported back into EKS for inference and validation</data>
+      <data key="d10">1</data>
+      <data key="d11">data</data>
+    </edge>
+    <data key="d0">Kinai Medical Image Machine Learning Architecture</data>
+    <data key="d1">https://www.youtube.com/watch?v=2XVgpMwY5iE</data>
+    <data key="d2">Architecture for medical image labeling and model training utilizing EKS, SageMaker, FSx, and S3 with HDS compliance.</data>
+    <data key="d3">Healthcare ML AI Infrastructure</data>
+    <data key="d4">True</data>
+  </graph>
+</graphml>

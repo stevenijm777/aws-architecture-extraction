@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d11" for="edge" attr.name="type" attr.type="string" />
+  <key id="d10" for="edge" attr.name="seq" attr.type="string" />
+  <key id="d9" for="edge" attr.name="notes" attr.type="string" />
+  <key id="d8" for="edge" attr.name="flow_id" attr.type="long" />
+  <key id="d7" for="node" attr.name="notes" attr.type="string" />
+  <key id="d6" for="node" attr.name="service" attr.type="string" />
+  <key id="d5" for="node" attr.name="name" attr.type="string" />
+  <key id="d4" for="graph" attr.name="graph_usable" attr.type="boolean" />
+  <key id="d3" for="graph" attr.name="categories" attr.type="string" />
+  <key id="d2" for="graph" attr.name="notes" attr.type="string" />
+  <key id="d1" for="graph" attr.name="link" attr.type="string" />
+  <key id="d0" for="graph" attr.name="name" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="0">
+      <data key="d5">Users</data>
+      <data key="d6">UserCompanyAnalyst</data>
+      <data key="d7">Data scientists and analysts accessing the Real World Evidence analytics platform.</data>
+    </node>
+    <node id="1">
+      <data key="d5">CloudFront</data>
+      <data key="d6">CloudFront</data>
+      <data key="d7">CloudFront CDN distribution holding the SSL certificate and reducing portal serving costs.</data>
+    </node>
+    <node id="2">
+      <data key="d5">Sanofi SSO</data>
+      <data key="d6">ThirdParty</data>
+      <data key="d7">Corporate identity provider integrated for single sign-on.</data>
+    </node>
+    <node id="3">
+      <data key="d5">Cognito</data>
+      <data key="d6">Cognito</data>
+      <data key="d7">Handles user identity federation and authentication with Sanofi SSO.</data>
+    </node>
+    <node id="4">
+      <data key="d5">S3 Portal Bucket</data>
+      <data key="d6">S3</data>
+      <data key="d7">Static website hosting bucket serving as the user entry portal.</data>
+    </node>
+    <node id="5">
+      <data key="d5">API Gateway</data>
+      <data key="d6">ApiGateway</data>
+      <data key="d7">API management layer handling dynamic portal requests and user tracking.</data>
+    </node>
+    <node id="6">
+      <data key="d5">DynamoDB</data>
+      <data key="d6">DynamoDB</data>
+      <data key="d7">Stores user metadata and audit logs for all actions performed on the portal.</data>
+    </node>
+    <node id="7">
+      <data key="d5">Service Catalog</data>
+      <data key="d6">ServiceCatalog</data>
+      <data key="d7">Deploys standardized data science products using CloudFormation.</data>
+    </node>
+    <node id="8">
+      <data key="d5">Lambda</data>
+      <data key="d6">Lambda</data>
+      <data key="d7">Serverless orchestration functions invoking Translate and Comprehend Medical SDKs.</data>
+    </node>
+    <node id="9">
+      <data key="d5">R Studio</data>
+      <data key="d6">EC2</data>
+      <data key="d7">Dedicated compute instances provisioned for R Studio data analysis.</data>
+    </node>
+    <node id="10">
+      <data key="d5">SageMaker</data>
+      <data key="d6">SageMaker</data>
+      <data key="d7">SageMaker Notebook instances provisioned with 100GB encrypted disks per user.</data>
+    </node>
+    <node id="11">
+      <data key="d5">Translate</data>
+      <data key="d6">Translate</data>
+      <data key="d7">Performs bulk automated translation of raw data files.</data>
+    </node>
+    <node id="12">
+      <data key="d5">Comprehend Medical</data>
+      <data key="d6">Comprehend</data>
+      <data key="d7">Identifies medical entities and sensitive medical metadata in raw files.</data>
+    </node>
+    <node id="13">
+      <data key="d5">Data Lake</data>
+      <data key="d6">S3</data>
+      <data key="d7">Central data lake with user home buckets enforcing strict data segregation.</data>
+    </node>
+    <edge source="0" target="1" id="0">
+      <data key="d8">0</data>
+      <data key="d9">Users connect to the static web portal via CloudFront.</data>
+      <data key="d10">0</data>
+      <data key="d11">data</data>
+    </edge>
+    <edge source="1" target="4" id="0">
+      <data key="d8">0</data>
+      <data key="d9">CloudFront serves portal content stored in the static S3 bucket.</data>
+      <data key="d10">1</data>
+      <data key="d11">data</data>
+    </edge>
+    <edge source="2" target="3" id="0">
+      <data key="d8">0</data>
+      <data key="d9">Sanofi SSO federates user authentication with Cognito.</data>
+      <data key="d10">2</data>
+      <data key="d11">control</data>
+    </edge>
+    <edge source="3" target="4" id="0">
+      <data key="d8">0</data>
+      <data key="d9">Cognito authenticates user sessions for portal access.</data>
+      <data key="d10">3</data>
+      <data key="d11">control</data>
+    </edge>
+    <edge source="4" target="5" id="0">
+      <data key="d8">1</data>
+      <data key="d9">Portal routes dynamic operations to API Gateway.</data>
+      <data key="d10">0</data>
+      <data key="d11">data</data>
+    </edge>
+    <edge source="4" target="7" id="0">
+      <data key="d8">2</data>
+      <data key="d9">Users request creation of analytics environments through Service Catalog.</data>
+      <data key="d10">0</data>
+      <data key="d11">control</data>
+    </edge>
+    <edge source="4" target="8" id="0">
+      <data key="d8">3</data>
+      <data key="d9">Portal triggers Lambda functions to perform NLP data processing.</data>
+      <data key="d10">0</data>
+      <data key="d11">control</data>
+    </edge>
+    <edge source="5" target="6" id="0">
+      <data key="d8">1</data>
+      <data key="d9">API Gateway records user actions and metadata in DynamoDB for traceability.</data>
+      <data key="d10">1</data>
+      <data key="d11">data</data>
+    </edge>
+    <edge source="7" target="9" id="0">
+      <data key="d8">2</data>
+      <data key="d9">Service Catalog provisions R Studio compute instances.</data>
+      <data key="d10">1</data>
+      <data key="d11">control</data>
+    </edge>
+    <edge source="7" target="10" id="0">
+      <data key="d8">2</data>
+      <data key="d9">Service Catalog provisions SageMaker Notebooks with encrypted disks.</data>
+      <data key="d10">1'</data>
+      <data key="d11">control</data>
+    </edge>
+    <edge source="8" target="11" id="0">
+      <data key="d8">3</data>
+      <data key="d9">Lambda uses the Translate SDK for automated document translation.</data>
+      <data key="d10">1</data>
+      <data key="d11">data</data>
+    </edge>
+    <edge source="8" target="12" id="0">
+      <data key="d8">3</data>
+      <data key="d9">Lambda uses the Comprehend Medical SDK to identify medical entities.</data>
+      <data key="d10">1'</data>
+      <data key="d11">data</data>
+    </edge>
+    <data key="d0">Sanofi Real World Evidence Analytics Platform</data>
+    <data key="d1">https://www.youtube.com/watch?v=2L0m28ZLmtE</data>
+    <data key="d2">Sanofi built a secure analytics portal on AWS using S3 static hosting, CloudFront, Cognito federated with corporate SSO, API Gateway, DynamoDB for audit tracing, Service Catalog for provisioning R Studio and SageMaker environments, and Lambda with Translate and Comprehend Medical for NLP processing.</data>
+    <data key="d3">Healthcare &amp; Life Sciences</data>
+    <data key="d4">True</data>
+  </graph>
+</graphml>
