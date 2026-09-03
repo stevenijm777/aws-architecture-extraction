@@ -107,9 +107,8 @@ las aristas vive en ese canal verbal y no en el dibujo — algo que los propios 
 del dataset documentan al definir que *"cuando la descripción verbal no coincide con lo
 que dibujaron, consideramos la descripción verbal como la referencia"*.
 
-→ [`notebooks/15_techo_de_la_pizarra.ipynb`](notebooks/15_techo_de_la_pizarra.ipynb)
-
 → [`notebooks/06_rq3_oraculos.ipynb`](notebooks/06_rq3_oraculos.ipynb) ·
+[`notebooks/15_techo_de_la_pizarra.ipynb`](notebooks/15_techo_de_la_pizarra.ipynb) ·
 [`results/rq3_oraculos.json`](results/rq3_oraculos.json)
 
 *Limitación declarada: el brazo A tiene una sola corrida contra 4 y 2 de los otros. La
@@ -119,15 +118,46 @@ afirmación es "no distinguible del ruido", que es más débil que "igual".*
 
 ## Reproducir
 
+**Toda cifra del artículo sale de los quince notebooks de `notebooks/`, y ninguno gasta
+llamadas a la API**: leen los resultados ya guardados en `results/` y los grafos de
+`data/`. Regenerar esos resultados sí requiere una clave, y no hace falta para verificar
+nada.
+
 ```bash
-bash data/fetch_cloudscape.sh          # el ground truth no se redistribuye (ver data/README.md)
-python scripts/ablation/measure_noise_floor.py       # piso de ruido — cero llamadas a la API
-python scripts/ablation/build_evidence_tables.py     # las dos tablas de evidencia
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+bash data/fetch_cloudscape.sh     # el ground truth no se redistribuye (ver data/README.md)
+jupyter lab notebooks/
+```
+
+Los notebooks se pueden correr en cualquier orden salvo uno: **el 01 antes que el 02**,
+porque el 02 consume los umbrales que el 01 exporta. Esa separación es deliberada —el
+piso de ruido se fija sin mirar las hipótesis que después se evalúan contra él—.
+
+Varios traen **compuertas**: recalculan una cifra publicada desde los datos crudos y
+fallan si no coincide. Si alguien regenera los grafos y cambian, el notebook se detiene
+en vez de reportar números viejos.
+
+| notebook | qué establece |
+|---|---|
+| `01_calibracion_ruido` | σ_d y el MDE — **la fuente del 6.43 / 3.29** |
+| `02_evidencia_ablacion` | las 55 comparaciones y sus tamaños de efecto |
+| `03_evaluacion_metricas` | cómo se puntúa: del JSON al grafo, y de ahí a F1 |
+| `05_rq1_desempeno` | la asimetría servicios/topología sobre los 321 |
+| `06_rq3_oraculos` | los tres brazos |
+| `15_techo_de_la_pizarra` | el techo de la fuente, el IC de σ_d, qué etapa mide el piso |
+
+Hay además tres scripts que regeneran artefactos concretos sin abrir un notebook:
+
+```bash
+python scripts/ablation/build_evidence_tables.py     # las dos tablas de evidence/
 python scripts/ablation/evaluate_permissive_panel.py # protocolo permisivo vs estricto
 ```
 
-Ninguno de esos tres gasta llamadas a la API: todos leen los resultados ya guardados en
-`results/`.
+> ⚠️ `scripts/ablation/measure_noise_floor.py` **está deprecado** y se conserva solo como
+> registro. Usa pares del panel de 14 y produce `results/noise_floor.json` con σ_d = 8.76,
+> que **no es la cifra del artículo**. El piso vigente es
+> `results/piso_ruido_panel30.json`, que genera el notebook 01.
 
 Para la actualización del análisis de Santillán y Abad hace falta su entorno con
 versiones fijadas (`scripts/santillan_abad/requirements.txt`), porque su notebook está
@@ -234,12 +264,12 @@ Es la fuente de dos limitaciones que el trabajo declara:
 ## Estructura
 
 ```
+notebooks/  los quince notebooks que producen cada cifra del artículo
 data/       grafos generados, world models transcritos a mano, y cómo bajar el GT
 prompts/    los prompts de las dos etapas, con SHA-256 de cada uno
 results/    corridas de evaluación, ablación, piso de ruido
 scripts/    evaluación, ablación, y la actualización de Santillán y Abad
 evidence/   las tablas del artículo, regenerables desde results/
-docs/       informes
 ```
 
 ## Créditos
