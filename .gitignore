@@ -216,3 +216,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ── Específico de este proyecto ──
+# El ground truth de Cloudscape no se redistribuye (ver data/README.md): se baja
+# con data/fetch_cloudscape.sh. Se ignora el contenido pero se conserva la carpeta.
+data/cloudscape_gt/*
+!data/cloudscape_gt/.gitkeep
+
+# material de trabajo: no se publica
+_docs_privado/
+notebooks_estudio/
+.venv/
+**/__pycache__/
+data/external/

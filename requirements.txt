@@ -1,0 +1,47 @@
+# Dependencias para reproducir las cifras del artículo.
+#
+# Los quince notebooks de `notebooks/` corren enteros con esto y **sin clave de API**:
+# leen los resultados ya guardados en `results/` y los grafos de `data/`. Regenerar esos
+# resultados sí requiere una clave, y no hace falta para verificar ninguna cifra.
+#
+#     python -m venv .venv && . .venv/bin/activate
+#     pip install -r requirements.txt
+#     bash data/fetch_cloudscape.sh          # el ground truth no se redistribuye
+#     jupyter lab notebooks/
+#
+# Las versiones van con límite superior de major porque el proyecto se verificó contra
+# esas ramas; matplotlib y pandas rompieron APIs entre majors durante el desarrollo.
+
+numpy>=1.26,<3
+pandas>=2.1,<4
+matplotlib>=3.8,<4
+networkx>=3.1,<4
+rich>=13,<16
+
+# Para ejecutar los notebooks
+jupyter>=1.0
+nbconvert>=7.0
+ipykernel>=6.0
+
+# Solo el notebook 09 (selección de pizarra): analiza fotogramas.
+# Los otros catorce no lo necesitan.
+opencv-python>=4.8,<5
+Pillow>=10,<14
+
+# --------------------------------------------------------------------------
+# NO se listan acá, a propósito:
+#
+#   google-genai   solo lo usa el pipeline de extracción, que no viaja en este
+#                  repositorio y consume cuota de API.
+#   pydantic       ídem: define el esquema de salida del modelo.
+#   scipy          no se usa. Las pruebas estadísticas —signos, Wilcoxon, bootstrap
+#                  y Â₁₂ de Vargha-Delaney— están implementadas a mano en
+#                  `scripts/utils/effect_size.py` y en los notebooks, con sus
+#                  comprobaciones. Así el resultado no depende de la versión de
+#                  una biblioteca externa.
+#
+# El análisis de Santillán y Abad (notebooks 10 y 14) necesita además su propio
+# entorno con versiones fijadas: ver `scripts/santillan_abad/requirements.txt`.
+# Se corre aparte porque su notebook está escrito para APIs que las versiones
+# nuevas de matplotlib y pandas ya quitaron, y fijarlas es lo que permite
+# ejecutar su código sin modificarlo.

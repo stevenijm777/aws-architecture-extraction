@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Si usás este trabajo, citá el artículo y el dataset Cloudscape en el que se apoya."
+title: "Extracción automática de arquitecturas cloud desde video"
+# ANONIMIZADO para revisión doble ciego. Restaurar antes de camera-ready.
+authors:
+  - name: "Anonymous Author(s)"
+# repository-code: se restaura en la versión final
+license: MIT
+references:
+  - type: conference-paper
+    title: "Cloudscape: A Study of Storage Services in Modern Cloud Architectures"
+    year: 2025
+    collection-title: "23rd USENIX Conference on File and Storage Technologies (FAST '25)"
+    authors:
+      - family-names: "Satija"
+        given-names: "Sambhav"
+      - family-names: "Ye"
+        given-names: "Chenhao"
+      - family-names: "Kosgi"
+        given-names: "Ranjitha"
+      - family-names: "Jain"
+        given-names: "Aditya"
+      - family-names: "Kankaria"
+        given-names: "Romit"
+      - family-names: "Chen"
+        given-names: "Yiwei"
+      - family-names: "Arpaci-Dusseau"
+        given-names: "Andrea C."
+      - family-names: "Arpaci-Dusseau"
+        given-names: "Remzi H."
+      - family-names: "Srinivasan"
+        given-names: "Kiran"
+  - type: conference-paper
+    title: "An Analysis of HPC and Edge Architectures in the Cloud"
+    year: 2025
+    collection-title: "IEEE International Conference on Cloud Engineering (IC2E)"
+    doi: "10.1109/IC2E65552.2025.00043"
+    authors:
+      - family-names: "Santillán"
+        given-names: "Steven"
+      - family-names: "Abad"
+        given-names: "Cristina L."
