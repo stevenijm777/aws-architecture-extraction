@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "S3 icon located at top-left of the whiteboard labeled S3."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "queue",
+      "rationale": "SQS icon located at top-center of the whiteboard labeled SQS."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda 1",
+      "type": "compute",
+      "rationale": "First Lambda icon located below SQS labeled LAMBDA."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "DynamoDB icon located below the first Lambda icon labeled DYNAMODB."
+    },
+    {
+      "service": "S3",
+      "name": "Data Lake",
+      "type": "storage",
+      "rationale": "Data Lake S3 icon located to the right of the first Lambda labeled DATA LAKE."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda 2",
+      "type": "compute",
+      "rationale": "Second Lambda icon located below Data Lake labeled LAMBDA."
+    },
+    {
+      "service": "RedShift",
+      "name": "Redshift",
+      "type": "database",
+      "rationale": "Redshift icon located to the right of Lambda 2 labeled REDSHIFT."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "OnPrem",
+      "type": "on-premises",
+      "rationale": "On-premises building visual located at bottom-left labeled ONPREM."
+    },
+    {
+      "service": "VPN",
+      "name": "VPN",
+      "type": "network",
+      "rationale": "VPN icon located at bottom center enclosed in dashed line labeled VPN."
+    },
+    {
+      "service": "DMS",
+      "name": "DMS",
+      "type": "database",
+      "rationale": "DMS icon located next to VPN inside the bottom region labeled DMS."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3",
+      "target_label": "SQS",
+      "arrow_direction": "right",
+      "description": "Green arrow connecting S3 bucket to SQS queue."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Lambda 1",
+      "arrow_direction": "down",
+      "description": "Green arrow pointing from SQS to the upper Lambda function."
+    },
+    {
+      "source_label": "Lambda 1",
+      "target_label": "DynamoDB",
+      "arrow_direction": "down",
+      "description": "Green arrow pointing from upper Lambda down to DynamoDB."
+    },
+    {
+      "source_label": "Lambda 1",
+      "target_label": "Data Lake",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from upper Lambda right to Data Lake."
+    },
+    {
+      "source_label": "Data Lake",
+      "target_label": "Lambda 2",
+      "arrow_direction": "down",
+      "description": "Green arrow pointing from Data Lake down to lower Lambda function."
+    },
+    {
+      "source_label": "DynamoDB",
+      "target_label": "Lambda 2",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from DynamoDB to lower Lambda function."
+    },
+    {
+      "source_label": "Lambda 2",
+      "target_label": "Redshift",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from lower Lambda to Redshift."
+    },
+    {
+      "source_label": "OnPrem",
+      "target_label": "VPN",
+      "arrow_direction": "right",
+      "description": "Green arrow from on-premises datacenter entering VPN."
+    },
+    {
+      "source_label": "VPN",
+      "target_label": "DMS",
+      "arrow_direction": "right",
+      "description": "Green arrow from VPN connection to DMS instance."
+    },
+    {
+      "source_label": "DMS",
+      "target_label": "Redshift",
+      "arrow_direction": "up-right",
+      "description": "Green arrow from DMS up-right into Redshift cluster."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "Data Lake",
+      "arrow_direction": "up",
+      "description": "Green curved arrow from top of Redshift pointing up to Data Lake."
+    }
+  ]
+}

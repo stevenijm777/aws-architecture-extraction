@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWeb",
+      "name": "User",
+      "type": "actor",
+      "rationale": "User icon labeled 'USER' representing a web consumer accessing the application."
+    },
+    {
+      "service": "Route53",
+      "name": "Route 53",
+      "type": "cloud service",
+      "rationale": "AWS Route 53 icon labeled 'ROUTE 53' for DNS routing."
+    },
+    {
+      "service": "ALB",
+      "name": "ALB",
+      "type": "cloud service",
+      "rationale": "AWS Application Load Balancer icon labeled 'ALB' for distributing incoming traffic."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "cloud service",
+      "rationale": "AWS Elastic Kubernetes Service icon labeled 'EKS' for container orchestration."
+    },
+    {
+      "service": "SNS",
+      "name": "SNS",
+      "type": "cloud service",
+      "rationale": "AWS Simple Notification Service icon labeled 'SNS' for pub/sub messaging."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "cloud service",
+      "rationale": "AWS Simple Queue Service icon labeled 'SQS' for message queuing."
+    },
+    {
+      "service": "EC2",
+      "name": "Spot",
+      "type": "cloud service",
+      "rationale": "AWS EC2 Spot Instances icon labeled 'SPOT' providing compute capacity."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User",
+      "target_label": "Route 53",
+      "arrow_direction": "directed",
+      "description": "Arrow indicating the user connects to Route 53 via a web URL."
+    },
+    {
+      "source_label": "Route 53",
+      "target_label": "ALB",
+      "arrow_direction": "directed",
+      "description": "Arrow from Route 53 to ALB indicating traffic routing."
+    },
+    {
+      "source_label": "ALB",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "Arrow from ALB to EKS indicating load balancing to the Kubernetes cluster."
+    },
+    {
+      "source_label": "ALB",
+      "target_label": "Spot",
+      "arrow_direction": "directed",
+      "description": "Arrow from ALB to the logical microservices group associated with EC2 Spot instances."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "SNS",
+      "arrow_direction": "directed",
+      "description": "Arrow from EKS to SNS indicating the cluster sends notifications."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "Spot",
+      "arrow_direction": "directed",
+      "description": "Arrow from EKS to Spot indicating EKS manages the Spot instances."
+    },
+    {
+      "source_label": "SNS",
+      "target_label": "SQS",
+      "arrow_direction": "directed",
+      "description": "Arrow from SNS to SQS indicating messages are published to the queue."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Spot",
+      "arrow_direction": "directed",
+      "description": "Arrow from SQS to the logical microservices group associated with EC2 Spot instances, indicating message consumption."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerMobile",
+      "name": "IOS",
+      "type": "actor",
+      "rationale": "Client mobile application running on iOS"
+    },
+    {
+      "service": "UserConsumerMobile",
+      "name": "ANDROID",
+      "type": "actor",
+      "rationale": "Client mobile application running on Android"
+    },
+    {
+      "service": "EKS",
+      "name": "GW",
+      "type": "gateway",
+      "rationale": "EKS Gateway service drawn inside the main EKS cluster container"
+    },
+    {
+      "service": "EKS",
+      "name": "MEDIA",
+      "type": "microservice",
+      "rationale": "Media delivery microservice drawn inside the EKS cluster container with Kubernetes icon"
+    },
+    {
+      "service": "EKS",
+      "name": "MCS",
+      "type": "microservice",
+      "rationale": "Messaging microservice (MCS) drawn inside the EKS cluster container with Kubernetes icon"
+    },
+    {
+      "service": "EKS",
+      "name": "FRIEND GRAPH",
+      "type": "microservice",
+      "rationale": "Friend Graph microservice drawn inside the EKS cluster container with Kubernetes icon"
+    },
+    {
+      "service": "EKS",
+      "name": "SNAP DB",
+      "type": "microservice",
+      "rationale": "Snap DB microservice/abstraction layer drawn inside the EKS cluster container with Kubernetes icon"
+    },
+    {
+      "service": "CloudFront",
+      "name": "CLOUDFRONT",
+      "type": "cdn",
+      "rationale": "CloudFront CDN service icon on the left"
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Amazon S3 bucket icon on the bottom left"
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ELASTICACHE",
+      "type": "cache",
+      "rationale": "Amazon ElastiCache icon on the right"
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DYNAMODB",
+      "type": "database",
+      "rationale": "Amazon DynamoDB icon on the bottom center"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "IOS",
+      "target_label": "GW",
+      "arrow_direction": "pointing_to_target",
+      "description": "iOS app connects to EKS Gateway"
+    },
+    {
+      "source_label": "GW",
+      "target_label": "MEDIA",
+      "arrow_direction": "pointing_to_target",
+      "description": "Gateway routes requests to Media service"
+    },
+    {
+      "source_label": "GW",
+      "target_label": "MCS",
+      "arrow_direction": "pointing_to_target",
+      "description": "Gateway routes requests to Messaging service (MCS)"
+    },
+    {
+      "source_label": "MEDIA",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "pointing_to_target",
+      "description": "Media service sends media to CloudFront"
+    },
+    {
+      "source_label": "CLOUDFRONT",
+      "target_label": "S3",
+      "arrow_direction": "pointing_to_target",
+      "description": "CloudFront persists and retrieves media from S3"
+    },
+    {
+      "source_label": "MEDIA",
+      "target_label": "FRIEND GRAPH",
+      "arrow_direction": "pointing_to_target",
+      "description": "Media service interacts with Friend Graph service"
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "ANDROID",
+      "arrow_direction": "pointing_to_target",
+      "description": "Messaging service pushes notifications/messages to Android client"
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "ELASTICACHE",
+      "arrow_direction": "pointing_to_target",
+      "description": "Messaging service looks up persistent connection details in ElastiCache"
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "SNAP DB",
+      "arrow_direction": "pointing_to_target",
+      "description": "Messaging service interacts with Snap DB abstraction layer"
+    },
+    {
+      "source_label": "SNAP DB",
+      "target_label": "DYNAMODB",
+      "arrow_direction": "pointing_to_target",
+      "description": "Snap DB layer persists metadata down to DynamoDB"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Developer",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Icon of group of people labeled DEVELOPER at bottom-left (left of the dashed vertical divider). Developers create code and push to Git."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Git",
+      "type": "ThirdParty",
+      "rationale": "Cylinder icon labeled GIT, left of the dashed divider. External Git repository with webhooks connected to Lagoon."
+    },
+    {
+      "service": "EKS",
+      "name": "Lagoon EKS",
+      "type": "EKS",
+      "rationale": "Orange EKS icon labeled LAGOON above and EKS below, left of the dashed vertical divider. Lagoon core application delivery platform runs on EKS."
+    },
+    {
+      "service": "EKS",
+      "name": "Hosting Zone EKS",
+      "type": "EKS",
+      "rationale": "Orange EKS icon at top of the right side of the dashed divider (hosting zones). Cluster where developer environments are deployed; sits above EC2 and EC2 Spot."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "EC2 instances icon labeled EC2, right side under hosting EKS. Base workload worker nodes for EKS."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot",
+      "type": "EC2",
+      "rationale": "EC2 Spot icon labeled EC2 SPOT, right side under hosting EKS. Spot worker nodes for dev/non-production workloads."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora R6G",
+      "type": "Aurora",
+      "rationale": "Blue Aurora icon labeled AURORA R6G at bottom row of the right side. Databases provisioned by an operator, on Graviton2 R6G instances."
+    },
+    {
+      "service": "EBS",
+      "name": "EBS GP3",
+      "type": "EBS",
+      "rationale": "Green EBS icon labeled EBS GP3 at bottom row of the right side. Volumes for specialized workloads like databases or search servers."
+    },
+    {
+      "service": "EFS",
+      "name": "EFS",
+      "type": "EFS",
+      "rationale": "Green EFS icon labeled EFS at bottom-right. File storage for normal assets."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Developer",
+      "target_label": "Git",
+      "arrow_direction": "Developer -> Git",
+      "description": "Pink upward arrow from DEVELOPER to GIT: developers push code to Git repositories."
+    },
+    {
+      "source_label": "Git",
+      "target_label": "Lagoon EKS",
+      "arrow_direction": "Git -> Lagoon EKS",
+      "description": "Pink arrow from GIT to LAGOON EKS: webhooks notify Lagoon."
+    },
+    {
+      "source_label": "Lagoon EKS",
+      "target_label": "Hosting Zone EKS",
+      "arrow_direction": "Lagoon EKS -> Hosting Zone EKS",
+      "description": "Pink arrow from LAGOON EKS pointing right to the dashed divider / hosting zone side: Lagoon deploys to the hosting zones' EKS."
+    },
+    {
+      "source_label": "Hosting Zone EKS",
+      "target_label": "EC2",
+      "arrow_direction": "Hosting Zone EKS -> EC2",
+      "description": "Pink arrow down-left from EKS to EC2: base workloads run on EC2 instances."
+    },
+    {
+      "source_label": "Hosting Zone EKS",
+      "target_label": "EC2 Spot",
+      "arrow_direction": "Hosting Zone EKS -> EC2 Spot",
+      "description": "Pink arrow down-right from EKS to EC2 SPOT: non-production workloads on Spot."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Aurora R6G",
+      "arrow_direction": "EC2 -> Aurora R6G",
+      "description": "Pink arrow down-left from EC2 to AURORA R6G: database provisioned for workloads."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "EBS GP3",
+      "arrow_direction": "EC2 Spot -> EBS GP3",
+      "description": "Pink arrow down-left from EC2 SPOT to EBS GP3: block storage volumes."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "EFS",
+      "arrow_direction": "EC2 Spot -> EFS",
+      "description": "Pink arrow down-right from EC2 SPOT to EFS: file storage for assets."
+    }
+  ]
+}

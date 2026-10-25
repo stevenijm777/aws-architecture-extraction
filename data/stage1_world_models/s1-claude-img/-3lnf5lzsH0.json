@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "VPC",
+      "name": "AWS",
+      "type": "AWS",
+      "rationale": "Green cloud-with-lock icon labeled 'AWS' at top-left; represents AWS-side log/event sources feeding Apache Metron. Standalone, not inside any box."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Prem",
+      "type": "ThirdParty",
+      "rationale": "Grey computer icon labeled 'ON-PREM' at left; on-premises log sources feeding Apache Metron. Standalone, outside the dashed box."
+    },
+    {
+      "service": "EC2",
+      "name": "Apache Metron",
+      "type": "AWS",
+      "rationale": "Orange EC2 icon labeled 'APACHE METRON' at top-center; Apache Metron runs on EC2. Outside the Security Data Lake dashed box."
+    },
+    {
+      "service": "EC2",
+      "name": "SOAR",
+      "type": "AWS",
+      "rationale": "Orange EC2 icon labeled 'SOAR' at top-right; security orchestration/automation running on EC2. Standalone."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Alerts",
+      "type": "User",
+      "rationale": "Grey users-group icon labeled 'ALERTS' on the right, between SOAR and WAF; security analysts/teams receiving alerts."
+    },
+    {
+      "service": "EC2",
+      "name": "WAF",
+      "type": "AWS",
+      "rationale": "Orange EC2 icon labeled 'WAF' at bottom-right; drawn with the EC2 icon (WAF appliance on EC2). Standalone, outside the dashed box."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "AWS",
+      "rationale": "Purple EMR icon labeled 'EMR'; drawn INSIDE the yellow dashed box labeled 'Security Data Lake'."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled 'S3'; drawn INSIDE the yellow dashed box labeled 'Security Data Lake'."
+    },
+    {
+      "service": "Athena",
+      "name": "Athena",
+      "type": "AWS",
+      "rationale": "Purple Athena icon labeled 'ATHENA'; drawn INSIDE the yellow dashed box labeled 'Security Data Lake'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "AWS",
+      "target_label": "Apache Metron",
+      "arrow_direction": "AWS -> Apache Metron",
+      "description": "Straight pink arrow from the AWS icon to Apache Metron (log ingestion from AWS)."
+    },
+    {
+      "source_label": "On-Prem",
+      "target_label": "Apache Metron",
+      "arrow_direction": "On-Prem -> Apache Metron",
+      "description": "Curved pink arrow rising from On-Prem up to Apache Metron (on-prem log ingestion)."
+    },
+    {
+      "source_label": "Apache Metron",
+      "target_label": "SOAR",
+      "arrow_direction": "Apache Metron -> SOAR",
+      "description": "Straight pink arrow from Apache Metron to SOAR."
+    },
+    {
+      "source_label": "Apache Metron",
+      "target_label": "EMR",
+      "arrow_direction": "Apache Metron -> EMR",
+      "description": "Curved pink arrow from the left side of Apache Metron going down into the Security Data Lake box, ending at EMR."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "EMR -> S3",
+      "description": "Short pink arrow from EMR down to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Athena",
+      "arrow_direction": "S3 -> Athena",
+      "description": "Short pink arrow from S3 pointing left to Athena."
+    },
+    {
+      "source_label": "Security Data Lake (EMR/S3/Athena)",
+      "target_label": "Apache Metron",
+      "arrow_direction": "Security Data Lake -> Apache Metron",
+      "description": "Curved pink arrow starting at the right edge of the Security Data Lake dashed box and curving up to the right side of Apache Metron (feedback/enrichment)."
+    },
+    {
+      "source_label": "SOAR",
+      "target_label": "Alerts",
+      "arrow_direction": "SOAR -> Alerts",
+      "description": "Short pink arrow from SOAR down to Alerts."
+    },
+    {
+      "source_label": "Alerts",
+      "target_label": "WAF",
+      "arrow_direction": "Alerts -> WAF",
+      "description": "Short pink arrow from Alerts down to WAF."
+    }
+  ]
+}

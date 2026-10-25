@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerSatellite",
+      "name": "Satellite",
+      "type": "User",
+      "rationale": "Satellite icon hand-drawn at top-left, above EC2 Spot; source of data flowing into the EC2 Spot ingest/processing. Not inside any container."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot",
+      "type": "AWS",
+      "rationale": "Orange icon labeled 'EC2 SPOT' at left (669,432). Receives satellite data and writes to S3 and RDS. Not inside any box."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled 'S3' (853,338), annotated with '10yr, ~5 PB, 100GB/day'. Standalone, no container."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "AWS",
+      "rationale": "Blue database icon labeled 'RDS' (853,530). Standalone, no container."
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ElastiCache",
+      "type": "AWS",
+      "rationale": "Blue icon labeled 'ELASTICACHE' at top-right (1089,256). Connected to Fargate. Standalone."
+    },
+    {
+      "service": "Fargate",
+      "name": "AWS Fargate",
+      "type": "AWS",
+      "rationale": "Orange icon labeled 'AWS FARGATE' (1087,428). Central serving layer connected to S3, RDS, ElastiCache and users. Standalone."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "AWS",
+      "rationale": "Orange icon labeled 'LAMBDA' (1084,596). Connected to S3 and RDS; receives requests related to the hand-drawn tile/chart sketch on the right. Standalone."
+    },
+    {
+      "service": "UserConsumerWeb",
+      "name": "Users",
+      "type": "User",
+      "rationale": "White users group icon at right (1266,430), connected to Fargate with a bidirectional arrow. Standalone."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Satellite",
+      "target_label": "EC2 Spot",
+      "arrow_direction": "unidirectional (Satellite -> EC2 Spot)",
+      "description": "Curved pink arrow from the satellite down to EC2 Spot: satellite data ingested for processing."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "S3",
+      "arrow_direction": "unidirectional (EC2 Spot -> S3)",
+      "description": "Pink arrow from EC2 Spot up to S3: processed data stored in S3."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "RDS",
+      "arrow_direction": "unidirectional (EC2 Spot -> RDS)",
+      "description": "Pink arrow from EC2 Spot down to RDS: metadata written to the database."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "AWS Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Pink double-headed arrow between S3 and Fargate."
+    },
+    {
+      "source_label": "RDS",
+      "target_label": "AWS Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Pink double-headed arrow between RDS and Fargate."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "Faint curved line from S3 down to Lambda, arrowheads at both ends."
+    },
+    {
+      "source_label": "RDS",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "Pink arrow between RDS and Lambda."
+    },
+    {
+      "source_label": "ElastiCache",
+      "target_label": "AWS Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Curved pink double-headed arrow between ElastiCache and Fargate on their right side."
+    },
+    {
+      "source_label": "AWS Fargate",
+      "target_label": "Users",
+      "arrow_direction": "bidirectional",
+      "description": "Pink double-headed arrow between Fargate and the users icon."
+    },
+    {
+      "source_label": "Users",
+      "target_label": "Lambda",
+      "arrow_direction": "unidirectional (Users/sketch -> Lambda)",
+      "description": "Pink arrow from the hand-drawn tile/chart sketch below the users icon pointing into Lambda."
+    }
+  ]
+}

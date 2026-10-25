@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Developers",
+      "type": "actor",
+      "rationale": "User icon labeled 'DEVELOPERS'"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "GitHub",
+      "type": "system",
+      "rationale": "GitHub logo labeled 'GITHUB'"
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "cloud service",
+      "rationale": "AWS Lambda icon labeled 'LAMBDA'"
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "cloud service",
+      "rationale": "AWS SQS icon labeled 'SQS'"
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS Fargate 1",
+      "type": "cloud service",
+      "rationale": "AWS ECS icon labeled 'ECS FARGATE' on the left"
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "cloud service",
+      "rationale": "AWS EC2 icon labeled 'EC2'"
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora",
+      "type": "cloud service",
+      "rationale": "AWS Aurora icon labeled 'AURORA'"
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS Fargate 2",
+      "type": "cloud service",
+      "rationale": "AWS ECS icon labeled 'ECS FARGATE' on the right"
+    },
+    {
+      "service": "OpenSearch",
+      "name": "ES",
+      "type": "cloud service",
+      "rationale": "AWS Elasticsearch/OpenSearch icon labeled 'ES'"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Developers",
+      "target_label": "GitHub",
+      "arrow_direction": "directed",
+      "description": "Arrow from Developers to GitHub"
+    },
+    {
+      "source_label": "GitHub",
+      "target_label": "Lambda",
+      "arrow_direction": "directed",
+      "description": "Arrow from GitHub to Lambda"
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "directed",
+      "description": "Arrow from Lambda to SQS"
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "ECS Fargate 1",
+      "arrow_direction": "directed",
+      "description": "Arrow from SQS to ECS Fargate 1"
+    },
+    {
+      "source_label": "ECS Fargate 1",
+      "target_label": "GitHub",
+      "arrow_direction": "directed",
+      "description": "Arrow from ECS Fargate 1 to GitHub"
+    },
+    {
+      "source_label": "Developers",
+      "target_label": "EC2",
+      "arrow_direction": "directed",
+      "description": "Arrow from Developers to EC2"
+    },
+    {
+      "source_label": "ECS Fargate 1",
+      "target_label": "EC2",
+      "arrow_direction": "directed",
+      "description": "Arrow from ECS Fargate 1 to EC2"
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Aurora",
+      "arrow_direction": "directed",
+      "description": "Arrow from EC2 to Aurora"
+    },
+    {
+      "source_label": "ECS Fargate 2",
+      "target_label": "Aurora",
+      "arrow_direction": "directed",
+      "description": "Arrow from ECS Fargate 2 to Aurora"
+    },
+    {
+      "source_label": "Aurora",
+      "target_label": "ECS Fargate 2",
+      "arrow_direction": "directed",
+      "description": "Arrow from Aurora to ECS Fargate 2"
+    },
+    {
+      "source_label": "ECS Fargate 2",
+      "target_label": "ES",
+      "arrow_direction": "directed",
+      "description": "Arrow from ECS Fargate 2 to ES"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "On-Prem",
+      "type": "ThirdParty",
+      "rationale": "Server stack icon labeled ON-PREM at top-left; external on-premises source environment, outside any box."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Slack",
+      "type": "ThirdParty",
+      "rationale": "Slack logo labeled SLACK at top center; external chat tool used by the migration team to trigger actions."
+    },
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Migration Team",
+      "type": "User",
+      "rationale": "Person icon labeled MIGRATION TEAM at top; actor interacting with Slack."
+    },
+    {
+      "service": "AppDiscovery",
+      "name": "App Discovery Service",
+      "type": "AWS",
+      "rationale": "Green icon (AWS_Icon_6) labeled APP DISCOVERY SERVICE; left of the dashed vertical line (source/migration account side)."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "AWS",
+      "rationale": "Purple icon (AWS_Icon_4) labeled DYNAMODB; left of dashed vertical line."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "AWS",
+      "rationale": "Orange icon (AWS_Icon_5) labeled EC2; central orchestration instance left of dashed vertical line, origin of several arrows."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Hot Replica",
+      "type": "AWS",
+      "rationale": "Orange EC2 instances icon (AWS_Icon_1) labeled EC2 HOT REPLICA; left of dashed vertical line."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "CloudEndure",
+      "type": "ThirdParty",
+      "rationale": "Green logo labeled CLOUDENDURE; migration/replication tool, left of dashed vertical line."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (target account)",
+      "type": "AWS",
+      "rationale": "Orange EC2 instances icon (AWS_Icon_2) labeled EC2; located to the right of the dashed vertical line (separate/target account), above the SHARED AMI icon."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Migration Team",
+      "target_label": "Slack",
+      "arrow_direction": "Migration Team -> Slack",
+      "description": "Arrow from the migration team person icon pointing left to Slack."
+    },
+    {
+      "source_label": "Slack",
+      "target_label": "DynamoDB",
+      "arrow_direction": "Slack -> DynamoDB",
+      "description": "Arrow from below Slack pointing down into DynamoDB."
+    },
+    {
+      "source_label": "Slack",
+      "target_label": "EC2",
+      "arrow_direction": "Slack -> EC2",
+      "description": "Arrow from below Slack going right and down into EC2."
+    },
+    {
+      "source_label": "On-Prem",
+      "target_label": "App Discovery Service",
+      "arrow_direction": "On-Prem -> App Discovery Service",
+      "description": "Line from On-Prem going left and down, arrowhead pointing into App Discovery Service."
+    },
+    {
+      "source_label": "On-Prem",
+      "target_label": "EC2 Hot Replica",
+      "arrow_direction": "On-Prem -> EC2 Hot Replica",
+      "description": "Second line from On-Prem running down the left side, arrowhead pointing into EC2 Hot Replica."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "App Discovery Service",
+      "arrow_direction": "EC2 -> App Discovery Service",
+      "description": "Arrow from the bottom of EC2 going down and left, pointing toward App Discovery Service label."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "CloudEndure",
+      "arrow_direction": "EC2 -> CloudEndure",
+      "description": "Arrow from the right of EC2 going right then down into CloudEndure."
+    },
+    {
+      "source_label": "CloudEndure",
+      "target_label": "EC2 Hot Replica",
+      "arrow_direction": "CloudEndure -> EC2 Hot Replica",
+      "description": "Arrow from CloudEndure pointing left to EC2 Hot Replica."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Bake AMI",
+      "arrow_direction": "EC2 -> Bake AMI",
+      "description": "Arrow from the right of EC2 going right and down to the BAKE AMI icon (AMI is a transient artifact, not registered as an entity)."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Shared AMI",
+      "arrow_direction": "EC2 -> Shared AMI",
+      "description": "Arrow from the right of EC2 crossing the dashed line and going down to the SHARED AMI icon (AMI is a transient artifact, not registered as an entity)."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "EC2 (target account)",
+      "arrow_direction": "EC2 -> EC2 (target account)",
+      "description": "Arrow from the right of EC2 crossing the dashed vertical line and pointing down into the EC2 on the right side."
+    }
+  ]
+}

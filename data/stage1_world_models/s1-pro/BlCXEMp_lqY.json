@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerTV",
+      "name": "Smart TV",
+      "type": "actor",
+      "rationale": "Represents the Vizio smart TVs generating logs, performance, and user telemetry data."
+    },
+    {
+      "service": "Kinesis",
+      "name": "Kinesis",
+      "type": "cloud service",
+      "rationale": "Acts as the front door, ingesting data streams directly from the smart TVs."
+    },
+    {
+      "service": "Firehose",
+      "name": "Kinesis Firehose",
+      "type": "cloud service",
+      "rationale": "Takes data from Kinesis and routes it to both S3 for storage and RedShift for analytics."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "cloud service",
+      "rationale": "Serves as the long-term data store for raw telemetry data."
+    },
+    {
+      "service": "RedShift",
+      "name": "Redshift",
+      "type": "cloud service",
+      "rationale": "Data warehouse used to aggregate and store a subset of data for analytics."
+    },
+    {
+      "service": "QuickSight",
+      "name": "QuickSight",
+      "type": "cloud service",
+      "rationale": "Business intelligence tool used to visualize data and generate reports from RedShift."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Smart TV",
+      "target_label": "Kinesis",
+      "arrow_direction": "directed",
+      "description": "Smart TVs send telemetry data (logs, performance, user) to Kinesis."
+    },
+    {
+      "source_label": "Kinesis",
+      "target_label": "Kinesis Firehose",
+      "arrow_direction": "directed",
+      "description": "Kinesis streams data to Kinesis Firehose."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Kinesis Firehose dumps raw data into S3 for long-term storage."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "Redshift",
+      "arrow_direction": "directed",
+      "description": "Kinesis Firehose ingests data into the RedShift data warehouse."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "QuickSight",
+      "arrow_direction": "directed",
+      "description": "QuickSight connects to RedShift to visualize aggregated data."
+    }
+  ]
+}

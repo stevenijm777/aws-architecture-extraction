@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "cloud service",
+      "rationale": "Green bucket icon labeled 'S3'"
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "cloud service",
+      "rationale": "Queue icon labeled 'SQS'"
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (top)",
+      "type": "cloud service",
+      "rationale": "Orange Lambda icon labeled 'LAMBDA' located below SQS"
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "cloud service",
+      "rationale": "Purple database icon with lightning bolt labeled 'DYNAMODB'"
+    },
+    {
+      "service": "VPN",
+      "name": "VPN",
+      "type": "cloud service",
+      "rationale": "White lock icon with arrows labeled 'VPN'"
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Prem",
+      "type": "system",
+      "rationale": "Building icon labeled 'ON-PREM'"
+    },
+    {
+      "service": "DMS",
+      "name": "DMS",
+      "type": "cloud service",
+      "rationale": "Purple database icon with arrows labeled 'DMS'"
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (bottom)",
+      "type": "cloud service",
+      "rationale": "Orange Lambda icon labeled 'LAMBDA' located below Data Lake"
+    },
+    {
+      "service": "LakeFormation",
+      "name": "Data Lake",
+      "type": "cloud service",
+      "rationale": "White database icon with waves labeled 'DATA LAKE'"
+    },
+    {
+      "service": "RedShift",
+      "name": "Redshift",
+      "type": "cloud service",
+      "rationale": "Purple database icon with nodes labeled 'REDSHIFT'"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3",
+      "target_label": "SQS",
+      "arrow_direction": "directed",
+      "description": "Arrow from S3 to SQS"
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Lambda (top)",
+      "arrow_direction": "directed",
+      "description": "Arrow from SQS to Lambda (top)"
+    },
+    {
+      "source_label": "Lambda (top)",
+      "target_label": "DynamoDB",
+      "arrow_direction": "directed",
+      "description": "Arrow from Lambda (top) to DynamoDB"
+    },
+    {
+      "source_label": "Lambda (top)",
+      "target_label": "Data Lake",
+      "arrow_direction": "directed",
+      "description": "Arrow from Lambda (top) to Data Lake"
+    },
+    {
+      "source_label": "On-Prem",
+      "target_label": "VPN",
+      "arrow_direction": "directed",
+      "description": "Arrow from On-Prem to VPN"
+    },
+    {
+      "source_label": "VPN",
+      "target_label": "DMS",
+      "arrow_direction": "directed",
+      "description": "Arrow from VPN to DMS"
+    },
+    {
+      "source_label": "DMS",
+      "target_label": "Redshift",
+      "arrow_direction": "directed",
+      "description": "Arrow from DMS to Redshift"
+    },
+    {
+      "source_label": "Data Lake",
+      "target_label": "Lambda (bottom)",
+      "arrow_direction": "directed",
+      "description": "Arrow from Data Lake to Lambda (bottom)"
+    },
+    {
+      "source_label": "Lambda (bottom)",
+      "target_label": "Redshift",
+      "arrow_direction": "directed",
+      "description": "Arrow from Lambda (bottom) to Redshift"
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "Data Lake",
+      "arrow_direction": "directed",
+      "description": "Long curved arrow from Redshift to Data Lake"
+    }
+  ]
+}

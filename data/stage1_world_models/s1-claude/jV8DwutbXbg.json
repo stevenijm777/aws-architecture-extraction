@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "KinesisDataStream",
+      "name": "Kinesis (input event stream)",
+      "type": "AWS",
+      "rationale": "Top-left icon labeled KINESIS at approx (225,68). Receives 'account updated' events from the upstream account aggregation service. Not inside any container box."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (lean batching function)",
+      "type": "AWS",
+      "rationale": "Top-center icon labeled LAMBDA at (309,68). Triggered by Kinesis, queries RDS for transactions, batches them and publishes to SQS. Not inside any container."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS (raw transactions)",
+      "type": "AWS",
+      "rationale": "Top-right icon labeled RDS at (393,68). Stores raw transactions written by the other aggregation service; queried by the first Lambda. Has a curved incoming arrow from an off-board source. Not inside any container."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS (transaction batch queue)",
+      "type": "AWS",
+      "rationale": "Center icon labeled SQS at (310,139). Receives batches of transaction descriptions from first Lambda and fans out to processing Lambdas. Not inside any container."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (NLP processing)",
+      "type": "AWS",
+      "rationale": "Icon labeled LAMBDA at (310,209). Multiple arrows from SQS indicate fan-out of many concurrent Lambdas doing NLP parsing (ANTLR). Not inside any container."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS (processed transactions)",
+      "type": "AWS",
+      "rationale": "Bottom-left icon labeled RDS at (249,262). Stores enriched/processed transactions with model version. Not inside any container."
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Kinesis (output event stream)",
+      "type": "AWS",
+      "rationale": "Bottom-right icon labeled KINESIS at approx (370,262). Receives completion events for downstream consumers. Not inside any container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Account aggregation service",
+      "type": "ThirdParty",
+      "rationale": "Not drawn as an icon; implied by arrows entering from off-board into Kinesis (left) and into RDS (top curved arrow). Transcript describes an upstream service that scrapes bank data, writes to RDS and publishes events to Kinesis."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Account aggregation service",
+      "target_label": "Kinesis (input event stream)",
+      "arrow_direction": "source_to_target",
+      "description": "Arrow entering from the left into Kinesis: account-updated event published to the stream."
+    },
+    {
+      "source_label": "Kinesis (input event stream)",
+      "target_label": "Lambda (lean batching function)",
+      "arrow_direction": "source_to_target",
+      "description": "Arrow from Kinesis to top Lambda: event with account ID triggers the Lambda."
+    },
+    {
+      "source_label": "RDS (raw transactions)",
+      "target_label": "Lambda (lean batching function)",
+      "arrow_direction": "source_to_target",
+      "description": "Arrow from RDS pointing to top Lambda: Lambda reads transactions via SQL query."
+    },
+    {
+      "source_label": "Account aggregation service",
+      "target_label": "RDS (raw transactions)",
+      "arrow_direction": "source_to_target",
+      "description": "Curved arrow from off-board above into RDS: other service writes raw bank transactions to RDS."
+    },
+    {
+      "source_label": "Lambda (lean batching function)",
+      "target_label": "SQS (transaction batch queue)",
+      "arrow_direction": "source_to_target",
+      "description": "Arrow down from top Lambda to SQS: publishes batches of transaction descriptions."
+    },
+    {
+      "source_label": "SQS (transaction batch queue)",
+      "target_label": "Lambda (NLP processing)",
+      "arrow_direction": "source_to_target",
+      "description": "Multiple fanned arrows from SQS down to the second Lambda: fan-out to many processing Lambdas."
+    },
+    {
+      "source_label": "Lambda (NLP processing)",
+      "target_label": "RDS (processed transactions)",
+      "arrow_direction": "source_to_target",
+      "description": "Arrow down-left from Lambda to RDS: writes enriched transactions with model version."
+    },
+    {
+      "source_label": "Lambda (NLP processing)",
+      "target_label": "Kinesis (output event stream)",
+      "arrow_direction": "source_to_target",
+      "description": "Arrow down-right from Lambda to Kinesis: publishes processing-complete event."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "MIGRATION TEAM",
+      "type": "actor",
+      "rationale": "Represents the human operator or migration team kicking off migration commands."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "SLACK",
+      "type": "third_party",
+      "rationale": "Chat interface used by the migration team to trigger automation."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "ON-PREM",
+      "type": "on_premises",
+      "rationale": "On-premises datacenter hosting source servers."
+    },
+    {
+      "service": "AppDiscovery",
+      "name": "APP DISCOVERY SERVICE",
+      "type": "service",
+      "rationale": "AWS Application Discovery Service installed on-premises to gather network connections and performance data."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DYNAMODB",
+      "type": "database",
+      "rationale": "DynamoDB table storing operational metadata, server tags, target account details, and IPs."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Migration Factory",
+      "type": "compute",
+      "rationale": "EC2 instance acting as the central Migration Factory to orchestrate the migration flow."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 HOT REPLICA",
+      "type": "compute",
+      "rationale": "EC2 instance serving as the staging/hot replica for block-level replication."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "CLOUDENDURE",
+      "type": "third_party",
+      "rationale": "CloudEndure service used for continuous block-by-block volume replication."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Target",
+      "type": "compute",
+      "rationale": "Target EC2 instance launched in the destination AWS account across the account boundary."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "MIGRATION TEAM",
+      "target_label": "SLACK",
+      "arrow_direction": "right_to_left",
+      "description": "Migration team issues commands via Slack interface."
+    },
+    {
+      "source_label": "SLACK",
+      "target_label": "DYNAMODB",
+      "arrow_direction": "top_to_bottom",
+      "description": "Slack interaction triggers metadata population/updates in DynamoDB."
+    },
+    {
+      "source_label": "SLACK",
+      "target_label": "EC2 Migration Factory",
+      "arrow_direction": "top_to_bottom",
+      "description": "Slack sends API invocation to EC2 Migration Factory instance."
+    },
+    {
+      "source_label": "ON-PREM",
+      "target_label": "APP DISCOVERY SERVICE",
+      "arrow_direction": "top_to_bottom",
+      "description": "On-premises servers report inbound/outbound connection data to Application Discovery Service."
+    },
+    {
+      "source_label": "ON-PREM",
+      "target_label": "EC2 HOT REPLICA",
+      "arrow_direction": "top_to_bottom",
+      "description": "On-premises storage volumes replicate block data to EC2 Hot Replica."
+    },
+    {
+      "source_label": "EC2 Migration Factory",
+      "target_label": "APP DISCOVERY SERVICE",
+      "arrow_direction": "right_to_left",
+      "description": "EC2 Migration Factory queries App Discovery Service for metadata."
+    },
+    {
+      "source_label": "EC2 HOT REPLICA",
+      "target_label": "CLOUDENDURE",
+      "arrow_direction": "left_to_right",
+      "description": "EC2 Hot Replica data connects to CloudEndure live migration process."
+    },
+    {
+      "source_label": "EC2 Migration Factory",
+      "target_label": "CLOUDENDURE",
+      "arrow_direction": "top_to_bottom",
+      "description": "EC2 Migration Factory sends API calls to stop replication in CloudEndure."
+    },
+    {
+      "source_label": "EC2 Migration Factory",
+      "target_label": "EC2 Target",
+      "arrow_direction": "left_to_right",
+      "description": "EC2 Migration Factory initiates launching of target EC2 instance across account boundary."
+    }
+  ]
+}

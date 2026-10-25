@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Users",
+      "type": "UserCompanyAnalyst",
+      "rationale": "Internal teams within NHS Digital accessing the data access environment."
+    },
+    {
+      "service": "EC2",
+      "name": "Public Gateway",
+      "type": "EC2",
+      "rationale": "Acts as a public gateway running Guacamole for users to log into the sandbox environment."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "RDS",
+      "rationale": "Relational Database Service present in the sandbox environment."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "EMR",
+      "rationale": "Runs analytics jobs and provides a consistent compute layer for the data."
+    },
+    {
+      "service": "DirectoryService",
+      "name": "Active Directory",
+      "type": "DirectoryService",
+      "rationale": "Used to authenticate users and determine their roles for data access control."
+    },
+    {
+      "service": "KMS",
+      "name": "KMS",
+      "type": "KMS",
+      "rationale": "Provides encryption keys to secure data at rest and in transit across the environment."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Stores the datasets, which are converted to Parquet format."
+    },
+    {
+      "service": "EC2",
+      "name": "Sandbox EC2",
+      "type": "EC2",
+      "rationale": "Additional compute instance within the secure sandbox environment."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "Public Gateway",
+      "arrow_direction": "directed",
+      "description": "Users connect to the Public Gateway (EC2) to access the system."
+    },
+    {
+      "source_label": "Public Gateway",
+      "target_label": "Active Directory",
+      "arrow_direction": "directed",
+      "description": "The Public Gateway authenticates users against Active Directory."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "EMR connects to S3 to read and process data for analytics jobs."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "KMS",
+      "arrow_direction": "directed",
+      "description": "S3 integrates with KMS for data encryption."
+    },
+    {
+      "source_label": "RDS",
+      "target_label": "KMS",
+      "arrow_direction": "directed",
+      "description": "RDS integrates with KMS for database encryption."
+    },
+    {
+      "source_label": "Sandbox EC2",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Sandbox EC2 instance accesses data stored in S3."
+    }
+  ]
+}

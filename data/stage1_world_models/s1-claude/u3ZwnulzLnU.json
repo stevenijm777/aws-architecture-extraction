@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Developers",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Icon labeled DEVELOPERS at top center; developers push code to GitHub and consume results via UI/API on EC2. Not inside any container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "GitHub",
+      "type": "ThirdParty",
+      "rationale": "GitHub logo labeled GITHUB at top left; external code repository that triggers events to Lambda and is cloned by Fargate. Not inside any container."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Icon labeled LAMBDA (AWS_Icon_7); captures GitHub push events, triages and creates analysis requests. Standalone, no container."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Icon labeled SQS (AWS_Icon_6); queue for analysis requests, levels load and drives autoscaling. Standalone."
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS Fargate (Scanner)",
+      "type": "Fargate",
+      "rationale": "Icon labeled ECS FARGATE in the middle row (AWS_Icon_5); polls SQS, clones code from GitHub, analyzes it and pushes report to EC2. Standalone."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "Icon labeled EC2 (AWS_Icon_4); receives analysis reports through an API, stores them in Aurora, and serves UI/API to users. Standalone."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora",
+      "type": "Aurora",
+      "rationale": "Icon labeled AURORA (AWS_Icon_1); database storing reports, used as temporary queue and final storage. Standalone."
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS Fargate (Compute Engine)",
+      "type": "Fargate",
+      "rationale": "Icon labeled ECS FARGATE at bottom right (AWS_Icon_2); Compute Engine that polls Aurora for reports, computes metrics, updates the database and writes to Elasticsearch. Standalone."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "ES",
+      "type": "OpenSearch",
+      "rationale": "Icon labeled ES (AWS_Icon_3); Elasticsearch storing optimized search data (in-house today, drawn with the Amazon Elasticsearch icon). Standalone."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Developers",
+      "target_label": "GitHub",
+      "arrow_direction": "Developers -> GitHub",
+      "description": "Developers push code to the GitHub repo."
+    },
+    {
+      "source_label": "GitHub",
+      "target_label": "Lambda",
+      "arrow_direction": "GitHub -> Lambda",
+      "description": "Curved arrow: code push triggers an event captured by Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "Lambda -> SQS",
+      "description": "Lambda creates an analysis request and places it on the SQS queue."
+    },
+    {
+      "source_label": "ECS Fargate (Scanner)",
+      "target_label": "SQS",
+      "arrow_direction": "ECS Fargate (Scanner) -> SQS",
+      "description": "Arrow pointing from Fargate to SQS: the Fargate service polls the queue."
+    },
+    {
+      "source_label": "ECS Fargate (Scanner)",
+      "target_label": "GitHub",
+      "arrow_direction": "ECS Fargate (Scanner) -> GitHub",
+      "description": "Diagonal arrow from Fargate up to GitHub: Fargate clones the code."
+    },
+    {
+      "source_label": "ECS Fargate (Scanner)",
+      "target_label": "EC2",
+      "arrow_direction": "ECS Fargate (Scanner) -> EC2",
+      "description": "Fargate pushes the analysis report to the EC2 API."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Aurora",
+      "arrow_direction": "EC2 -> Aurora",
+      "description": "Curved arrow from the left of EC2 down to Aurora: reports are stored in the database."
+    },
+    {
+      "source_label": "ECS Fargate (Compute Engine)",
+      "target_label": "Aurora",
+      "arrow_direction": "ECS Fargate (Compute Engine) -> Aurora",
+      "description": "Two parallel arrows pointing from the Compute Engine to Aurora: polls the database to extract reports and updates it with computed results."
+    },
+    {
+      "source_label": "ECS Fargate (Compute Engine)",
+      "target_label": "ES",
+      "arrow_direction": "ECS Fargate (Compute Engine) -> ES",
+      "description": "Short arrow up from the Compute Engine to ES: stores optimized search data."
+    },
+    {
+      "source_label": "Developers",
+      "target_label": "EC2",
+      "arrow_direction": "Developers -> EC2",
+      "description": "Curved arrow from Developers down to EC2: users call the UI/API to view results."
+    }
+  ]
+}

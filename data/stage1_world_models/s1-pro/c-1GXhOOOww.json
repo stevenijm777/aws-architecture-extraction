@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyAgent",
+      "name": "Tenant",
+      "type": "Actor",
+      "rationale": "Represents a tenant creating an event via the web application, as mentioned in the transcript."
+    },
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "Customer",
+      "type": "Actor",
+      "rationale": "Represents a customer or third-party reseller accessing the platform via mobile app, website, or API."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CDN",
+      "type": "AWS Service",
+      "rationale": "Acts as the entry point for web requests, represented by the dashed lines labeled 'CDN'."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS Service",
+      "rationale": "Hosts static content for the website, such as event descriptions and pictures."
+    },
+    {
+      "service": "AppSync",
+      "name": "AppSync",
+      "type": "AWS Service",
+      "rationale": "GraphQL gateway for the application, handling dynamic content requests."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "AWS Service",
+      "rationale": "REST endpoint for third-party resellers (OTAs) to access the platform."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "AWS Service",
+      "rationale": "Processes business logic, acts as resolvers for AppSync, and handles asynchronous tasks."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "AWS Service",
+      "rationale": "Stores tenant and booking data, utilizing partition keys for multi-tenancy."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "AWS Service",
+      "rationale": "Queues messages for asynchronous processing, such as post-experience customer service emails."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CDN",
+      "target_label": "Tenant",
+      "arrow_direction": "FORWARD",
+      "description": "CDN returns web application content to the Tenant."
+    },
+    {
+      "source_label": "Tenant",
+      "target_label": "CDN",
+      "arrow_direction": "FORWARD",
+      "description": "Tenant sends requests to the CDN to interact with the platform."
+    },
+    {
+      "source_label": "Customer",
+      "target_label": "CDN",
+      "arrow_direction": "FORWARD",
+      "description": "Customer or reseller sends requests to the CDN."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "S3",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "CDN fetches and serves static content from the S3 bucket."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "AppSync",
+      "arrow_direction": "FORWARD",
+      "description": "CDN routes dynamic GraphQL requests to AppSync."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "API Gateway",
+      "arrow_direction": "FORWARD",
+      "description": "CDN routes REST API requests from resellers to API Gateway."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "Lambda",
+      "arrow_direction": "FORWARD",
+      "description": "AppSync invokes Lambda functions as resolvers."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "DynamoDB",
+      "arrow_direction": "FORWARD",
+      "description": "AppSync uses direct DynamoDB resolvers for certain queries."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "FORWARD",
+      "description": "API Gateway triggers Lambda functions to process REST requests."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "Lambda reads from and writes data to DynamoDB."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "FORWARD",
+      "description": "Lambda sends messages to SQS for asynchronous processing."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Lambda",
+      "arrow_direction": "FORWARD",
+      "description": "SQS triggers Lambda functions to process queued messages."
+    }
+  ]
+}

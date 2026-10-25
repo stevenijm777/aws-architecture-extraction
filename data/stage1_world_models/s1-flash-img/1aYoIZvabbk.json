@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "USER",
+      "type": "actor",
+      "rationale": "User actor representing external clients sending requests."
+    },
+    {
+      "service": "Route53",
+      "name": "Route 53",
+      "type": "service",
+      "rationale": "DNS routing service represented by Route 53 icon (AWS_Icon_6)."
+    },
+    {
+      "service": "ALB",
+      "name": "ALB",
+      "type": "service",
+      "rationale": "Application Load Balancer represented by ALB icon (AWS_Icon_5)."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "service",
+      "rationale": "Elastic Kubernetes Service represented by EKS icon (AWS_Icon_3)."
+    },
+    {
+      "service": "EC2",
+      "name": "SPOT",
+      "type": "service",
+      "rationale": "EC2 Spot Instances / Auto Scaling represented by Spot icon (AWS_Icon_1)."
+    },
+    {
+      "service": "SNS",
+      "name": "SNS",
+      "type": "service",
+      "rationale": "Simple Notification Service represented by SNS icon (AWS_Icon_4)."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "service",
+      "rationale": "Simple Queue Service represented by SQS icon (AWS_Icon_2)."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "USER",
+      "target_label": "Route 53",
+      "arrow_direction": "right",
+      "description": "User requests routed via Route 53 DNS domain endpoint."
+    },
+    {
+      "source_label": "Route 53",
+      "target_label": "ALB",
+      "arrow_direction": "right",
+      "description": "Route 53 routes incoming traffic to the Application Load Balancer."
+    },
+    {
+      "source_label": "ALB",
+      "target_label": "EKS",
+      "arrow_direction": "right",
+      "description": "ALB distributes requests to EKS microservices."
+    },
+    {
+      "source_label": "ALB",
+      "target_label": "SPOT",
+      "arrow_direction": "right",
+      "description": "ALB distributes requests to EC2 Spot instances."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "SNS",
+      "arrow_direction": "right",
+      "description": "EKS sends event notifications to SNS."
+    },
+    {
+      "source_label": "SNS",
+      "target_label": "SQS",
+      "arrow_direction": "down",
+      "description": "SNS forwards messages down to the SQS queue."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "ALB",
+      "arrow_direction": "left",
+      "description": "Long curved loop line from SQS back towards ALB."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "Users",
+      "type": "Actor",
+      "rationale": "Icon representing users accessing the application."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "AWS Service",
+      "rationale": "AWS CloudFront icon labeled 'CLOUDFRONT'."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS Service",
+      "rationale": "AWS S3 icon labeled 'S3'."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "AWS Service",
+      "rationale": "AWS API Gateway icon labeled 'API GATEWAY'."
+    },
+    {
+      "service": "Lambda",
+      "name": "Authorizer Lambda",
+      "type": "AWS Service",
+      "rationale": "AWS Lambda icon labeled 'AUTHORIZER LAMBDA'."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "AWS Service",
+      "rationale": "AWS Lambda icon labeled 'LAMBDA'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "AWS Service",
+      "rationale": "AWS EC2 icon labeled 'EC2'."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "AWS Service",
+      "rationale": "AWS DynamoDB icon labeled 'DYNAMODB'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "CloudFront",
+      "arrow_direction": "directed",
+      "description": "Arrow from Users to CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Arrow from CloudFront to S3."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "API Gateway",
+      "arrow_direction": "directed",
+      "description": "Arrow from CloudFront to API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Authorizer Lambda",
+      "arrow_direction": "directed",
+      "description": "Arrow from API Gateway to Authorizer Lambda."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "directed",
+      "description": "Arrow from API Gateway to Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "EC2",
+      "arrow_direction": "directed",
+      "description": "Arrow from Lambda to EC2."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "directed",
+      "description": "Arrow from Lambda to DynamoDB."
+    }
+  ]
+}

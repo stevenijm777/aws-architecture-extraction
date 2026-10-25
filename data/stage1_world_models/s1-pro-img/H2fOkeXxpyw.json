@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "CLI",
+      "type": "actor",
+      "rationale": "User icon labeled 'CLI' representing a developer or administrator using a command line interface."
+    },
+    {
+      "service": "UserConsumerWeb",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "Group of users icon representing end users."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "AWS DynamoDB icon labeled 'DYNAMO DB'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2_Left",
+      "type": "compute",
+      "rationale": "AWS EC2 icon labeled 'EC2' on the left side."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "integration",
+      "rationale": "AWS SQS icon labeled 'SQS'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2_Right",
+      "type": "compute",
+      "rationale": "AWS EC2 icon labeled 'EC2' on the right side."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2_Bottom",
+      "type": "compute",
+      "rationale": "AWS EC2 icon labeled 'EC2' at the bottom."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "AWS Lambda icon labeled 'LAMBDA'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CLI",
+      "target_label": "EC2_Left",
+      "arrow_direction": "directed",
+      "description": "Arrow from CLI to EC2_Left."
+    },
+    {
+      "source_label": "EC2_Left",
+      "target_label": "DynamoDB",
+      "arrow_direction": "directed",
+      "description": "Arrow from EC2_Left to DynamoDB."
+    },
+    {
+      "source_label": "EC2_Left",
+      "target_label": "SQS",
+      "arrow_direction": "directed",
+      "description": "Arrow from EC2_Left to SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "EC2_Right",
+      "arrow_direction": "directed",
+      "description": "Arrow from SQS to EC2_Right."
+    },
+    {
+      "source_label": "EC2_Right",
+      "target_label": "Lambda",
+      "arrow_direction": "directed",
+      "description": "Arrow from EC2_Right to Lambda."
+    },
+    {
+      "source_label": "Users",
+      "target_label": "EC2_Bottom",
+      "arrow_direction": "directed",
+      "description": "Arrow from Users to EC2_Bottom."
+    },
+    {
+      "source_label": "EC2_Bottom",
+      "target_label": "Lambda",
+      "arrow_direction": "directed",
+      "description": "Arrow from EC2_Bottom to Lambda."
+    }
+  ]
+}

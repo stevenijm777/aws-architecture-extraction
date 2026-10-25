@@ -1,0 +1,156 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "SANOFI SSO",
+      "type": "Active System",
+      "rationale": "External Single Sign-On provider for Sanofi, used for identity federation."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "User",
+      "type": "Actor",
+      "rationale": "Data scientists and analysts accessing the portal."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "Cloud Service",
+      "rationale": "Content Delivery Network serving the static website."
+    },
+    {
+      "service": "Cognito",
+      "name": "Cognito",
+      "type": "Cloud Service",
+      "rationale": "Handles user authentication and identity federation with Sanofi SSO."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Static Website",
+      "type": "Cloud Service",
+      "rationale": "S3 bucket hosting the static website for the portal."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "Cloud Service",
+      "rationale": "Handles dynamic API requests from the portal."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "Cloud Service",
+      "rationale": "Stores user metadata and traceability logs for actions performed on the portal."
+    },
+    {
+      "service": "ServiceCatalog",
+      "name": "Service Catalog",
+      "type": "Cloud Service",
+      "rationale": "Used to provision specific data science environments for users."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Cloud Service",
+      "rationale": "Executes SDK calls for translation and medical data identification."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "R Studio",
+      "type": "Active System",
+      "rationale": "Data science environment provisioned for users via Service Catalog."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "Cloud Service",
+      "rationale": "Machine learning environment provisioned for users via Service Catalog."
+    },
+    {
+      "service": "Translate",
+      "name": "Translate",
+      "type": "Cloud Service",
+      "rationale": "Service used for mass translation of raw files."
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend Medical",
+      "type": "Cloud Service",
+      "rationale": "Service used to identify medical metadata within raw files."
+    },
+    {
+      "service": "S3",
+      "name": "Data Lake",
+      "type": "Cloud Service",
+      "rationale": "Secure S3 storage for sensitive data, ensuring data remains within the environment."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User",
+      "target_label": "CloudFront",
+      "arrow_direction": "OUT",
+      "description": "Users access the portal via CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3 Static Website",
+      "arrow_direction": "OUT",
+      "description": "CloudFront serves the static website content from the S3 bucket."
+    },
+    {
+      "source_label": "SANOFI SSO",
+      "target_label": "Cognito",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "Cognito federates identity with the external Sanofi SSO."
+    },
+    {
+      "source_label": "Cognito",
+      "target_label": "S3 Static Website",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "Authenticates users accessing the static website."
+    },
+    {
+      "source_label": "S3 Static Website",
+      "target_label": "API Gateway",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "The static website interacts with API Gateway for dynamic backend requests."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "DynamoDB",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "API Gateway reads and writes traceability and metadata to DynamoDB."
+    },
+    {
+      "source_label": "S3 Static Website",
+      "target_label": "Service Catalog",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "The portal interacts with Service Catalog to request environment provisioning."
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "R Studio",
+      "arrow_direction": "OUT",
+      "description": "Service Catalog provisions R Studio environments."
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "SageMaker",
+      "arrow_direction": "OUT",
+      "description": "Service Catalog provisions SageMaker environments."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Translate",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "Lambda functions interact with the Translate API."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Comprehend Medical",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "Lambda functions interact with the Comprehend Medical API."
+    }
+  ]
+}

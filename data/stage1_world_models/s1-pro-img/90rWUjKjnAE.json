@@ -1,0 +1,108 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Developer",
+      "type": "actor",
+      "rationale": "User icon labeled 'DEVELOPER' representing the developer."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Git",
+      "type": "system",
+      "rationale": "Database/repository icon labeled 'GIT' representing the source control system."
+    },
+    {
+      "service": "EKS",
+      "name": "Lagoon EKS",
+      "type": "cloud service",
+      "rationale": "AWS EKS icon labeled 'LAGOON EKS'."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "cloud service",
+      "rationale": "AWS EKS icon labeled 'EKS'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "cloud service",
+      "rationale": "AWS EC2 instances icon labeled 'EC2'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot",
+      "type": "cloud service",
+      "rationale": "AWS EC2 Spot instances icon labeled 'EC2 SPOT'."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora R6G",
+      "type": "cloud service",
+      "rationale": "AWS Aurora icon labeled 'AURORA R6G'."
+    },
+    {
+      "service": "EBS",
+      "name": "EBS GP3",
+      "type": "cloud service",
+      "rationale": "AWS EBS icon labeled 'EBS GP3'."
+    },
+    {
+      "service": "EFS",
+      "name": "EFS",
+      "type": "cloud service",
+      "rationale": "AWS EFS icon labeled 'EFS'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Developer",
+      "target_label": "Git",
+      "arrow_direction": "up",
+      "description": "Arrow points from Developer to Git."
+    },
+    {
+      "source_label": "Git",
+      "target_label": "Lagoon EKS",
+      "arrow_direction": "right",
+      "description": "Arrow points from Git to Lagoon EKS."
+    },
+    {
+      "source_label": "Lagoon EKS",
+      "target_label": "EKS",
+      "arrow_direction": "right",
+      "description": "Arrow points from Lagoon EKS to EKS across the dashed line."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2",
+      "arrow_direction": "down-left",
+      "description": "Arrow points from EKS to EC2."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2 Spot",
+      "arrow_direction": "down-right",
+      "description": "Arrow points from EKS to EC2 Spot."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Aurora R6G",
+      "arrow_direction": "down",
+      "description": "Arrow points from EC2 to Aurora R6G."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "EBS GP3",
+      "arrow_direction": "down-left",
+      "description": "Arrow points from EC2 Spot to EBS GP3."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "EFS",
+      "arrow_direction": "down-right",
+      "description": "Arrow points from EC2 Spot to EFS."
+    }
+  ]
+}

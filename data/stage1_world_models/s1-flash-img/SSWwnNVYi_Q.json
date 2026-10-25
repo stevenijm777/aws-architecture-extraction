@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "Three stick figures drawn on the left side representing users interacting with the system."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Frontend)",
+      "type": "compute",
+      "rationale": "EC2 icon located on the left side of the central dividing dashed line."
+    },
+    {
+      "service": "DirectoryService",
+      "name": "AD",
+      "type": "security",
+      "rationale": "Active Directory icon labeled AD located at the bottom center."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "AWS RDS database icon drawn at the top center."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "analytics",
+      "rationale": "AWS EMR icon drawn in the middle center."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Amazon S3 icon drawn in the middle right position."
+    },
+    {
+      "service": "KMS",
+      "name": "KMS",
+      "type": "security",
+      "rationale": "AWS KMS box drawn in the top right position."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Backend)",
+      "type": "compute",
+      "rationale": "Second EC2 icon drawn at the bottom right position."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "EC2 (Frontend)",
+      "arrow_direction": "right",
+      "description": "Users connect directly to the frontend EC2 instance."
+    },
+    {
+      "source_label": "EC2 (Frontend)",
+      "target_label": "AD",
+      "arrow_direction": "down-right",
+      "description": "Frontend EC2 instance connects to Active Directory (AD) for authentication."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "right",
+      "description": "EMR cluster interacts with the S3 bucket."
+    },
+    {
+      "source_label": "EC2 (Backend)",
+      "target_label": "S3",
+      "arrow_direction": "up",
+      "description": "Backend EC2 instance connects upwards to the S3 bucket."
+    },
+    {
+      "source_label": "KMS",
+      "target_label": "RDS",
+      "arrow_direction": "left",
+      "description": "KMS connects to RDS for database key encryption management."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "KMS",
+      "arrow_direction": "up",
+      "description": "S3 connects to KMS for object encryption management."
+    }
+  ]
+}

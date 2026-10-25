@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "VPC",
+      "name": "AWS",
+      "type": "VPC",
+      "rationale": "Green cloud icon with a lock representing the AWS public cloud data sources."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Prem",
+      "type": "OnPremDC",
+      "rationale": "Monitor icon representing on-premise data sources."
+    },
+    {
+      "service": "EC2",
+      "name": "Apache Metron",
+      "type": "EC2",
+      "rationale": "Orange EC2 instance icon labeled Apache Metron, acting as the core ingest and processing engine."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "EMR",
+      "rationale": "Blue EMR icon representing the EMR job that transforms data. Visually contained within the Security Data Lake dashed box."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green S3 bucket icon representing the storage layer of the data lake. Visually contained within the Security Data Lake dashed box."
+    },
+    {
+      "service": "Athena",
+      "name": "Athena",
+      "type": "Athena",
+      "rationale": "Blue Athena icon used for querying the data lake. Visually contained within the Security Data Lake dashed box."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Security Data Lake",
+      "type": "Group",
+      "rationale": "Dashed boundary representing the Security Data Lake, which visually groups and contains EMR, S3, and Athena."
+    },
+    {
+      "service": "EC2",
+      "name": "SOAR",
+      "type": "EC2",
+      "rationale": "Orange EC2 instance icon representing the Security Orchestration and Response platform."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Alerts",
+      "type": "UserCompanyAnalyst",
+      "rationale": "User group icon representing SOC analysts receiving alerts."
+    },
+    {
+      "service": "WAF",
+      "name": "WAF",
+      "type": "WAF",
+      "rationale": "Orange EC2 instance icon labeled WAF, representing the Web Application Firewall used for automated response."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "AWS",
+      "target_label": "Apache Metron",
+      "arrow_direction": "directed",
+      "description": "Telemetry events from AWS public cloud are ingested into Apache Metron."
+    },
+    {
+      "source_label": "On-Prem",
+      "target_label": "Apache Metron",
+      "arrow_direction": "directed",
+      "description": "Logs from on-premise sources are ingested into Apache Metron."
+    },
+    {
+      "source_label": "Apache Metron",
+      "target_label": "EMR",
+      "arrow_direction": "directed",
+      "description": "Persistent data from Apache Metron is picked up by an EMR job."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "EMR transforms and stores data into S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Athena",
+      "arrow_direction": "directed",
+      "description": "Athena is used to query data stored in S3."
+    },
+    {
+      "source_label": "Athena",
+      "target_label": "Apache Metron",
+      "arrow_direction": "directed",
+      "description": "Insights and models from the Security Data Lake are fed back into Apache Metron."
+    },
+    {
+      "source_label": "Apache Metron",
+      "target_label": "SOAR",
+      "arrow_direction": "directed",
+      "description": "Alerts from Apache Metron are sent to the SOAR platform."
+    },
+    {
+      "source_label": "SOAR",
+      "target_label": "Alerts",
+      "arrow_direction": "directed",
+      "description": "SOAR presents alerts to SOC analysts."
+    },
+    {
+      "source_label": "Alerts",
+      "target_label": "WAF",
+      "arrow_direction": "directed",
+      "description": "Analysts can trigger automated responses, such as blocking a source via WAF."
+    }
+  ]
+}

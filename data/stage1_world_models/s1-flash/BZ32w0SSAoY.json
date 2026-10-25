@@ -1,0 +1,78 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWeb",
+      "name": "Web Browser",
+      "type": "actor",
+      "rationale": "Drawn as a pink box labeled 'Web Browser' in the top-left area."
+    },
+    {
+      "service": "EC2",
+      "name": "WEB SERVER / JOB MANAGER",
+      "type": "compute",
+      "rationale": "Represented by an EC2 icon with text 'WEB SERVER JOB MANAGER'."
+    },
+    {
+      "service": "RDS",
+      "name": "DATABASE",
+      "type": "database",
+      "rationale": "Represented by a database icon labeled 'DATABASE'."
+    },
+    {
+      "service": "EC2",
+      "name": "IMF",
+      "type": "compute",
+      "rationale": "Represented by an EC2 icon labeled 'IMF' at the top right."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Represented by a green S3 bucket icon labeled 'S3'."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "serverless",
+      "rationale": "Represented by an AWS Lambda icon labeled 'LAMBDA'."
+    },
+    {
+      "service": "EC2",
+      "name": "G3",
+      "type": "compute",
+      "rationale": "Represented by an EC2 icon labeled 'G3' for GPU processing."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Web Browser",
+      "target_label": "WEB SERVER / JOB MANAGER",
+      "arrow_direction": "bidirectional",
+      "description": "Bidirectional arrow connecting the Web Browser user box to WEB SERVER / JOB MANAGER."
+    },
+    {
+      "source_label": "WEB SERVER / JOB MANAGER",
+      "target_label": "DATABASE",
+      "arrow_direction": "bidirectional",
+      "description": "Bidirectional arrow connecting WEB SERVER / JOB MANAGER and DATABASE."
+    },
+    {
+      "source_label": "WEB SERVER / JOB MANAGER",
+      "target_label": "LAMBDA",
+      "arrow_direction": "bidirectional",
+      "description": "Vertical line connecting WEB SERVER / JOB MANAGER and LAMBDA."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "LAMBDA",
+      "arrow_direction": "bidirectional",
+      "description": "Horizontal arrow connecting S3 bucket with LAMBDA."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "G3",
+      "arrow_direction": "forward",
+      "description": "Pink line extending from S3, routing under Lambda up into G3."
+    }
+  ]
+}

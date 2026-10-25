@@ -1,0 +1,78 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWeb",
+      "name": "Web Browser",
+      "type": "actor",
+      "rationale": "The diagram shows a box labeled 'Web Browser' representing the user interface."
+    },
+    {
+      "service": "EC2",
+      "name": "Web Server Job Manager",
+      "type": "compute",
+      "rationale": "An EC2 instance icon labeled 'Web Server Job Manager' is shown."
+    },
+    {
+      "service": "RDS",
+      "name": "Database",
+      "type": "database",
+      "rationale": "An RDS icon labeled 'Database' is shown."
+    },
+    {
+      "service": "EC2",
+      "name": "IMF",
+      "type": "compute",
+      "rationale": "An EC2 instance icon labeled 'IMF' is shown."
+    },
+    {
+      "service": "EC2",
+      "name": "G3",
+      "type": "compute",
+      "rationale": "An EC2 instance icon labeled 'G3' is shown."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "A Lambda icon labeled 'Lambda' is shown."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "An S3 bucket icon labeled 'S3' is shown."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Web Browser",
+      "target_label": "Web Server Job Manager",
+      "arrow_direction": "bidirectional",
+      "description": "A bidirectional arrow connects the Web Browser to the Web Server Job Manager."
+    },
+    {
+      "source_label": "Database",
+      "target_label": "Web Server Job Manager",
+      "arrow_direction": "bidirectional",
+      "description": "A bidirectional arrow connects the Database to the Web Server Job Manager."
+    },
+    {
+      "source_label": "Web Server Job Manager",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "A bidirectional arrow connects the Web Server Job Manager to Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "A bidirectional arrow connects Lambda to S3."
+    },
+    {
+      "source_label": "G3",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "A directed arrow points from G3 to S3."
+    }
+  ]
+}

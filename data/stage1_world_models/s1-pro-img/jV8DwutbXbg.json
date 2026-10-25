@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDataStream",
+      "name": "External_Source",
+      "type": "Actor",
+      "rationale": "Implied by the incoming green arrow on the far left pointing to the first Kinesis stream."
+    },
+    {
+      "service": "Kinesis",
+      "name": "Kinesis_1",
+      "type": "AWS",
+      "rationale": "Top left icon labeled 'KINESIS'."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda_1",
+      "type": "AWS",
+      "rationale": "Top middle icon labeled 'LAMBDA'."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS_1",
+      "type": "AWS",
+      "rationale": "Top right icon labeled 'RDS'."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS_1",
+      "type": "AWS",
+      "rationale": "Middle icon labeled 'SQS'."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda_2",
+      "type": "AWS",
+      "rationale": "Bottom middle icon labeled 'LAMBDA'."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS_2",
+      "type": "AWS",
+      "rationale": "Bottom left icon labeled 'RDS'."
+    },
+    {
+      "service": "Kinesis",
+      "name": "Kinesis_2",
+      "type": "AWS",
+      "rationale": "Bottom right icon labeled 'KINESIS'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "External_Source",
+      "target_label": "Kinesis_1",
+      "arrow_direction": "right",
+      "description": "Incoming data to the first Kinesis stream."
+    },
+    {
+      "source_label": "Kinesis_1",
+      "target_label": "Lambda_1",
+      "arrow_direction": "right",
+      "description": "Kinesis stream triggers or sends data to Lambda."
+    },
+    {
+      "source_label": "Lambda_1",
+      "target_label": "RDS_1",
+      "arrow_direction": "right",
+      "description": "Lambda writes to or queries RDS."
+    },
+    {
+      "source_label": "RDS_1",
+      "target_label": "Lambda_1",
+      "arrow_direction": "left",
+      "description": "RDS returns data to Lambda."
+    },
+    {
+      "source_label": "Lambda_1",
+      "target_label": "SQS_1",
+      "arrow_direction": "down",
+      "description": "Lambda sends messages to SQS."
+    },
+    {
+      "source_label": "SQS_1",
+      "target_label": "Lambda_2",
+      "arrow_direction": "down",
+      "description": "SQS triggers the second Lambda function (indicated by multiple downward arrows)."
+    },
+    {
+      "source_label": "Lambda_2",
+      "target_label": "RDS_2",
+      "arrow_direction": "down-left",
+      "description": "Second Lambda writes to or queries the second RDS instance."
+    },
+    {
+      "source_label": "Lambda_2",
+      "target_label": "Kinesis_2",
+      "arrow_direction": "down-right",
+      "description": "Second Lambda sends data to the second Kinesis stream."
+    }
+  ]
+}

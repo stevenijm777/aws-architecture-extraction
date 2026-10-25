@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Independent Agents",
+      "type": "UserCompanyAgent",
+      "rationale": "Users group icon at far left of the whiteboard; independent insurance agents who request the single page application. Not inside any container."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "CloudFront",
+      "rationale": "Purple icon labeled CLOUDFRONT next to the users; serves the single page application from S3. No container box drawn."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green bucket icon labeled S3 at the top; hosts the single page application served through CloudFront. No container box drawn."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "ApiGateway",
+      "rationale": "Purple icon labeled API GATEWAY in the center; entry point for backend calls. No container box drawn."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda Authorizer",
+      "type": "Lambda",
+      "rationale": "Orange Lambda icon at the bottom labeled AUTHORIZER / LAMBDA; Lambda authorizer invoked by API Gateway to validate access. No container box drawn."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Orange Lambda icon labeled LAMBDA to the right of API Gateway; serverless Python Lambda with the modernized business logic. No container box drawn."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "Orange icon labeled EC2 at the top right; hosts the legacy Tomcat application still called by the Lambda for non-migrated functions. No container box drawn."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Blue icon labeled DYNAMODB at the bottom right; regional cache of user information accessed by the Lambda. No container box drawn."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Independent Agents",
+      "target_label": "CloudFront",
+      "arrow_direction": "forward",
+      "description": "Arrow from users to CloudFront: agents request the single page application."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "Independent Agents",
+      "arrow_direction": "forward",
+      "description": "Return arrow from CloudFront back to users: the application is served to the agents."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "CloudFront",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from S3 down to CloudFront: single page application content served from the S3 bucket through CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "API Gateway",
+      "arrow_direction": "forward",
+      "description": "Arrow from CloudFront to API Gateway: backend calls come into API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda Authorizer",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from API Gateway down to the authorizer Lambda: validates that the caller has access."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "Arrow from API Gateway to the Lambda: invokes the serverless Python Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "EC2",
+      "arrow_direction": "bidirectional",
+      "description": "Double-headed curved arrow between Lambda and EC2: Lambda calls the legacy Tomcat application for non-migrated functions and it calls back down."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from Lambda down to DynamoDB: caching user information."
+    }
+  ]
+}

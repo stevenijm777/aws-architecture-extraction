@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "AutoScaling",
+      "name": "ASG",
+      "type": "AWS",
+      "rationale": "Orange Auto Scaling icon labeled 'ASG' at top (AWS_Icon_8). It sits above the dashed orange box that groups the three EC2 instances, indicating the group is managed by the Auto Scaling Group."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "AWS",
+      "rationale": "Pink icon labeled 'CLOUDFORMATION' on the left (AWS_Icon_7). Outside the dashed box; no explicit line drawn from it."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled 'S3' on the left (AWS_Icon_4), partly hidden by the presenter's hand. Outside the dashed box; three pink arrows fan out from it to the EC2 instances, and a pink line runs along the bottom of the board from the TWD/CNN Center toward it."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (top)",
+      "type": "AWS",
+      "rationale": "Top EC2 icon (AWS_Icon_6) in its own blue outlined box annotated '10', contained inside the dashed orange Auto Scaling Group box."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (middle)",
+      "type": "AWS",
+      "rationale": "Middle EC2 icon (AWS_Icon_3) in its own blue outlined box annotated '10', contained inside the dashed orange Auto Scaling Group box."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (bottom)",
+      "type": "AWS",
+      "rationale": "Bottom EC2 icon (AWS_Icon_2) in its own blue outlined box annotated '10', contained inside the dashed orange Auto Scaling Group box."
+    },
+    {
+      "service": "DirectConnect",
+      "name": "Direct Connect",
+      "type": "AWS",
+      "rationale": "Purple icon labeled 'DIRECT CONNECT' on the right (AWS_Icon_5). Outside the dashed box; receives pink lines from the three EC2 instances, has a pink 'BGP' arrow to NYC and a pink line to the TWD/CNN Center marked with an 'X'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "TWD/CNN Center",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn building labeled 'TWD/CNN CENTER' at lower right, representing the on-premises/external data center. Not inside any container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "NYC Satellite Uplink",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn satellite dish labeled 'NYC' at upper right, an external uplink site. Not inside any container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "ATL Satellite Uplink",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn satellite dish labeled 'ATL' at right, below the NYC dish, an external uplink site. Not inside any container."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3",
+      "target_label": "EC2 (top)",
+      "arrow_direction": "S3 -> EC2 (top)",
+      "description": "Pink arrow from S3 up to the top EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 (middle)",
+      "arrow_direction": "S3 -> EC2 (middle)",
+      "description": "Pink arrow from S3 straight across to the middle EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 (bottom)",
+      "arrow_direction": "S3 -> EC2 (bottom)",
+      "description": "Pink arrow from S3 down to the bottom EC2 instance."
+    },
+    {
+      "source_label": "EC2 (top)",
+      "target_label": "Direct Connect",
+      "arrow_direction": "EC2 (top) -> Direct Connect",
+      "description": "Pink line from the top EC2 instance converging on Direct Connect (no clear arrowhead)."
+    },
+    {
+      "source_label": "EC2 (middle)",
+      "target_label": "Direct Connect",
+      "arrow_direction": "EC2 (middle) -> Direct Connect",
+      "description": "Pink line from the middle EC2 instance converging on Direct Connect (no clear arrowhead)."
+    },
+    {
+      "source_label": "EC2 (bottom)",
+      "target_label": "Direct Connect",
+      "arrow_direction": "EC2 (bottom) -> Direct Connect",
+      "description": "Pink line from the bottom EC2 instance converging on Direct Connect (no clear arrowhead)."
+    },
+    {
+      "source_label": "Direct Connect",
+      "target_label": "NYC Satellite Uplink",
+      "arrow_direction": "Direct Connect -> NYC Satellite Uplink",
+      "description": "Pink arrow labeled 'BGP' from Direct Connect up to the NYC satellite dish."
+    },
+    {
+      "source_label": "Direct Connect",
+      "target_label": "TWD/CNN Center",
+      "arrow_direction": "Direct Connect -> TWD/CNN Center",
+      "description": "Pink line from Direct Connect down to the TWD/CNN Center building, marked with an 'X' (path crossed out / failed); no clear arrowhead."
+    },
+    {
+      "source_label": "TWD/CNN Center",
+      "target_label": "ATL Satellite Uplink",
+      "arrow_direction": "TWD/CNN Center -> ATL Satellite Uplink",
+      "description": "Pink arrow leaving the right side of the building and going up to the ATL satellite dish."
+    },
+    {
+      "source_label": "TWD/CNN Center",
+      "target_label": "S3",
+      "arrow_direction": "TWD/CNN Center -> S3",
+      "description": "Pink line from below the TWD/CNN Center label running along the bottom of the board and up the left side toward S3; the S3 end is hidden behind the presenter, so the endpoint and direction are inferred."
+    }
+  ]
+}

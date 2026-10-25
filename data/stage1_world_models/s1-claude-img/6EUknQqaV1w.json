@@ -1,0 +1,144 @@
+{
+  "entities": [
+    {
+      "service": "KinesisDataStream",
+      "name": "Kinesis Data Streams (Collect)",
+      "type": "AWS",
+      "rationale": "Purple icon top-left labeled 'COLLECT' / 'KINESIS DATA STREAMS'. Receives incoming data via an arrow from the left; not inside any container."
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Kinesis Data Streams (Rules)",
+      "type": "AWS",
+      "rationale": "Purple icon bottom-left labeled 'RULES' / 'KINESIS DATA STREAMS'. Separate second stream for rules; not inside any container."
+    },
+    {
+      "service": "Neptune",
+      "name": "Neptune",
+      "type": "AWS",
+      "rationale": "Blue graph database icon in the center labeled 'NEPTUNE', annotated with '50M+' nearby. Not inside any container."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "Elasticsearch",
+      "type": "AWS",
+      "rationale": "Purple icon top-center labeled 'ELASTICSEARCH', mapped to OpenSearch. Not inside any container."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "AWS",
+      "rationale": "Blue icon bottom-center labeled 'DYNAMODB'. Not inside any container."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch",
+      "type": "AWS",
+      "rationale": "Pink icon on the right labeled 'CLOUDWATCH'. Not inside any container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Slack",
+      "type": "ThirdParty",
+      "rationale": "Slack logo drawn at bottom-right; external notification target reached by the long curved arrow from the Rules Kinesis stream."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Email",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn envelope icon at right, above the Slack logo; represents email notification. No AWS service label is visible, so mapped to an external notification channel."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Shard",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn box labeled 'SHARD' at top-right. It is a labeled box rather than an AWS icon; a curved arrow from its area arcs over the top toward the '50M+' annotation near Neptune. Its exact meaning is not clear from the image alone."
+    },
+    {
+      "service": "User",
+      "name": "Data Source",
+      "type": "User",
+      "rationale": "Not drawn as an icon: implied origin of the arrow entering from the left into the Collect Kinesis stream. Actor type cannot be determined from the image."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Data Source",
+      "target_label": "Kinesis Data Streams (Collect)",
+      "arrow_direction": "forward",
+      "description": "Arrow entering from the left edge into the Collect Kinesis Data Streams icon."
+    },
+    {
+      "source_label": "Kinesis Data Streams (Collect)",
+      "target_label": "Neptune",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from the Collect stream down to Neptune."
+    },
+    {
+      "source_label": "Kinesis Data Streams (Collect)",
+      "target_label": "Kinesis Data Streams (Rules)",
+      "arrow_direction": "forward",
+      "description": "Short downward arrow from below the Collect stream toward the Rules stream."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "Kinesis Data Streams (Rules)",
+      "arrow_direction": "forward",
+      "description": "Small curved arrow from Neptune's left side pointing down toward the Rules stream."
+    },
+    {
+      "source_label": "Kinesis Data Streams (Rules)",
+      "target_label": "Neptune",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from the Rules stream up to the bottom-left of Neptune."
+    },
+    {
+      "source_label": "Kinesis Data Streams (Rules)",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Arrow from the Rules stream right to DynamoDB."
+    },
+    {
+      "source_label": "Kinesis Data Streams (Rules)",
+      "target_label": "Slack",
+      "arrow_direction": "forward",
+      "description": "Long curved arrow from the Rules stream sweeping under DynamoDB and ending at the right near the Slack logo and envelope."
+    },
+    {
+      "source_label": "Kinesis Data Streams (Rules)",
+      "target_label": "Email",
+      "arrow_direction": "forward",
+      "description": "Same long curved arrow ends between the envelope and the Slack logo, so it plausibly targets both notification channels."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "Elasticsearch",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from Neptune up to Elasticsearch."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "CloudWatch",
+      "arrow_direction": "forward",
+      "description": "Straight horizontal arrow from Neptune right to CloudWatch."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from Neptune down to DynamoDB."
+    },
+    {
+      "source_label": "Elasticsearch",
+      "target_label": "CloudWatch",
+      "arrow_direction": "forward",
+      "description": "Arrow from the right side of Elasticsearch down to CloudWatch."
+    },
+    {
+      "source_label": "Shard",
+      "target_label": "Neptune",
+      "arrow_direction": "forward",
+      "description": "Curved line starting above the SHARD box, arcing over the top of the board and ending in an arrowhead at the '50M+' annotation above Neptune. The top of the arc is cut off by the frame, so the endpoints are uncertain."
+    }
+  ]
+}

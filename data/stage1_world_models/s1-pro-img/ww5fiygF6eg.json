@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDrone",
+      "name": "Drone",
+      "type": "actor",
+      "rationale": "Drone icon representing the edge device."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "3rd Party Computer",
+      "type": "system",
+      "rationale": "Computer icon labeled '3rd Party'."
+    },
+    {
+      "service": "EventBridge",
+      "name": "CloudWatch Event",
+      "type": "cloud service",
+      "rationale": "Icon labeled 'CLOUDWATCH EVENT'."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "cloud service",
+      "rationale": "Icon labeled 'S3'."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "cloud service",
+      "rationale": "Icon labeled 'STEP FUNCTIONS'."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "cloud service",
+      "rationale": "Icon labeled 'LAMBDA'."
+    },
+    {
+      "service": "StorageGateway",
+      "name": "Storage Gateway",
+      "type": "cloud service",
+      "rationale": "Icon labeled 'STORAGE GATEWAY'."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Premises Environment",
+      "type": "group",
+      "rationale": "Solid box containing the Server and Database."
+    },
+    {
+      "service": "EC2",
+      "name": "Server",
+      "type": "cloud service",
+      "rationale": "Icon labeled 'SERVER', drawn inside the OnPremDC box."
+    },
+    {
+      "service": "RDS",
+      "name": "Database",
+      "type": "cloud service",
+      "rationale": "Icon labeled 'DATABASE', drawn inside the OnPremDC box."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Drone",
+      "target_label": "S3",
+      "arrow_direction": "->",
+      "description": "Long curved arrow from Drone to S3."
+    },
+    {
+      "source_label": "Drone",
+      "target_label": "3rd Party Computer",
+      "arrow_direction": "->",
+      "description": "Arrow from Drone to 3rd Party Computer."
+    },
+    {
+      "source_label": "3rd Party Computer",
+      "target_label": "Drone",
+      "arrow_direction": "->",
+      "description": "Arrow from 3rd Party Computer to Drone."
+    },
+    {
+      "source_label": "3rd Party Computer",
+      "target_label": "Lambda",
+      "arrow_direction": "->",
+      "description": "Long curved arrow labeled 'API' from 3rd Party Computer to Lambda."
+    },
+    {
+      "source_label": "CloudWatch Event",
+      "target_label": "Step Functions",
+      "arrow_direction": "->",
+      "description": "Arrow from CloudWatch Event to Step Functions."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Lambda",
+      "arrow_direction": "->",
+      "description": "Arrow from Step Functions to Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "S3",
+      "arrow_direction": "->",
+      "description": "Arrow from Lambda to S3."
+    },
+    {
+      "source_label": "Server",
+      "target_label": "Storage Gateway",
+      "arrow_direction": "->",
+      "description": "Arrow from Server to Storage Gateway."
+    },
+    {
+      "source_label": "Storage Gateway",
+      "target_label": "S3",
+      "arrow_direction": "->",
+      "description": "Arrow from Storage Gateway to S3."
+    }
+  ]
+}

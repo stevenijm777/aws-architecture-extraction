@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "CLI",
+      "type": "actor",
+      "rationale": "User icon labeled CLI on the upper left, representing developer CLI interface."
+    },
+    {
+      "service": "UserConsumerWeb",
+      "name": "Browser",
+      "type": "actor",
+      "rationale": "Group user icon labeled Browser on the lower left, representing end-user browser interface."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Deployment Frontend)",
+      "type": "compute",
+      "rationale": "Middle-left EC2 instance service handling deployment ingestion behind ALB."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DYNAMO DB",
+      "type": "database",
+      "rationale": "DynamoDB icon at top center labeled DYNAMO DB, used to track deployment state."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "queue",
+      "rationale": "SQS icon in the middle center labeled SQS, decoupling deployment requests."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Deployment Backend)",
+      "type": "compute",
+      "rationale": "Middle-right EC2 instance service pulling deployment requests from SQS."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Invocation Service)",
+      "type": "compute",
+      "rationale": "Bottom-center EC2 instance service handling web/browser requests and authorization."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "compute",
+      "rationale": "Lambda icon at bottom right labeled LAMBDA, located across the green line account boundary."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CLI",
+      "target_label": "EC2 (Deployment Frontend)",
+      "arrow_direction": "FORWARD",
+      "description": "CLI deploys code to the frontend deployment web service on EC2."
+    },
+    {
+      "source_label": "EC2 (Deployment Frontend)",
+      "target_label": "DYNAMO DB",
+      "arrow_direction": "FORWARD",
+      "description": "Frontend deployment service updates and tracks state in DynamoDB."
+    },
+    {
+      "source_label": "EC2 (Deployment Frontend)",
+      "target_label": "SQS",
+      "arrow_direction": "FORWARD",
+      "description": "Frontend deployment service enqueues deployment requests to SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "EC2 (Deployment Backend)",
+      "arrow_direction": "FORWARD",
+      "description": "Backend deployment worker reads deployment requests from SQS."
+    },
+    {
+      "source_label": "EC2 (Deployment Backend)",
+      "target_label": "LAMBDA",
+      "arrow_direction": "FORWARD",
+      "description": "Backend worker creates/deploys the Lambda function across account boundary."
+    },
+    {
+      "source_label": "Browser",
+      "target_label": "EC2 (Invocation Service)",
+      "arrow_direction": "FORWARD",
+      "description": "Browser makes calls to the internal invocation service on EC2."
+    },
+    {
+      "source_label": "EC2 (Invocation Service)",
+      "target_label": "LAMBDA",
+      "arrow_direction": "FORWARD",
+      "description": "Invocation service executes customer Lambda function across account boundary."
+    }
+  ]
+}

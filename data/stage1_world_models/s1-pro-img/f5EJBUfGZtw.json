@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "Expedia Group",
+      "type": "actor",
+      "rationale": "Represents the external source of data, labeled 'Expedia Group'."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (Input)",
+      "type": "storage",
+      "rationale": "Amazon S3 bucket receiving data from Expedia Group."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "compute",
+      "rationale": "Amazon EC2 instance processing data from the input S3 bucket."
+    },
+    {
+      "service": "Glue",
+      "name": "Glue",
+      "type": "analytics",
+      "rationale": "AWS Glue processing data from the input S3 bucket."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (CSV)",
+      "type": "storage",
+      "rationale": "Amazon S3 bucket storing processed CSV data from EC2 and Glue."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Salesforce",
+      "type": "external system",
+      "rationale": "External system (Salesforce) receiving data from the architecture."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "compute",
+      "rationale": "Amazon ECS service initiating the downstream process."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora",
+      "type": "database",
+      "rationale": "Amazon Aurora database receiving data from ECS."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "AWS Lambda function triggered by Aurora."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "integration",
+      "rationale": "Amazon SQS queue receiving messages from Lambda and sending them to Salesforce."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Expedia Group",
+      "target_label": "S3 (Input)",
+      "arrow_direction": "directed",
+      "description": "Data flows from Expedia Group to the input S3 bucket."
+    },
+    {
+      "source_label": "S3 (Input)",
+      "target_label": "EC2",
+      "arrow_direction": "directed",
+      "description": "Data flows from the input S3 bucket to EC2 for processing."
+    },
+    {
+      "source_label": "S3 (Input)",
+      "target_label": "Glue",
+      "arrow_direction": "directed",
+      "description": "Data flows from the input S3 bucket to Glue for processing."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "directed",
+      "description": "Processed data flows from EC2 to the output S3 bucket (CSV)."
+    },
+    {
+      "source_label": "Glue",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "directed",
+      "description": "Processed data flows from Glue to the output S3 bucket (CSV)."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "Aurora",
+      "arrow_direction": "directed",
+      "description": "ECS sends data to Aurora."
+    },
+    {
+      "source_label": "Aurora",
+      "target_label": "Lambda",
+      "arrow_direction": "directed",
+      "description": "Aurora triggers Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "directed",
+      "description": "Lambda sends messages to SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Salesforce",
+      "arrow_direction": "directed",
+      "description": "SQS sends messages to Salesforce."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerTV",
+      "name": "Smart TV",
+      "type": "User",
+      "rationale": "Icon drawn as a television screen on the far left with labels logs, Perf, User."
+    },
+    {
+      "service": "Kinesis",
+      "name": "Kinesis",
+      "type": "Service",
+      "rationale": "Icon AWS_Icon_3 at (794,404) labeled KINESIS."
+    },
+    {
+      "service": "Firehose",
+      "name": "Kinesis Firehose",
+      "type": "Service",
+      "rationale": "Icon AWS_Icon_5 at (1020,205) labeled KINESIS FIREHOSE."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "Service",
+      "rationale": "Icon AWS_Icon_1 at (1025,523) labeled S3."
+    },
+    {
+      "service": "RedShift",
+      "name": "Redshift",
+      "type": "Service",
+      "rationale": "Icon AWS_Icon_4 at (1289,210) labeled REDSHIFT."
+    },
+    {
+      "service": "QuickSight",
+      "name": "QuickSight",
+      "type": "Service",
+      "rationale": "Icon AWS_Icon_2 at (1294,485) labeled QUICKSIGHT."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Smart TV",
+      "target_label": "Kinesis",
+      "arrow_direction": "pointing_to_target",
+      "description": "Smart TV sends logs, performance, and user data to Kinesis."
+    },
+    {
+      "source_label": "Kinesis",
+      "target_label": "Kinesis Firehose",
+      "arrow_direction": "pointing_to_target",
+      "description": "Kinesis streams data to Kinesis Firehose."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "S3",
+      "arrow_direction": "pointing_to_target",
+      "description": "Kinesis Firehose delivers raw or transformed data to S3 bucket."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "Redshift",
+      "arrow_direction": "pointing_to_target",
+      "description": "Kinesis Firehose loads data into Redshift data warehouse."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "QuickSight",
+      "arrow_direction": "pointing_to_target",
+      "description": "Redshift feeds query results to QuickSight for dashboards and reporting."
+    }
+  ]
+}

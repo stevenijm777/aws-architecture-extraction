@@ -1,0 +1,162 @@
+{
+  "entities": [
+    {
+      "service": "EKS",
+      "name": "EKS Meta Manager",
+      "type": "AWS Service",
+      "rationale": "Top left icon, labeled 'EKS' and 'META MANAGER'."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "Elasticsearch Neo4j",
+      "type": "AWS Service",
+      "rationale": "Icon below EKS, labeled 'ELASTIC SEARCH NEO4J'."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Data Lake",
+      "type": "AWS Service",
+      "rationale": "Top middle icon inside the dashed container, labeled 'S3 DATALAKE' and '60tb'."
+    },
+    {
+      "service": "MSK",
+      "name": "Kafka",
+      "type": "AWS Service",
+      "rationale": "Middle left icon inside the dashed container, labeled 'KAFKA' and '600 topics'."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "AWS Service",
+      "rationale": "Middle right icon inside the dashed container, labeled 'EMR'."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "AWS Service",
+      "rationale": "Top right icon, labeled 'RDS'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Vertica",
+      "type": "Third Party Service",
+      "rationale": "Middle right icon, labeled 'VERTICA'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Multiple Data Sources",
+      "type": "Third Party Service",
+      "rationale": "Bottom left icon, labeled 'MULTIPLE DATA SOURCES'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Applications",
+      "type": "Third Party Service",
+      "rationale": "Bottom middle icon, labeled 'APPLICATIONS'."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "DA/DS",
+      "type": "Actor",
+      "rationale": "Bottom right icon representing users, labeled 'DA/DS' (Data Analyst / Data Scientist)."
+    },
+    {
+      "service": "VPC",
+      "name": "Data Lake Container",
+      "type": "Group",
+      "rationale": "Dashed blue box grouping S3, Kafka, and EMR together."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Frontend",
+      "type": "Third Party Service",
+      "rationale": "Implied source of the incoming arrow on the far left, labeled 'F.E'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Frontend",
+      "target_label": "EKS Meta Manager",
+      "arrow_direction": "right",
+      "description": "Arrow pointing from the left (F.E) into EKS."
+    },
+    {
+      "source_label": "EKS Meta Manager",
+      "target_label": "Elasticsearch Neo4j",
+      "arrow_direction": "down",
+      "description": "Arrow pointing down from EKS to Elasticsearch."
+    },
+    {
+      "source_label": "EKS Meta Manager",
+      "target_label": "S3 Data Lake",
+      "arrow_direction": "right",
+      "description": "Arrow pointing right from EKS to the Data Lake Container (S3)."
+    },
+    {
+      "source_label": "Multiple Data Sources",
+      "target_label": "EKS Meta Manager",
+      "arrow_direction": "up-right",
+      "description": "Long arrow pointing up and right from Multiple Data Sources to EKS."
+    },
+    {
+      "source_label": "Multiple Data Sources",
+      "target_label": "Kafka",
+      "arrow_direction": "up",
+      "description": "Arrow pointing up from Multiple Data Sources to Kafka."
+    },
+    {
+      "source_label": "Kafka",
+      "target_label": "Multiple Data Sources",
+      "arrow_direction": "down",
+      "description": "Arrow pointing down from Kafka to Multiple Data Sources."
+    },
+    {
+      "source_label": "Applications",
+      "target_label": "EMR",
+      "arrow_direction": "up",
+      "description": "Arrow pointing up from Applications to EMR."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "Applications",
+      "arrow_direction": "down",
+      "description": "Arrow pointing down from EMR to Applications."
+    },
+    {
+      "source_label": "Kafka",
+      "target_label": "S3 Data Lake",
+      "arrow_direction": "up",
+      "description": "Arrow pointing up from Kafka to S3."
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "Kafka",
+      "arrow_direction": "down",
+      "description": "Arrow pointing down from S3 to Kafka."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3 Data Lake",
+      "arrow_direction": "up",
+      "description": "Arrow pointing up from EMR to S3."
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "EMR",
+      "arrow_direction": "down",
+      "description": "Arrow pointing down from S3 to EMR."
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "RDS",
+      "arrow_direction": "right",
+      "description": "Arrow pointing right from the Data Lake Container (S3) to RDS."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "Vertica",
+      "arrow_direction": "right",
+      "description": "Arrow pointing right from the Data Lake Container (EMR) to Vertica."
+    }
+  ]
+}

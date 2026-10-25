@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Pathologist",
+      "type": "UserConsumerHospital",
+      "rationale": "White outlined icon of a doctor/pathologist at top left of the board. Standalone actor, not inside any container. Pathologists annotate/label images and validate models on the Kubernetes platform."
+    },
+    {
+      "service": "User",
+      "name": "Hospital",
+      "type": "UserConsumerHospital",
+      "rationale": "White outlined hospital building icon at top right of the board. Standalone actor, not inside any container. Hospitals/biologists/clients send medical images to S3 and consume inference."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "EKS",
+      "rationale": "Orange Kubernetes icon labelled 'EKS' at center top (AWS_Icon_6). Standalone, no container. Hosts the labelling product for pathologists and the inference serving."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (raw images)",
+      "type": "S3",
+      "rationale": "Green bucket icon labelled 'S3' on the left (AWS_Icon_4), annotated '5TB'. Standalone, no container. Stores medical images sent by hospitals, about 5 TB per project."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "SageMaker",
+      "rationale": "Teal icon labelled 'SAGEMAKER' in the center (AWS_Icon_5). Standalone, no container. Trains one model per project using enriched data with Docker containers."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (models)",
+      "type": "S3",
+      "rationale": "Green bucket icon labelled 'S3' on the right (AWS_Icon_3). Standalone, no container. Stores trained models and results output by SageMaker."
+    },
+    {
+      "service": "FSX",
+      "name": "FSx",
+      "type": "FSX",
+      "rationale": "Green icon labelled 'FSx' at bottom left (AWS_Icon_2). Standalone, no container. Used with SageMaker training for I/O performance."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "IAM",
+      "rationale": "Red icon labelled 'IAM' at bottom right (AWS_Icon_1). Standalone, no container. Used with SageMaker for security and data access control/compliance."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Hospital",
+      "target_label": "S3 (raw images)",
+      "arrow_direction": "Hospital -> S3 (raw images)",
+      "description": "Long curved green arrow from the hospital icon sweeping down to the left S3 bucket (5TB): hospitals send medical images into S3."
+    },
+    {
+      "source_label": "Pathologist",
+      "target_label": "EKS",
+      "arrow_direction": "Pathologist -- EKS (no arrowhead visible)",
+      "description": "Short line from the pathologist icon down to the EKS icon: pathologists use the Kubernetes platform to annotate images and validate models."
+    },
+    {
+      "source_label": "S3 (raw images)",
+      "target_label": "EKS",
+      "arrow_direction": "S3 (raw images) -> EKS",
+      "description": "Curved arrow from the left S3 bucket up to EKS: images are loaded into the Kubernetes product to show to pathologists."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "SageMaker",
+      "arrow_direction": "EKS -> SageMaker",
+      "description": "Curved arrow from EKS down to SageMaker: enriched/annotated data is used to train a model per project."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "S3 (models)",
+      "arrow_direction": "SageMaker -> S3 (models)",
+      "description": "Arrow from SageMaker to the right S3 bucket: trained model is stored in an S3 bucket."
+    },
+    {
+      "source_label": "S3 (models)",
+      "target_label": "EKS",
+      "arrow_direction": "S3 (models) -> EKS",
+      "description": "Curved arrow from the right S3 bucket up to EKS: model and results are exported to the Kubernetes product for validation and inference."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "FSx",
+      "arrow_direction": "SageMaker -- FSx (no arrowhead)",
+      "description": "Plain line between SageMaker and FSx: SageMaker training uses FSx for I/O performance."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "IAM",
+      "arrow_direction": "SageMaker -- IAM (no arrowhead)",
+      "description": "Plain line between SageMaker and IAM: SageMaker training uses IAM for security and data access control."
+    }
+  ]
+}

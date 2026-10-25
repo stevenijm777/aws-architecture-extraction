@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "AWS Service",
+      "rationale": "AWS icon labeled CLOUDFORMATION"
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS Service",
+      "rationale": "AWS icon labeled S3"
+    },
+    {
+      "service": "AutoScaling",
+      "name": "ASG",
+      "type": "AWS Service",
+      "rationale": "AWS icon labeled ASG"
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Top",
+      "type": "AWS Service",
+      "rationale": "AWS icon labeled EC2, contained within the dashed ASG boundary"
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Middle",
+      "type": "AWS Service",
+      "rationale": "AWS icon labeled EC2, contained within the dashed ASG boundary"
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Bottom",
+      "type": "AWS Service",
+      "rationale": "AWS icon labeled EC2, contained within the dashed ASG boundary"
+    },
+    {
+      "service": "DirectConnect",
+      "name": "Direct Connect",
+      "type": "AWS Service",
+      "rationale": "AWS icon labeled DIRECT CONNECT"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "NYC Uplink",
+      "type": "External System",
+      "rationale": "Satellite dish icon labeled NYC"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "ATL Uplink",
+      "type": "External System",
+      "rationale": "Satellite dish icon labeled ATL"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "TWD/CNN Center",
+      "type": "External System",
+      "rationale": "Building icon labeled TWD/CNN CENTER"
+    },
+    {
+      "service": "Group",
+      "name": "ASG Boundary",
+      "type": "Container",
+      "rationale": "Dashed box grouping the three EC2 instances, representing the scope of the Auto Scaling Group"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "TWD/CNN Center",
+      "target_label": "S3",
+      "arrow_direction": "UP",
+      "description": "Long line originating from TWD/CNN Center, routing along the bottom and up to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 Top",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow connecting S3 to the top EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 Middle",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow connecting S3 to the middle EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 Bottom",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow connecting S3 to the bottom EC2 instance."
+    },
+    {
+      "source_label": "EC2 Top",
+      "target_label": "Direct Connect",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow connecting the top EC2 instance to Direct Connect."
+    },
+    {
+      "source_label": "EC2 Middle",
+      "target_label": "Direct Connect",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow connecting the middle EC2 instance to Direct Connect."
+    },
+    {
+      "source_label": "EC2 Bottom",
+      "target_label": "Direct Connect",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow connecting the bottom EC2 instance to Direct Connect."
+    },
+    {
+      "source_label": "Direct Connect",
+      "target_label": "NYC Uplink",
+      "arrow_direction": "UP_RIGHT",
+      "description": "Arrow labeled 'BCP' connecting Direct Connect to the NYC uplink."
+    },
+    {
+      "source_label": "Direct Connect",
+      "target_label": "TWD/CNN Center",
+      "arrow_direction": "DOWN",
+      "description": "Arrow labeled 'X-' connecting Direct Connect to TWD/CNN Center."
+    },
+    {
+      "source_label": "TWD/CNN Center",
+      "target_label": "ATL Uplink",
+      "arrow_direction": "UP",
+      "description": "Arrow connecting TWD/CNN Center to the ATL uplink."
+    }
+  ]
+}

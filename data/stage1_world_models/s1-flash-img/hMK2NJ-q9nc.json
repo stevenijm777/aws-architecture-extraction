@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "AutoScaling",
+      "name": "ASG",
+      "type": "AWS Service",
+      "rationale": "Located at the top center above the grouped EC2 instances."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Top",
+      "type": "AWS Service",
+      "rationale": "Top instance inside the ASG dashed box."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Middle",
+      "type": "AWS Service",
+      "rationale": "Middle instance inside the ASG dashed box."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Bottom",
+      "type": "AWS Service",
+      "rationale": "Bottom instance inside the ASG dashed box."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CLOUDFORMATION",
+      "type": "AWS Service",
+      "rationale": "Located on the upper left side of the whiteboard."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS Service",
+      "rationale": "Located on the lower left side below CloudFormation."
+    },
+    {
+      "service": "DirectConnect",
+      "name": "DIRECT CONNECT",
+      "type": "AWS Service",
+      "rationale": "Purple Direct Connect icon located to the right of the EC2 instances."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "TWD/CNN CENTER",
+      "type": "On-Premises Facility",
+      "rationale": "Building icon labeled TWD/CNN CENTER at the bottom right."
+    },
+    {
+      "service": "UserCompanyHeadEnd",
+      "name": "NYC",
+      "type": "External Node",
+      "rationale": "Satellite dish icon labeled NYC at top right."
+    },
+    {
+      "service": "UserCompanyHeadEnd",
+      "name": "ATL",
+      "type": "External Node",
+      "rationale": "Satellite dish icon labeled ATL at middle right."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3",
+      "target_label": "EC2 Top",
+      "arrow_direction": "right",
+      "description": "Pink arrow from S3 pointing to the top EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 Middle",
+      "arrow_direction": "right",
+      "description": "Pink arrow from S3 pointing to the middle EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 Bottom",
+      "arrow_direction": "right",
+      "description": "Pink arrow from S3 pointing to the bottom EC2 instance."
+    },
+    {
+      "source_label": "DIRECT CONNECT",
+      "target_label": "EC2 Top",
+      "arrow_direction": "left",
+      "description": "Line connecting Direct Connect to top EC2 instance."
+    },
+    {
+      "source_label": "DIRECT CONNECT",
+      "target_label": "EC2 Middle",
+      "arrow_direction": "left",
+      "description": "Line connecting Direct Connect to middle EC2 instance."
+    },
+    {
+      "source_label": "DIRECT CONNECT",
+      "target_label": "EC2 Bottom",
+      "arrow_direction": "left",
+      "description": "Line connecting Direct Connect to bottom EC2 instance."
+    },
+    {
+      "source_label": "DIRECT CONNECT",
+      "target_label": "NYC",
+      "arrow_direction": "right",
+      "description": "Pink arrow labeled BcP pointing from Direct Connect to NYC satellite dish."
+    },
+    {
+      "source_label": "DIRECT CONNECT",
+      "target_label": "TWD/CNN CENTER",
+      "arrow_direction": "down",
+      "description": "Line labeled X- connecting Direct Connect to TWD/CNN CENTER building."
+    },
+    {
+      "source_label": "TWD/CNN CENTER",
+      "target_label": "ATL",
+      "arrow_direction": "up",
+      "description": "Pink arrow pointing from TWD/CNN CENTER to ATL satellite dish."
+    },
+    {
+      "source_label": "TWD/CNN CENTER",
+      "target_label": "S3",
+      "arrow_direction": "left",
+      "description": "Pink line extending from TWD/CNN CENTER along the bottom toward S3."
+    }
+  ]
+}

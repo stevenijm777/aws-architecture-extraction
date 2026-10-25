@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "UserConsumerWebMobile",
+      "type": "User",
+      "rationale": "Stick figure drawn at upper left, outside the dashed CDN lines; has an arrow going to the CDN and a curved arrow returning from the CDN."
+    },
+    {
+      "service": "User",
+      "name": "UserConsumerWeb",
+      "type": "User",
+      "rationale": "Second stick figure drawn at lower left, outside the dashed CDN lines; has an arrow pointing into the CDN at the API Gateway level."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CDN",
+      "type": "CloudFront",
+      "rationale": "Area labelled 'CDN' delimited by two vertical dashed lines between the users and the AWS services; acts as the edge layer in front of S3, AppSync and API Gateway. No icon, hand-written label only."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green bucket icon labelled 'S3' (AWS_Icon_6 at 805,215), to the right of the CDN dashed lines; connected to the CDN by a double-headed arrow."
+    },
+    {
+      "service": "AppSync",
+      "name": "AppSync",
+      "type": "AppSync",
+      "rationale": "Red icon labelled 'APPSYNC' (AWS_Icon_5 at 809,380), to the right of the CDN; receives an arrow from the CDN and has arrows to Lambda and DynamoDB."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "ApiGateway",
+      "rationale": "Purple icon labelled 'API GATEWAY' (AWS_Icon_1 at 800,600), to the right of the CDN; receives an arrow from the CDN and has a curved arrow up to Lambda."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Orange icon labelled 'LAMBDA' (AWS_Icon_3 at 1005,386) in the centre; receives arrows from AppSync and API Gateway, connected to DynamoDB and SQS."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Blue icon labelled 'DYNAMODB' (AWS_Icon_4 at 1201,385) on the right; double-headed arrow with Lambda and a direct line from AppSync routed over the top of Lambda."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Pink icon labelled 'SQS' (AWS_Icon_2 at 1082,592) below Lambda; one arrow from Lambda down to SQS and a curved arrow from SQS back up to Lambda."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "UserConsumerWebMobile",
+      "target_label": "CDN",
+      "arrow_direction": "forward",
+      "description": "Arrow from the upper stick figure to the CDN dashed line."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "UserConsumerWebMobile",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from the CDN dashed line back to the upper stick figure."
+    },
+    {
+      "source_label": "UserConsumerWeb",
+      "target_label": "CDN",
+      "arrow_direction": "forward",
+      "description": "Arrow from the lower stick figure to the CDN dashed line."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "Double-headed arrow between the CDN right dashed line and S3."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "AppSync",
+      "arrow_direction": "forward",
+      "description": "Arrow from the CDN to AppSync."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "API Gateway",
+      "arrow_direction": "forward",
+      "description": "Arrow from the CDN to API Gateway."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "Arrow from AppSync to Lambda."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Line leaving AppSync, going up and over Lambda, ending with an arrowhead at the top of DynamoDB."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from API Gateway up to Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "bidirectional",
+      "description": "Double-headed arrow between Lambda and DynamoDB."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "forward",
+      "description": "Arrow from Lambda down to SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from SQS back up to Lambda."
+    }
+  ]
+}

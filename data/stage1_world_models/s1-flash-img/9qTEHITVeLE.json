@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "compute",
+      "rationale": "Amazon EKS cluster running Front End and Meta Manager components"
+    },
+    {
+      "service": "OpenSearch",
+      "name": "ELASTIC SEARCH NEO4J",
+      "type": "database",
+      "rationale": "ElasticSearch and Neo4j database linked from EKS"
+    },
+    {
+      "service": "S3",
+      "name": "S3 Data Lake",
+      "type": "storage",
+      "rationale": "Amazon S3 Data Lake located inside the dashed data platform container"
+    },
+    {
+      "service": "MSK",
+      "name": "Kafka",
+      "type": "analytics",
+      "rationale": "Kafka streaming platform located inside the dashed data platform container"
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "analytics",
+      "rationale": "Amazon EMR cluster located inside the dashed data platform container"
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "Amazon RDS relational database receiving processed data from S3"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Vertica",
+      "type": "database",
+      "rationale": "Vertica analytics database receiving processed data from EMR"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Multiple Data Sources",
+      "type": "database",
+      "rationale": "Source systems feeding data into Kafka and Meta Manager"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Applications",
+      "type": "application",
+      "rationale": "Downstream/upstream applications interacting with EMR"
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "DA/DS",
+      "type": "actor",
+      "rationale": "Data Analysts and Data Scientists user persona"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "EKS",
+      "target_label": "ELASTIC SEARCH NEO4J",
+      "arrow_direction": "down",
+      "description": "EKS connects downward to ElasticSearch Neo4j"
+    },
+    {
+      "source_label": "Multiple Data Sources",
+      "target_label": "EKS",
+      "arrow_direction": "up",
+      "description": "Pink connection from Multiple Data Sources up to Meta Manager in EKS"
+    },
+    {
+      "source_label": "Multiple Data Sources",
+      "target_label": "Kafka",
+      "arrow_direction": "both",
+      "description": "Bi-directional data flow between Multiple Data Sources and Kafka"
+    },
+    {
+      "source_label": "Applications",
+      "target_label": "EMR",
+      "arrow_direction": "both",
+      "description": "Bi-directional data flow between Applications and EMR"
+    },
+    {
+      "source_label": "Kafka",
+      "target_label": "S3 Data Lake",
+      "arrow_direction": "up",
+      "description": "Kafka streams data up to S3 Data Lake"
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "Kafka",
+      "arrow_direction": "down",
+      "description": "Data flows down from S3 Data Lake back to Kafka topics"
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3 Data Lake",
+      "arrow_direction": "up",
+      "description": "EMR processes and syncs data with S3 Data Lake"
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "RDS",
+      "arrow_direction": "right",
+      "description": "Data exported from S3 Data Lake to RDS"
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "Vertica",
+      "arrow_direction": "right",
+      "description": "Data exported from EMR to Vertica"
+    }
+  ]
+}

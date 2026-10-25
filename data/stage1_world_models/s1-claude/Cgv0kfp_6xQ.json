@@ -1,0 +1,138 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "iOS",
+      "type": "UserConsumerMobile",
+      "rationale": "Phone icon labeled IOS at top (AWS_Icon_9 region); sender client that sends the snap to the gateway. Outside the EKS dashed box."
+    },
+    {
+      "service": "User",
+      "name": "Android",
+      "type": "UserConsumerMobile",
+      "rationale": "Phone icon labeled ANDROID at top right; recipient client that receives the pushed message. Outside the EKS dashed box."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "EKS",
+      "rationale": "Dashed container labeled EKS that contains the GW, MEDIA, MCS, FRIEND GRAPH and SNAP DB services. Annotated with 900+ EKS clusters, 1000+ instances."
+    },
+    {
+      "service": "EKS",
+      "name": "GW",
+      "type": "EKS",
+      "rationale": "Box labeled GW (gateway) drawn on the top border of the EKS dashed container; a custom gateway service built on EKS."
+    },
+    {
+      "service": "EKS",
+      "name": "Media",
+      "type": "EKS",
+      "rationale": "EKS icon labeled MEDIA (AWS_Icon_6) inside the EKS dashed container; media delivery service."
+    },
+    {
+      "service": "EKS",
+      "name": "MCS",
+      "type": "EKS",
+      "rationale": "EKS icon labeled MCS (AWS_Icon_7) inside the EKS dashed container; messaging core service."
+    },
+    {
+      "service": "EKS",
+      "name": "Friend Graph",
+      "type": "EKS",
+      "rationale": "EKS icon labeled FRIEND GRAPH (AWS_Icon_3) inside the EKS dashed container."
+    },
+    {
+      "service": "EKS",
+      "name": "Snap DB",
+      "type": "EKS",
+      "rationale": "EKS icon labeled SNAP DB (AWS_Icon_4) inside the EKS dashed container; custom database layer fronting DynamoDB."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "CloudFront",
+      "rationale": "Purple icon labeled CLOUDFRONT (AWS_Icon_8), left of the EKS box; receives media from the Media service."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green bucket icon labeled S3 (AWS_Icon_2), below CloudFront; persists snap media."
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ElastiCache",
+      "type": "ElastiCache",
+      "rationale": "Blue icon labeled ELASTICACHE (AWS_Icon_5), right of the EKS box; stores connection/server ID metadata looked up by MCS."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Blue icon labeled DYNAMODB (AWS_Icon_1), below the EKS box; stores metadata behind Snap DB. Annotated 400TB, 2B+ rows/min."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "iOS",
+      "target_label": "GW",
+      "arrow_direction": "iOS -> GW",
+      "description": "Pink arrow from the iOS phone down to the GW box; the app sends the snap through the gateway."
+    },
+    {
+      "source_label": "GW",
+      "target_label": "Media",
+      "arrow_direction": "GW -> Media",
+      "description": "Pink arrow from GW down to the MEDIA service."
+    },
+    {
+      "source_label": "GW",
+      "target_label": "MCS",
+      "arrow_direction": "GW -> MCS",
+      "description": "Pink arrow from GW down to the MCS service."
+    },
+    {
+      "source_label": "Media",
+      "target_label": "CloudFront",
+      "arrow_direction": "Media -> CloudFront",
+      "description": "Pink arrow from MEDIA leftwards to CloudFront; media is sent to CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3",
+      "arrow_direction": "CloudFront -> S3",
+      "description": "Pink arrow from CloudFront down to S3; media persisted in S3."
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "ElastiCache",
+      "arrow_direction": "MCS -> ElastiCache",
+      "description": "Pink arrow from MCS rightwards to ElastiCache; lookup of connection/server ID."
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "Friend Graph",
+      "arrow_direction": "MCS -> Friend Graph",
+      "description": "Pink arrow from MCS curving down-left to FRIEND GRAPH."
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "Snap DB",
+      "arrow_direction": "MCS -> Snap DB",
+      "description": "Pink arrow from MCS down to SNAP DB."
+    },
+    {
+      "source_label": "Snap DB",
+      "target_label": "DynamoDB",
+      "arrow_direction": "Snap DB -> DynamoDB",
+      "description": "Pink arrow from SNAP DB down out of the EKS box to DynamoDB; metadata stored in DynamoDB."
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "Android",
+      "arrow_direction": "MCS -> Android",
+      "description": "Pink arrow from MCS up past the GW to the Android phone; message pushed to the recipient over the persistent connection."
+    }
+  ]
+}

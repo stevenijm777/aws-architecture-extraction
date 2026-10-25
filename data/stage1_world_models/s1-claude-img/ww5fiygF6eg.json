@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDrone",
+      "name": "Drone",
+      "type": "User",
+      "rationale": "Drone icon drawn at left of dashed vertical line, above the 3rd party computer; captures data that is uploaded to S3. Outside the AWS area (left of dashed divider)."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "3rd Party",
+      "type": "ThirdParty",
+      "rationale": "Computer/workstation icon labeled '3rd Party' in green handwriting, left of the dashed vertical divider (external to AWS). Grouped visually with the drone."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch Event",
+      "type": "AWS",
+      "rationale": "Icon labeled 'CLOUDWATCH EVENT' (AWS_Icon_4), right of dashed divider; scheduled event that triggers Step Functions."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled 'S3' (AWS_Icon_7), top center."
+    },
+    {
+      "service": "StorageGateway",
+      "name": "Storage Gateway",
+      "type": "AWS",
+      "rationale": "Green icon labeled 'STORAGE GATEWAY' (AWS_Icon_6), right of S3."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "AWS",
+      "rationale": "Pink icon labeled 'STEP FUNCTIONS' (AWS_Icon_2), center."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "AWS",
+      "rationale": "Orange icon labeled 'LAMBDA' (AWS_Icon_1), below-right of Step Functions."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Premises (Server + Database box)",
+      "type": "ThirdParty",
+      "rationale": "White rectangular box on the right containing the 'SERVER' and 'DATABASE' icons; represents the on-premises environment container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Server",
+      "type": "ThirdParty",
+      "rationale": "Icon labeled 'SERVER' (AWS_Icon_5) drawn inside the white on-premises box, above Database."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Database",
+      "type": "ThirdParty",
+      "rationale": "Icon labeled 'DATABASE' drawn inside the white on-premises box, below Server."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Drone",
+      "target_label": "S3",
+      "arrow_direction": "Drone -> S3",
+      "description": "Curved arrow arcing from the drone over the top to the S3 bucket (drone data upload)."
+    },
+    {
+      "source_label": "Drone",
+      "target_label": "3rd Party",
+      "arrow_direction": "Drone -> 3rd Party",
+      "description": "Green bracket-shaped arrow on the left side going from the drone down to the 3rd party computer."
+    },
+    {
+      "source_label": "CloudWatch Event",
+      "target_label": "Step Functions",
+      "arrow_direction": "CloudWatch Event -> Step Functions",
+      "description": "Green arrow from the top of CloudWatch Event curving down into Step Functions (scheduled trigger)."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Lambda",
+      "arrow_direction": "Step Functions -> Lambda",
+      "description": "Curved arrow from Step Functions over to the Lambda icon (workflow invokes Lambda)."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "S3",
+      "arrow_direction": "Lambda -> S3",
+      "description": "Curved line from above Lambda up to the arrowhead beneath S3 (Lambda accesses S3 data)."
+    },
+    {
+      "source_label": "Storage Gateway",
+      "target_label": "S3",
+      "arrow_direction": "Storage Gateway -> S3",
+      "description": "Short arrow pointing left from Storage Gateway to S3."
+    },
+    {
+      "source_label": "Server",
+      "target_label": "Storage Gateway",
+      "arrow_direction": "Server -> Storage Gateway",
+      "description": "Arrow from the top of the on-premises box (Server) up to Storage Gateway."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Database",
+      "arrow_direction": "bidirectional",
+      "description": "Long green curved line between the area beneath S3 and the Database/on-premises box, with arrowheads at both ends."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "3rd Party",
+      "arrow_direction": "Lambda -> 3rd Party",
+      "description": "Green curved arrow from the left of Lambda sweeping along the bottom back to the 3rd party side (with a small handwritten label, likely 'API')."
+    }
+  ]
+}

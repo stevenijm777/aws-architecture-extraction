@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "SERVICE TEAMS",
+      "type": "actor",
+      "rationale": "Icon representing service teams on the left side of the diagram."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "cloud service",
+      "rationale": "AWS ECS icon labeled 'ECS'."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "cloud service",
+      "rationale": "AWS Lambda icon labeled 'LAMBDA'."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS POSTGRESQL",
+      "type": "cloud service",
+      "rationale": "AWS RDS icon labeled 'RDS POSTGRESQL'."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DYNAMODB",
+      "type": "cloud service",
+      "rationale": "AWS DynamoDB icon labeled 'DYNAMODB'."
+    },
+    {
+      "service": "SNS",
+      "name": "SNS",
+      "type": "cloud service",
+      "rationale": "AWS SNS icon labeled 'SNS'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "NON-PROD",
+      "type": "system",
+      "rationale": "Dashed box labeled 'NON-PROD' representing an environment."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "PROD",
+      "type": "system",
+      "rationale": "Dashed box labeled 'PROD' representing an environment."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "ECS",
+      "target_label": "LAMBDA",
+      "arrow_direction": "directed",
+      "description": "Arrow drawn from ECS to Lambda."
+    },
+    {
+      "source_label": "NON-PROD",
+      "target_label": "ECS",
+      "arrow_direction": "directed",
+      "description": "Arrow drawn from the NON-PROD box to ECS."
+    },
+    {
+      "source_label": "NON-PROD",
+      "target_label": "PROD",
+      "arrow_direction": "directed",
+      "description": "Arrow drawn from the NON-PROD box to the PROD box."
+    }
+  ]
+}

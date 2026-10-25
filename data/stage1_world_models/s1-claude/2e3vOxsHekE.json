@@ -1,0 +1,66 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerIOT",
+      "name": "Fire Hydrant",
+      "type": "User",
+      "rationale": "Pink fire hydrant drawing at the left of the board; smart IoT hydrant that records acoustic signals from the pipe network. Not inside any box or container."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "AWS",
+      "rationale": "Purple icon labelled 'API GATEWAY' (AWS_Icon_4). Receives daily files from hydrants and provides authentication/security. Not inside any container."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labelled 'S3' (AWS_Icon_5). Persists the acoustic files pushed through API Gateway. Not inside any container."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "AWS",
+      "rationale": "Orange icon labelled 'ECS' (AWS_Icon_2). Daily batch microservices that process node-pair files to find correlations and persistent correlations. Not inside any container."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "AWS",
+      "rationale": "Teal icon labelled 'SAGEMAKER' (AWS_Icon_1). ML endpoint that assigns a leak probability to persistent correlations. Not inside any container."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Analyst",
+      "type": "User",
+      "rationale": "Pink person figure labelled 'ANALYST' at the upper right (AWS_Icon_3 and AWS_Icon_6). Human analyst who receives the leak score and further classifies the leak. Not inside any container; no line is drawn to it on the board."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Fire Hydrant",
+      "target_label": "API Gateway",
+      "arrow_direction": "Fire Hydrant -> API Gateway",
+      "description": "Curved green arrow from the hydrant up to the top of API Gateway; correlated acoustic files are pushed daily through API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "S3",
+      "arrow_direction": "API Gateway -> S3",
+      "description": "Curved green arrow arcing from the top of API Gateway to the top of S3; files are persisted in S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "ECS",
+      "arrow_direction": "S3 -> ECS",
+      "description": "Curved green arrow from below S3 down to the left side of ECS; daily batch process in ECS processes the files."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "SageMaker",
+      "arrow_direction": "ECS -> SageMaker",
+      "description": "Curved green arrow arcing from the top of ECS to the top of SageMaker; persistent correlations are classified by the SageMaker ML endpoint."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "entities": [
+    {
+      "service": "Firehose",
+      "name": "Firehose",
+      "type": "AWS",
+      "rationale": "Drawn as a fire hydrant, representing data ingestion."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "AWS",
+      "rationale": "Labeled 'API GATEWAY' with standard icon."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Labeled 'S3' with standard bucket icon."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "AWS",
+      "rationale": "Labeled 'ECS' with standard icon."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "AWS",
+      "rationale": "Labeled 'SAGEMAKER' with standard icon."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Analyst",
+      "type": "User",
+      "rationale": "Person icon labeled 'ANALYST'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Firehose",
+      "target_label": "API Gateway",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing from Firehose to API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing from API Gateway to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "ECS",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing from S3 to ECS."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "SageMaker",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing from ECS to SageMaker."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "Expedia Group",
+      "type": "ThirdParty",
+      "rationale": "Represents the various Expedia Group applications and platforms acting as the source of data."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Ingestion",
+      "type": "AWS",
+      "rationale": "Acts as the data ingestion layer or data lake, collecting heterogeneous data formats (Parquet, CSV, JSON) from Expedia applications."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "AWS",
+      "rationale": "Used for custom data processing to handle limitations in Glue, such as bookmark support for Parquet files."
+    },
+    {
+      "service": "Glue",
+      "name": "Glue",
+      "type": "AWS",
+      "rationale": "Serverless ETL tool used to consume, transform, and unify the heterogeneous data into a common format."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (CSV)",
+      "type": "AWS",
+      "rationale": "Stores the transformed data in a unified CSV format, which is required for consumption by Salesforce Einstein Analytics."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Salesforce",
+      "type": "ThirdParty",
+      "rationale": "Salesforce Einstein Analytics, the target reporting engine providing a global unique experience to business users."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "AWS",
+      "rationale": "Hosts a Kafka consumer to ingest real-time events from Expedia Group applications."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora",
+      "type": "AWS",
+      "rationale": "MySQL engine used for aggregating and sorting the real-time data streams."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "AWS",
+      "rationale": "Processes the aggregated data from Aurora and prepares queueable messages."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "AWS",
+      "rationale": "Queues the processed messages before they are pushed to Salesforce via APIs."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Expedia Group",
+      "target_label": "S3 Ingestion",
+      "arrow_direction": "->",
+      "description": "Data flows from Expedia Group applications into the S3 ingestion bucket."
+    },
+    {
+      "source_label": "S3 Ingestion",
+      "target_label": "EC2",
+      "arrow_direction": "->",
+      "description": "Raw data is sent to EC2 for custom processing."
+    },
+    {
+      "source_label": "S3 Ingestion",
+      "target_label": "Glue",
+      "arrow_direction": "->",
+      "description": "Raw data is sent to Glue for ETL transformations."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "->",
+      "description": "Processed data from EC2 is stored in the destination S3 bucket as CSV."
+    },
+    {
+      "source_label": "Glue",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "->",
+      "description": "Transformed data from Glue is stored in the destination S3 bucket as CSV."
+    },
+    {
+      "source_label": "S3 (CSV)",
+      "target_label": "Salesforce",
+      "arrow_direction": "->",
+      "description": "Formatted CSV data is pushed from S3 to Salesforce Einstein Analytics."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "Aurora",
+      "arrow_direction": "->",
+      "description": "Real-time events consumed by ECS are sent to Aurora for aggregation."
+    },
+    {
+      "source_label": "Aurora",
+      "target_label": "Lambda",
+      "arrow_direction": "->",
+      "description": "Aggregated data from Aurora is sent to Lambda for processing."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "->",
+      "description": "Lambda sends processed messages to SQS to be queued."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Salesforce",
+      "arrow_direction": "->",
+      "description": "Queued messages in SQS are pushed to Salesforce."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "SERVICE TEAMS",
+      "type": "actor",
+      "rationale": "Drawn as user icons labeled SERVICE TEAMS on the left of the board."
+    },
+    {
+      "service": "VPC",
+      "name": "NON-PROD",
+      "type": "container",
+      "rationale": "Drawn as a blue dashed box container labeled NON-PROD."
+    },
+    {
+      "service": "VPC",
+      "name": "PROD",
+      "type": "container",
+      "rationale": "Drawn as a blue dashed box container labeled PROD."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "compute",
+      "rationale": "Drawn as an ECS service icon labeled ECS."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "compute",
+      "rationale": "Drawn as a Lambda icon labeled LAMBDA with x25 multiplier notation."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS POSTGRESQL",
+      "type": "database",
+      "rationale": "Drawn as an RDS icon labeled RDS POSTGRESQL at the top right."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DYNAMODB",
+      "type": "database",
+      "rationale": "Drawn as a DynamoDB icon labeled DYNAMODB in the middle right column."
+    },
+    {
+      "service": "SNS",
+      "name": "SNS",
+      "type": "messaging",
+      "rationale": "Drawn as an SNS icon labeled SNS at the bottom right."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "NON-PROD",
+      "target_label": "ECS",
+      "arrow_direction": "up_right",
+      "description": "Curved white arrow drawn from the NON-PROD container pointing up to the ECS icon."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "LAMBDA",
+      "arrow_direction": "right",
+      "description": "Straight white arrow drawn from ECS icon to Lambda icon."
+    },
+    {
+      "source_label": "NON-PROD",
+      "target_label": "PROD",
+      "arrow_direction": "right",
+      "description": "Curved white arrow pointing from NON-PROD container to PROD container."
+    }
+  ]
+}

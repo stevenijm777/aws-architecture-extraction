@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Service Teams",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Group-of-people icon labeled 'SERVICE TEAMS' at the left of the board (partially hidden by the presenter). NAB service teams are the customers of the platform and run their pipelines in the non-production account."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS (Kong)",
+      "type": "ECS",
+      "rationale": "Orange ECS icon labeled 'ECS'. Per transcript it runs Kong, which publishes the API endpoints that receive build events from the teams' pipelines. Not drawn inside any box."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (x25)",
+      "type": "Lambda",
+      "rationale": "Orange Lambda icon labeled 'LAMBDA' with a stacked outline and the annotation 'x25', indicating about 25 functions. Captures events, stores them and executes the compliance assessment."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS PostgreSQL",
+      "type": "RDS",
+      "rationale": "Blue RDS icon labeled 'RDS POSTGRESQL' at the top right. Holds the relational compliance framework (standards, controls, teams and services)."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Blue DynamoDB icon labeled 'DYNAMODB' at the right, below RDS. Stores the build events and evidence from the teams' pipelines as key-value data."
+    },
+    {
+      "service": "SNS",
+      "name": "SNS",
+      "type": "SNS",
+      "rationale": "Pink SNS icon labeled 'SNS' at the bottom right. Used to securely notify and fan out promotion events to the production accounts."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "NON-PROD account",
+      "type": "ThirdParty",
+      "rationale": "Blue dashed box labeled 'NON-PROD' at the bottom left. Represents the service teams' non-production AWS account where their pipelines run. No icons are drawn inside the box."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "PROD account",
+      "type": "ThirdParty",
+      "rationale": "Blue dashed box labeled 'PROD' at the bottom centre. Represents the service teams' production AWS account that receives promoted artifacts and deployment notifications. No icons are drawn inside the box."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "NON-PROD account",
+      "target_label": "ECS (Kong)",
+      "arrow_direction": "NON-PROD account -> ECS (Kong)",
+      "description": "Curved white arrow from the top of the NON-PROD box up to the ECS icon: pipelines in the non-production account send build events and API calls to Kong on ECS."
+    },
+    {
+      "source_label": "ECS (Kong)",
+      "target_label": "Lambda (x25)",
+      "arrow_direction": "ECS (Kong) -> Lambda (x25)",
+      "description": "Straight white arrow from ECS to Lambda: Kong forwards the requests to the Lambda functions."
+    },
+    {
+      "source_label": "NON-PROD account",
+      "target_label": "PROD account",
+      "arrow_direction": "NON-PROD account -> PROD account",
+      "description": "Curved white arrow from the bottom of the NON-PROD box to the PROD box: artifacts are promoted/copied from non-production to production."
+    }
+  ]
+}

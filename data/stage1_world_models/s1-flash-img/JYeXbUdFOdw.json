@@ -1,0 +1,150 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "CSV & x2 Data Source",
+      "type": "Data Source",
+      "rationale": "Drawn as a box containing 'CSV & x2' on the left side, representing external data files ingested into S3."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Ingestion Input)",
+      "type": "Storage",
+      "rationale": "Located at the top left inside the 'Data Ingestion' container."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (Data Processing)",
+      "type": "Compute",
+      "rationale": "Located at top middle inside the 'Data Ingestion' container."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Processed Data)",
+      "type": "Storage",
+      "rationale": "Located at top right inside the 'Data Ingestion' container."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (OpenSearch Indexer)",
+      "type": "Compute",
+      "rationale": "Located at bottom right inside the 'Data Ingestion' container."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (Data Ingestion)",
+      "type": "Analytics",
+      "rationale": "Located at bottom middle inside the 'Data Ingestion' container, featuring a Graviton2 chip badge."
+    },
+    {
+      "service": "User",
+      "name": "User",
+      "type": "Actor",
+      "rationale": "Drawn as a user stick figure icon on the left side near the 'Data Retrieval' container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Frontend (FF)",
+      "type": "Compute",
+      "rationale": "Hand-drawn box labeled 'FF' (Frontend) inside the left side of the 'Data Retrieval' container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Backend (BE)",
+      "type": "Compute",
+      "rationale": "Hand-drawn box labeled 'BE' (Backend) inside the left/bottom of the 'Data Retrieval' container."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (Data Retrieval)",
+      "type": "Analytics",
+      "rationale": "Located at top center of the 'Data Retrieval' container with a Graviton2 chip badge."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Data Retrieval)",
+      "type": "Storage",
+      "rationale": "Located at top right of the 'Data Retrieval' container."
+    },
+    {
+      "service": "RDS",
+      "name": "Amazon RDS",
+      "type": "Database",
+      "rationale": "Located at bottom center of the 'Data Retrieval' container."
+    },
+    {
+      "service": "SES",
+      "name": "Amazon SES",
+      "type": "Business Applications",
+      "rationale": "Located at bottom right of the 'Data Retrieval' container."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CSV & x2 Data Source",
+      "target_label": "Amazon S3 (Ingestion Input)",
+      "arrow_direction": "right",
+      "description": "Ingesting raw CSV files into Amazon S3"
+    },
+    {
+      "source_label": "Amazon S3 (Ingestion Input)",
+      "target_label": "AWS Lambda (Data Processing)",
+      "arrow_direction": "right",
+      "description": "Triggers processing Lambda function"
+    },
+    {
+      "source_label": "AWS Lambda (Data Processing)",
+      "target_label": "Amazon S3 (Processed Data)",
+      "arrow_direction": "right",
+      "description": "Saves processed results to target S3 bucket"
+    },
+    {
+      "source_label": "Amazon S3 (Processed Data)",
+      "target_label": "AWS Lambda (OpenSearch Indexer)",
+      "arrow_direction": "down",
+      "description": "Triggers indexer Lambda function"
+    },
+    {
+      "source_label": "AWS Lambda (OpenSearch Indexer)",
+      "target_label": "AWS OpenSearch (Data Ingestion)",
+      "arrow_direction": "left",
+      "description": "Indexes processed data into AWS OpenSearch"
+    },
+    {
+      "source_label": "User",
+      "target_label": "Frontend (FF)",
+      "arrow_direction": "right",
+      "description": "Web traffic interaction request"
+    },
+    {
+      "source_label": "Frontend (FF)",
+      "target_label": "User",
+      "arrow_direction": "left",
+      "description": "Web response returned to User"
+    },
+    {
+      "source_label": "User",
+      "target_label": "Backend (BE)",
+      "arrow_direction": "right",
+      "description": "Mobile / direct API interaction request"
+    },
+    {
+      "source_label": "Backend (BE)",
+      "target_label": "User",
+      "arrow_direction": "left",
+      "description": "Mobile response returned to User"
+    },
+    {
+      "source_label": "Backend (BE)",
+      "target_label": "AWS OpenSearch (Data Retrieval)",
+      "arrow_direction": "right",
+      "description": "Backend queries OpenSearch index"
+    },
+    {
+      "source_label": "Backend (BE)",
+      "target_label": "Amazon RDS",
+      "arrow_direction": "right",
+      "description": "Backend queries relational database"
+    }
+  ]
+}

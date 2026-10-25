@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerHospital",
+      "name": "Hospital / Medical System",
+      "type": "actor",
+      "rationale": "Medical actor/hospital system icon at the top sending data into the AWS environment"
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "compute",
+      "rationale": "Amazon EKS cluster located at the upper central part of the architecture"
+    },
+    {
+      "service": "S3",
+      "name": "Input S3 Bucket",
+      "type": "storage",
+      "rationale": "S3 bucket on the left receiving raw hospital data (5TB)"
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "ml",
+      "rationale": "Amazon SageMaker service icon in the center of the diagram"
+    },
+    {
+      "service": "S3",
+      "name": "Processed S3 Bucket",
+      "type": "storage",
+      "rationale": "S3 bucket on the right holding processed HDS data"
+    },
+    {
+      "service": "FSX",
+      "name": "FSx",
+      "type": "storage",
+      "rationale": "Amazon FSx storage connected to SageMaker at the bottom left"
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "security",
+      "rationale": "AWS IAM service icon at the bottom right connected to SageMaker"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Hospital / Medical System",
+      "target_label": "Input S3 Bucket",
+      "arrow_direction": "target",
+      "description": "Uploads medical data to the input S3 bucket"
+    },
+    {
+      "source_label": "Hospital / Medical System",
+      "target_label": "EKS",
+      "arrow_direction": "target",
+      "description": "Direct interaction or data flow to EKS cluster"
+    },
+    {
+      "source_label": "Input S3 Bucket",
+      "target_label": "EKS",
+      "arrow_direction": "target",
+      "description": "Input data accessed by EKS"
+    },
+    {
+      "source_label": "Input S3 Bucket",
+      "target_label": "SageMaker",
+      "arrow_direction": "target",
+      "description": "Raw data fed into SageMaker for model processing"
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "Processed S3 Bucket",
+      "arrow_direction": "target",
+      "description": "SageMaker outputs processed dataset to right S3 bucket"
+    },
+    {
+      "source_label": "Processed S3 Bucket",
+      "target_label": "EKS",
+      "arrow_direction": "target",
+      "description": "Processed HDS data read by EKS"
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "FSx",
+      "arrow_direction": "none",
+      "description": "SageMaker uses FSx file storage for training data"
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "IAM",
+      "arrow_direction": "none",
+      "description": "IAM controls permissions and role access for SageMaker"
+    }
+  ]
+}

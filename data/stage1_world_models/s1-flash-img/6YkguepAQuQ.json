@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Dev",
+      "type": "actor",
+      "rationale": "Developer actor labeled 'Dev' on the left side of the diagram."
+    },
+    {
+      "service": "CodePipeline",
+      "name": "CodePipeline",
+      "type": "service",
+      "rationale": "AWS CodePipeline service icon at the top center."
+    },
+    {
+      "service": "CodeCommit",
+      "name": "CodeCommit",
+      "type": "service",
+      "rationale": "AWS CodeCommit service icon."
+    },
+    {
+      "service": "CodeBuild",
+      "name": "CodeBuild",
+      "type": "service",
+      "rationale": "AWS CodeBuild service icon."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "service",
+      "rationale": "AWS CloudFormation service icon."
+    },
+    {
+      "service": "ECR",
+      "name": "Registry",
+      "type": "service",
+      "rationale": "Container Registry (ECR) icon labeled 'REGISTRY'."
+    },
+    {
+      "service": "VPC",
+      "name": "VPC",
+      "type": "container",
+      "rationale": "VPC container encompassing ECS, IAM, and ALB."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "service",
+      "rationale": "AWS ECS service icon located inside the VPC container."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "service",
+      "rationale": "AWS IAM service icon located inside the VPC container."
+    },
+    {
+      "service": "ALB",
+      "name": "ALB",
+      "type": "service",
+      "rationale": "AWS Application Load Balancer icon located inside the VPC container."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Dev",
+      "target_label": "CodeCommit",
+      "arrow_direction": "right",
+      "description": "Developer commits code changes to CodeCommit."
+    },
+    {
+      "source_label": "CodeCommit",
+      "target_label": "CodeBuild",
+      "arrow_direction": "right",
+      "description": "CodeCommit triggers build stage in CodeBuild."
+    },
+    {
+      "source_label": "CodeBuild",
+      "target_label": "Registry",
+      "arrow_direction": "down-left",
+      "description": "CodeBuild pushes built image artifacts to Registry (ECR)."
+    },
+    {
+      "source_label": "CodeBuild",
+      "target_label": "ECS",
+      "arrow_direction": "down-right",
+      "description": "CodeBuild updates application artifacts toward ECS service."
+    },
+    {
+      "source_label": "CloudFormation",
+      "target_label": "ECS",
+      "arrow_direction": "right",
+      "description": "CloudFormation deploys and provisions resources within the VPC to ECS."
+    }
+  ]
+}

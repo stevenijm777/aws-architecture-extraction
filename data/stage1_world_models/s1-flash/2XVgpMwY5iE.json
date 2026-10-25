@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerHospital",
+      "name": "Pathologist / Hospital",
+      "type": "actor",
+      "rationale": "Icons at the top of the board representing doctors, pathologists, and medical institutions sending and reviewing data."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "compute",
+      "rationale": "Orange Kubernetes icon labeled 'EKS' representing the container platform used for labeling and inference."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (Input Data)",
+      "type": "storage",
+      "rationale": "Green S3 bucket icon on the left storing raw medical images (5TB)."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "ml",
+      "rationale": "Teal SageMaker brain icon labeled 'SAGEMAKER' in the center, used for model training."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (Model Storage)",
+      "type": "storage",
+      "rationale": "Green S3 bucket icon on the right storing trained model artifacts."
+    },
+    {
+      "service": "FSx",
+      "name": "FSx",
+      "type": "storage",
+      "rationale": "Green FSx icon at the bottom left connected to SageMaker for high-performance data access."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "security",
+      "rationale": "Red IAM lock/card icon at the bottom right connected to SageMaker for access control and compliance."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Pathologist / Hospital",
+      "target_label": "S3 (Input Data)",
+      "arrow_direction": "forward",
+      "description": "Hospital uploads raw medical images (5TB) to S3 input bucket."
+    },
+    {
+      "source_label": "Pathologist / Hospital",
+      "target_label": "EKS",
+      "arrow_direction": "forward",
+      "description": "Pathologist interacts with the labeling tool running on EKS."
+    },
+    {
+      "source_label": "S3 (Input Data)",
+      "target_label": "EKS",
+      "arrow_direction": "forward",
+      "description": "Input images are pulled into EKS for labeling and viewing."
+    },
+    {
+      "source_label": "S3 (Input Data)",
+      "target_label": "SageMaker",
+      "arrow_direction": "forward",
+      "description": "Annotated input data from S3 is fed into SageMaker for model training."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "SageMaker",
+      "arrow_direction": "forward",
+      "description": "EKS platform triggers training workflows in SageMaker."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "S3 (Model Storage)",
+      "arrow_direction": "forward",
+      "description": "Trained model artifacts are exported from SageMaker to S3."
+    },
+    {
+      "source_label": "S3 (Model Storage)",
+      "target_label": "EKS",
+      "arrow_direction": "forward",
+      "description": "Model results and predictions (HDS certified flow) are loaded into EKS for pathologist validation."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "FSx",
+      "arrow_direction": "both",
+      "description": "SageMaker connects to high-performance FSx storage for fast I/O during training."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "IAM",
+      "arrow_direction": "both",
+      "description": "SageMaker uses IAM for access control, auditability, and compliance."
+    }
+  ]
+}

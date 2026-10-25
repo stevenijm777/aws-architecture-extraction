@@ -1,0 +1,78 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerMobile",
+      "name": "iOS / Android Apps",
+      "type": "actor",
+      "rationale": "Mobile clients representing Snapchat user devices drawn at the top."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS Cluster",
+      "type": "compute",
+      "rationale": "Dashed box containing GW (Gateway), Media, MCS, Friend Graph, and Snap DB microservices."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "service",
+      "rationale": "CDN service icon positioned on the left side, connected to Media service and S3."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Amazon S3 bucket icon positioned on the lower left under CloudFront."
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ElastiCache",
+      "type": "cache",
+      "rationale": "ElastiCache icon positioned on the right side connected to MCS service."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "DynamoDB icon positioned at the bottom connected from Snap DB service."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "iOS / Android Apps",
+      "target_label": "EKS Cluster",
+      "arrow_direction": "pointing_to_target",
+      "description": "Mobile clients send requests to the Gateway inside EKS."
+    },
+    {
+      "source_label": "EKS Cluster",
+      "target_label": "iOS / Android Apps",
+      "arrow_direction": "pointing_to_target",
+      "description": "MCS service sends push responses back to mobile clients."
+    },
+    {
+      "source_label": "EKS Cluster",
+      "target_label": "CloudFront",
+      "arrow_direction": "pointing_to_target",
+      "description": "Media microservice in EKS connects to CloudFront for content delivery."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3",
+      "arrow_direction": "pointing_to_target",
+      "description": "CloudFront fetches origin content stored in S3."
+    },
+    {
+      "source_label": "EKS Cluster",
+      "target_label": "ElastiCache",
+      "arrow_direction": "pointing_to_target",
+      "description": "MCS microservice queries ElastiCache for caching."
+    },
+    {
+      "source_label": "EKS Cluster",
+      "target_label": "DynamoDB",
+      "arrow_direction": "pointing_to_target",
+      "description": "Snap DB microservice persists data into DynamoDB."
+    }
+  ]
+}

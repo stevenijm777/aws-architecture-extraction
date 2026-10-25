@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "AWS",
+      "type": "resource",
+      "rationale": "Represented by a green cloud icon labeled 'AWS' on the top-left, acting as an external log source."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "ON-PREM",
+      "type": "resource",
+      "rationale": "Represented by an on-premises datacenter icon labeled 'ON-PREM' on the mid-left."
+    },
+    {
+      "service": "EC2",
+      "name": "APACHE METRON",
+      "type": "resource",
+      "rationale": "Represented by an EC2 compute icon labeled 'APACHE METRON' at the top-center."
+    },
+    {
+      "service": "EC2",
+      "name": "SOAR",
+      "type": "resource",
+      "rationale": "Represented by an EC2 compute icon labeled 'SOAR' at the top-right."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "resource",
+      "rationale": "Represented by an EMR icon inside the 'SECURITY DATA LAKE' dashed container."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "resource",
+      "rationale": "Represented by an S3 bucket icon inside the 'SECURITY DATA LAKE' dashed container."
+    },
+    {
+      "service": "Athena",
+      "name": "ATHENA",
+      "type": "resource",
+      "rationale": "Represented by an Athena query icon inside the 'SECURITY DATA LAKE' dashed container."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "ALERTS",
+      "type": "actor",
+      "rationale": "Represented by a team icon labeled 'ALERTS' below SOAR."
+    },
+    {
+      "service": "WAF",
+      "name": "WAF",
+      "type": "resource",
+      "rationale": "Represented by a WAF icon at the bottom-right labeled 'WAF'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "AWS",
+      "target_label": "APACHE METRON",
+      "arrow_direction": "FORWARD",
+      "description": "Log stream arrow drawn from AWS to Apache Metron."
+    },
+    {
+      "source_label": "ON-PREM",
+      "target_label": "APACHE METRON",
+      "arrow_direction": "FORWARD",
+      "description": "Log stream arrow drawn from On-Prem to Apache Metron."
+    },
+    {
+      "source_label": "APACHE METRON",
+      "target_label": "EMR",
+      "arrow_direction": "FORWARD",
+      "description": "Data stream arrow drawn from Apache Metron into EMR in the Security Data Lake."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "FORWARD",
+      "description": "Data processing arrow drawn from EMR to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "ATHENA",
+      "arrow_direction": "FORWARD",
+      "description": "Arrow drawn from S3 bucket to Athena."
+    },
+    {
+      "source_label": "APACHE METRON",
+      "target_label": "SOAR",
+      "arrow_direction": "FORWARD",
+      "description": "Arrow drawn from Apache Metron to SOAR."
+    },
+    {
+      "source_label": "SOAR",
+      "target_label": "ALERTS",
+      "arrow_direction": "FORWARD",
+      "description": "Arrow drawn from SOAR to ALERTS team."
+    },
+    {
+      "source_label": "ALERTS",
+      "target_label": "WAF",
+      "arrow_direction": "FORWARD",
+      "description": "Arrow drawn from ALERTS team to WAF."
+    },
+    {
+      "source_label": "ALERTS",
+      "target_label": "APACHE METRON",
+      "arrow_direction": "FORWARD",
+      "description": "Feedback arrow drawn from ALERTS back to Apache Metron."
+    }
+  ]
+}

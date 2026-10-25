@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "USER",
+      "type": "actor",
+      "rationale": "User icon representing end-user traffic coming into the system."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CLOUDFRONT",
+      "type": "cdn",
+      "rationale": "CloudFront CDN service icon labeled CLOUDFRONT."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "S3 icon labeled S3 for static content storage."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "compute",
+      "rationale": "Lambda icon labeled LAMBDA at the edge."
+    },
+    {
+      "service": "ALB",
+      "name": "LOAD BALANCER",
+      "type": "network",
+      "rationale": "Load Balancer icon labeled LOAD BALANCER routing traffic to compute services."
+    },
+    {
+      "service": "EC2",
+      "name": "LEGACY",
+      "type": "compute",
+      "rationale": "EC2 instances icon labeled LEGACY for monolithic legacy systems."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "compute",
+      "rationale": "EKS icon labeled EKS for microservices containers."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "RDS database icon labeled RDS."
+    },
+    {
+      "service": "EC2",
+      "name": "MONGO/ KAFKA",
+      "type": "database",
+      "rationale": "Database icon labeled MONGO/ KAFKA representing self-managed MongoDB and Kafka running on EC2."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "compute",
+      "rationale": "EC2 icon labeled EC2 representing self-managed tools."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CLOUDWATCH",
+      "type": "management",
+      "rationale": "CloudWatch icon labeled CLOUDWATCH for monitoring."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "USER",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "right",
+      "description": "User requests route through CloudFront."
+    },
+    {
+      "source_label": "LAMBDA",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "up",
+      "description": "Lambda@Edge integrates with CloudFront for intelligent traffic routing."
+    },
+    {
+      "source_label": "CLOUDFRONT",
+      "target_label": "S3",
+      "arrow_direction": "up",
+      "description": "CloudFront fetches static assets and images from S3."
+    },
+    {
+      "source_label": "CLOUDFRONT",
+      "target_label": "LOAD BALANCER",
+      "arrow_direction": "right",
+      "description": "CloudFront routes dynamic application traffic to Load Balancers."
+    },
+    {
+      "source_label": "LOAD BALANCER",
+      "target_label": "LEGACY",
+      "arrow_direction": "up_right",
+      "description": "Load Balancer routes legacy backend requests to legacy monolithic services on EC2."
+    },
+    {
+      "source_label": "LOAD BALANCER",
+      "target_label": "EKS",
+      "arrow_direction": "right",
+      "description": "Load Balancer routes microservices traffic to EKS."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "MONGO/ KAFKA",
+      "arrow_direction": "up_right",
+      "description": "EKS microservices connect to MongoDB and Kafka instances."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "RDS",
+      "arrow_direction": "right",
+      "description": "EKS microservices connect to relational database RDS."
+    }
+  ]
+}

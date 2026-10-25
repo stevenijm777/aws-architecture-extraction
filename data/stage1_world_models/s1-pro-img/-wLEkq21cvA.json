@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "OnPremDC",
+      "name": "ON-PREM",
+      "type": "database",
+      "rationale": "Represents the on-premises data center or database, labeled 'ON-PREM'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "SLACK",
+      "type": "service",
+      "rationale": "Represents the Slack integration, labeled 'SLACK'."
+    },
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "MIGRATION TEAM",
+      "type": "actor",
+      "rationale": "Represents the migration team interacting with Slack, labeled 'MIGRATION TEAM'."
+    },
+    {
+      "service": "AppDiscovery",
+      "name": "APP DISCOVERY SERVICE",
+      "type": "service",
+      "rationale": "AWS Application Discovery Service icon, labeled 'APP DISCOVERY SERVICE'."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DYNAMODB",
+      "type": "database",
+      "rationale": "Amazon DynamoDB icon, labeled 'DYNAMODB'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "compute",
+      "rationale": "Amazon EC2 icon, labeled 'EC2'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 HOT REPLICA",
+      "type": "compute",
+      "rationale": "Amazon EC2 icon representing a hot replica, labeled 'EC2 HOT REPLICA'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "CLOUDENOURE",
+      "type": "service",
+      "rationale": "Represents CloudEndure service, labeled 'CLOUDENOURE'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Shared)",
+      "type": "compute",
+      "rationale": "Amazon EC2 icon on the right side, representing shared resources, labeled 'EC2'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "MIGRATION TEAM",
+      "target_label": "SLACK",
+      "arrow_direction": "directed",
+      "description": "Migration team interacts with Slack."
+    },
+    {
+      "source_label": "SLACK",
+      "target_label": "DYNAMODB",
+      "arrow_direction": "directed",
+      "description": "Slack sends data or triggers to DynamoDB."
+    },
+    {
+      "source_label": "SLACK",
+      "target_label": "EC2",
+      "arrow_direction": "directed",
+      "description": "Slack sends commands or triggers to EC2."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "APP DISCOVERY SERVICE",
+      "arrow_direction": "directed",
+      "description": "EC2 interacts with App Discovery Service."
+    },
+    {
+      "source_label": "APP DISCOVERY SERVICE",
+      "target_label": "ON-PREM",
+      "arrow_direction": "directed",
+      "description": "App Discovery Service discovers resources on-prem."
+    },
+    {
+      "source_label": "ON-PREM",
+      "target_label": "EC2 HOT REPLICA",
+      "arrow_direction": "directed",
+      "description": "Data or state is replicated from on-prem to EC2 Hot Replica."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "CLOUDENOURE",
+      "arrow_direction": "directed",
+      "description": "EC2 interacts with CloudEndure."
+    },
+    {
+      "source_label": "CLOUDENOURE",
+      "target_label": "EC2 HOT REPLICA",
+      "arrow_direction": "directed",
+      "description": "CloudEndure manages or replicates to EC2 Hot Replica."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "EC2 (Shared)",
+      "arrow_direction": "directed",
+      "description": "EC2 interacts with the shared EC2 instance."
+    }
+  ]
+}

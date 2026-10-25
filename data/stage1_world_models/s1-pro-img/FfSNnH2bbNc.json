@@ -1,0 +1,108 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerSatellite",
+      "name": "Satellite",
+      "type": "actor",
+      "rationale": "Satellite icon representing the data source."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot",
+      "type": "compute",
+      "rationale": "AWS EC2 Spot instance icon."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Amazon S3 icon."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "Amazon RDS icon."
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ElastiCache",
+      "type": "database",
+      "rationale": "Amazon ElastiCache icon."
+    },
+    {
+      "service": "Fargate",
+      "name": "AWS Fargate",
+      "type": "compute",
+      "rationale": "AWS Fargate icon."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "AWS Lambda icon."
+    },
+    {
+      "service": "UserConsumerWeb",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "User icon representing end users."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Satellite",
+      "target_label": "EC2 Spot",
+      "arrow_direction": "directed",
+      "description": "Satellite sends data to EC2 Spot instances."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "EC2 Spot instances store data in S3."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "RDS",
+      "arrow_direction": "directed",
+      "description": "EC2 Spot instances store metadata in RDS."
+    },
+    {
+      "source_label": "Fargate",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "Fargate interacts with S3."
+    },
+    {
+      "source_label": "Fargate",
+      "target_label": "RDS",
+      "arrow_direction": "bidirectional",
+      "description": "Fargate interacts with RDS."
+    },
+    {
+      "source_label": "Fargate",
+      "target_label": "ElastiCache",
+      "arrow_direction": "bidirectional",
+      "description": "Fargate interacts with ElastiCache."
+    },
+    {
+      "source_label": "Users",
+      "target_label": "Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Users interact with Fargate."
+    },
+    {
+      "source_label": "Users",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "Users interact with Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "RDS",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda interacts with RDS."
+    }
+  ]
+}

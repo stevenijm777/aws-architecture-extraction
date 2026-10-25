@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "UserConsumerTV",
+      "type": "UserConsumerTV",
+      "rationale": "Blue hand-drawn TV/monitor on the left of the whiteboard representing Vizio smart TVs. Orange notes below it read 'Logs', 'Perf', 'User' (types of data emitted). Not inside any container box."
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Kinesis",
+      "type": "KinesisDataStream",
+      "rationale": "AWS_Icon_3 at (794,404), labeled 'KINESIS'. Transcript: Kinesis data streams are the front door (8-shard pipeline). Standalone, no enclosing box."
+    },
+    {
+      "service": "Firehose",
+      "name": "Kinesis Firehose",
+      "type": "Firehose",
+      "rationale": "AWS_Icon_5 at (1020,205), labeled 'KINESIS FIREHOSE'. Takes data from Kinesis and delivers it to Redshift and S3. Standalone, no enclosing box."
+    },
+    {
+      "service": "RedShift",
+      "name": "Redshift",
+      "type": "RedShift",
+      "rationale": "AWS_Icon_4 at (1289,210), labeled 'REDSHIFT'. Data warehouse for aggregations. Standalone, no enclosing box."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "AWS_Icon_1 at (1025,523), green bucket icon labeled 'S3'. Long-term raw data store below Firehose. Standalone, no enclosing box."
+    },
+    {
+      "service": "QuickSight",
+      "name": "QuickSight",
+      "type": "QuickSight",
+      "rationale": "AWS_Icon_2 at (1294,485), labeled 'QUICKSIGHT'. Visualization using SPICE datasets loaded from Redshift. Standalone, no enclosing box."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "UserConsumerTV",
+      "target_label": "Kinesis",
+      "arrow_direction": "UserConsumerTV -> Kinesis",
+      "description": "Orange arrow from the TV to the Kinesis icon; TVs send logs, performance telemetry and user data directly to Kinesis Data Streams."
+    },
+    {
+      "source_label": "Kinesis",
+      "target_label": "Kinesis Firehose",
+      "arrow_direction": "Kinesis -> Kinesis Firehose",
+      "description": "Orange arrow going up-right from Kinesis to Kinesis Firehose; stream data is piped through Firehose."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "Redshift",
+      "arrow_direction": "Kinesis Firehose -> Redshift",
+      "description": "Orange arrow pointing right from Firehose to Redshift; Firehose loads data into the Redshift data warehouse."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "S3",
+      "arrow_direction": "Kinesis Firehose -> S3",
+      "description": "Orange arrow pointing down from Firehose to S3; raw data is stored long-term in S3."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "QuickSight",
+      "arrow_direction": "Redshift -> QuickSight",
+      "description": "Orange arrow pointing down from Redshift to QuickSight; custom SQL pulls data from Redshift into SPICE datasets for visualization."
+    }
+  ]
+}

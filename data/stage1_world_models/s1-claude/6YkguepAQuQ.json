@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Dev",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Handwritten 'Dev' label at the left of the board; the developer commits code to CodeCommit. Not inside any box."
+    },
+    {
+      "service": "CodePipeline",
+      "name": "CodePipeline",
+      "type": "CodePipeline",
+      "rationale": "Icon at top (869,184) labelled CODEPIPELINE. Sits above CodeCommit and CodeBuild as the orchestrator of the stages; outside the VPC box."
+    },
+    {
+      "service": "CodeCommit",
+      "name": "CodeCommit",
+      "type": "CodeCommit",
+      "rationale": "Icon at (794,333) labelled CODECOMMIT. Source repository stage where the developer commits code; outside the VPC box."
+    },
+    {
+      "service": "CodeBuild",
+      "name": "CodeBuild",
+      "type": "CodeBuild",
+      "rationale": "Icon at (956,334) labelled CODEBUILD. Build stage that produces the container image; outside the VPC box."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "CloudFormation",
+      "rationale": "Icon at (808,506) labelled CLOUDFORMATION. Deploy stage, annotated with '#100' (parallel customer deployments) and the steps '1) Change Set, 2) Approve, 3) Execute'; outside the VPC box."
+    },
+    {
+      "service": "ECR",
+      "name": "Registry",
+      "type": "ECR",
+      "rationale": "Icon at (808,675) labelled REGISTRY. Amazon ECR registry holding the application container image output by CodeBuild; outside the VPC box."
+    },
+    {
+      "service": "VPC",
+      "name": "VPC",
+      "type": "VPC",
+      "rationale": "VPC icon at (1103,452) on the top edge of a white rectangular box. This box is the container that holds ECS, IAM and ALB (one VPC per customer)."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "ECS",
+      "rationale": "Icon at (1031,629) labelled ECS. Drawn inside the VPC box; the task definition deployed by CloudFormation."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "IAM",
+      "rationale": "Icon at (1181,631) labelled IAM. Drawn inside the VPC box; IAM role and permissions deployed by CloudFormation."
+    },
+    {
+      "service": "ALB",
+      "name": "ALB",
+      "type": "ALB",
+      "rationale": "Icon at (1106,786) labelled ALB. Drawn inside the VPC box; application load balancer deployed by CloudFormation."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Dev",
+      "target_label": "CodeCommit",
+      "arrow_direction": "Dev -> CodeCommit",
+      "description": "Green arrow from the 'Dev' label to the CodeCommit icon: the developer commits code to the repository."
+    },
+    {
+      "source_label": "CodeCommit",
+      "target_label": "CodeBuild",
+      "arrow_direction": "CodeCommit -> CodeBuild",
+      "description": "Short green arrow from CodeCommit to CodeBuild: the pipeline moves the commit to the build stage."
+    },
+    {
+      "source_label": "CodeBuild",
+      "target_label": "Registry",
+      "arrow_direction": "CodeBuild -> Registry",
+      "description": "Long green diagonal line from below CodeBuild down to the Registry (ECR) icon, with the arrowhead at the Registry: CodeBuild outputs the container image to ECR."
+    },
+    {
+      "source_label": "CloudFormation",
+      "target_label": "VPC",
+      "arrow_direction": "CloudFormation -> VPC",
+      "description": "Green arrow from the CloudFormation icon to the left edge of the VPC box: CloudFormation deploys the ECS task definition, IAM role and ALB into the VPC."
+    }
+  ]
+}

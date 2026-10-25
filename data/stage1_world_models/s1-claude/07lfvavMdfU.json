@@ -1,0 +1,138 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "UserCompanyWebsite",
+      "type": "User",
+      "rationale": "Not drawn as an icon; implied by the incoming arrow from the left into S3. Transcript: the user uploads a file to an S3 bucket."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green bucket icon labeled 'S3' (AWS_Icon_6). Receives the uploaded media file; upload triggers Step Functions."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "StepFunctions",
+      "rationale": "Pink icon labeled 'STEP FUNCTIONS' (AWS_Icon_3). Orchestrates MediaConvert, Rekognition, Transcribe and metadata writes to DynamoDB."
+    },
+    {
+      "service": "MediaConvert",
+      "name": "Elemental MediaConvert",
+      "type": "MediaConvert",
+      "rationale": "Orange icon labeled 'ELEMENTAL MEDIACONVERT' (AWS_Icon_7). Creates a browser-playable proxy transcode."
+    },
+    {
+      "service": "Rekognition",
+      "name": "Rekognition",
+      "type": "Rekognition",
+      "rationale": "Teal icon labeled 'REKOGNITION' (AWS_Icon_4). Identifies celebrities, violence, nudity; results go to DynamoDB."
+    },
+    {
+      "service": "Transcribe",
+      "name": "Transcribe",
+      "type": "Transcribe",
+      "rationale": "Teal icon labeled 'TRANSCRIBE' (AWS_Icon_1). Converts audio to text; output goes to Comprehend and DynamoDB."
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend",
+      "type": "Comprehend",
+      "rationale": "Teal icon labeled 'COMPREHEND' (AWS_Icon_2). Analyzes transcribed text for entities; results go to DynamoDB."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Purple icon labeled 'DYNAMODB' (AWS_Icon_5). Temporary metadata store; triggers ingest into Reach Engine."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "Orange icon labeled 'EC2' (AWS_Icon_9). Contained inside the green box labeled 'REACH ENGINE' together with EKS."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "EKS",
+      "rationale": "Orange icon labeled 'EKS' (AWS_Icon_8). Contained inside the green box labeled 'REACH ENGINE' together with EC2."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Reach Engine",
+      "type": "ThirdParty",
+      "rationale": "Green rectangular container labeled 'REACH ENGINE' that encloses the EC2 and EKS icons. Levels Beyond's platform for playback, metadata viewing and search; it runs on EC2 and EKS."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "UserCompanyWebsite",
+      "target_label": "S3",
+      "arrow_direction": "UserCompanyWebsite -> S3",
+      "description": "Arrow entering S3 from the left with no drawn source; user uploads a media file to the bucket."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Step Functions",
+      "arrow_direction": "S3 -> Step Functions",
+      "description": "Curved arrow from the left side of S3 down to Step Functions; upload triggers the step function."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Elemental MediaConvert",
+      "arrow_direction": "Step Functions -> Elemental MediaConvert",
+      "description": "Arrow curving up from Step Functions to MediaConvert; kicks off the proxy transcode."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "DynamoDB",
+      "arrow_direction": "Step Functions -> DynamoDB",
+      "description": "Long arrow arcing over Rekognition from Step Functions to DynamoDB; technical metadata and checksums are stored (via Lambdas mentioned in the transcript, not drawn)."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Rekognition",
+      "arrow_direction": "Step Functions -> Rekognition",
+      "description": "Arrow from Step Functions right to Rekognition; starts video analysis."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Transcribe",
+      "arrow_direction": "Step Functions -> Transcribe",
+      "description": "Arrow curving down from Step Functions to Transcribe; triggers audio transcription."
+    },
+    {
+      "source_label": "Rekognition",
+      "target_label": "DynamoDB",
+      "arrow_direction": "Rekognition -> DynamoDB",
+      "description": "Arrow from Rekognition right to DynamoDB; time-coded detection data is stored."
+    },
+    {
+      "source_label": "Transcribe",
+      "target_label": "Comprehend",
+      "arrow_direction": "Transcribe -> Comprehend",
+      "description": "Short arrow from Transcribe right to Comprehend; transcribed text is sent for analysis."
+    },
+    {
+      "source_label": "Transcribe",
+      "target_label": "DynamoDB",
+      "arrow_direction": "Transcribe -> DynamoDB",
+      "description": "Arrow from the top right of Transcribe curving up to DynamoDB; transcription data is stored."
+    },
+    {
+      "source_label": "Comprehend",
+      "target_label": "DynamoDB",
+      "arrow_direction": "Comprehend -> DynamoDB",
+      "description": "Arrow from the right side of Comprehend curving up to the bottom of DynamoDB; text analysis results are stored."
+    },
+    {
+      "source_label": "DynamoDB",
+      "target_label": "Reach Engine",
+      "arrow_direction": "DynamoDB -> Reach Engine",
+      "description": "Arrow from the top of DynamoDB up to the Reach Engine box (EC2/EKS); triggers ingest of metadata into Reach Engine."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "EKS",
+      "rationale": "Orange hexagon icon labeled EKS, with 'F.E' and 'META MANAGER' written nearby."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "ElasticSearch Neo4j",
+      "type": "OpenSearch",
+      "rationale": "Blue icon with a magnifying glass and bar chart, labeled ELASTIC SEARCH NEO4J."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Data Lake",
+      "type": "S3",
+      "rationale": "Green bucket icon labeled S3 DATALAKE. It is drawn inside the dashed blue container."
+    },
+    {
+      "service": "MSK",
+      "name": "Kafka",
+      "type": "MSK",
+      "rationale": "Pink icon with nodes and arrows labeled KAFKA. It is drawn inside the dashed blue container."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "EMR",
+      "rationale": "Blue icon with connected nodes labeled EMR. It is drawn inside the dashed blue container."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "RDS",
+      "rationale": "Blue database icon labeled RDS."
+    },
+    {
+      "service": "EC2",
+      "name": "Vertica",
+      "type": "EC2",
+      "rationale": "Orange icon with a microchip labeled VERTICA."
+    },
+    {
+      "service": "RDS",
+      "name": "Multiple Data Sources",
+      "type": "RDS",
+      "rationale": "Blue database icon labeled MULTIPLE DATA SOURCES."
+    },
+    {
+      "service": "ServerlessApplicationRepository",
+      "name": "Applications",
+      "type": "ServerlessApplicationRepository",
+      "rationale": "Pink icon with puzzle pieces labeled APPLICATIONS."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "DA/DS",
+      "type": "UserCompanyAnalyst",
+      "rationale": "User icon labeled DA/DS."
+    },
+    {
+      "service": "VPC",
+      "name": "Core Data Platform",
+      "type": "VPC",
+      "rationale": "Dashed blue box enclosing the S3 Data Lake, Kafka, and EMR services."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "EKS",
+      "target_label": "ElasticSearch Neo4j",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing down from EKS to ElasticSearch Neo4j."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "S3 Data Lake",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing from the META MANAGER section of EKS to the S3 Data Lake."
+    },
+    {
+      "source_label": "Kafka",
+      "target_label": "S3 Data Lake",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing up from Kafka to S3 Data Lake."
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "Kafka",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing down from S3 Data Lake to Kafka."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3 Data Lake",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing up from EMR to S3 Data Lake."
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "EMR",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing down from S3 Data Lake to EMR."
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "RDS",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing right from S3 Data Lake to RDS."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "Vertica",
+      "arrow_direction": "directed",
+      "description": "Arrow pointing right from EMR to Vertica."
+    },
+    {
+      "source_label": "Multiple Data Sources",
+      "target_label": "Kafka",
+      "arrow_direction": "bidirectional",
+      "description": "Double-headed arrow connecting Multiple Data Sources and Kafka."
+    },
+    {
+      "source_label": "Applications",
+      "target_label": "EMR",
+      "arrow_direction": "bidirectional",
+      "description": "Double-headed arrow connecting Applications and EMR."
+    }
+  ]
+}

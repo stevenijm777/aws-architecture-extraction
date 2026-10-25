@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "KinesisDataStream",
+      "name": "Kinesis Data Streams (Collect)",
+      "type": "service",
+      "rationale": "Top-left component labeled 'COLLECT / KINESIS DATA STREAMS'"
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Kinesis Data Streams (Rules)",
+      "type": "service",
+      "rationale": "Bottom-left component labeled 'RULES / KINESIS DATA STREAMS'"
+    },
+    {
+      "service": "Neptune",
+      "name": "Neptune",
+      "type": "database",
+      "rationale": "Center database icon labeled 'NEPTUNE'"
+    },
+    {
+      "service": "OpenSearch",
+      "name": "OpenSearch",
+      "type": "service",
+      "rationale": "Top-right service icon labeled 'ELASTICSEARCH'"
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "Bottom-right database icon labeled 'DYNAMODB'"
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch",
+      "type": "service",
+      "rationale": "Far right pink icon labeled 'CLOUDWATCH'"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Slack",
+      "type": "third_party",
+      "rationale": "Bottom far-right Slack icon"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Kinesis Data Streams (Collect)",
+      "target_label": "Neptune",
+      "arrow_direction": "forward",
+      "description": "Stream labeled 50M+ flows into Neptune"
+    },
+    {
+      "source_label": "Kinesis Data Streams (Collect)",
+      "target_label": "Kinesis Data Streams (Rules)",
+      "arrow_direction": "forward",
+      "description": "Flows down from Collect stream to Rules stream"
+    },
+    {
+      "source_label": "Kinesis Data Streams (Rules)",
+      "target_label": "Neptune",
+      "arrow_direction": "forward",
+      "description": "Connects from Rules stream up into Neptune"
+    },
+    {
+      "source_label": "Kinesis Data Streams (Rules)",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Connects directly from Rules stream into DynamoDB"
+    },
+    {
+      "source_label": "Kinesis Data Streams (Rules)",
+      "target_label": "Slack",
+      "arrow_direction": "forward",
+      "description": "Curved long connection at bottom leading towards Slack"
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "OpenSearch",
+      "arrow_direction": "forward",
+      "description": "Data flows from Neptune to OpenSearch"
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Data flows from Neptune to DynamoDB"
+    },
+    {
+      "source_label": "OpenSearch",
+      "target_label": "CloudWatch",
+      "arrow_direction": "forward",
+      "description": "OpenSearch connects to CloudWatch"
+    },
+    {
+      "source_label": "CloudWatch",
+      "target_label": "Kinesis Data Streams (Collect)",
+      "arrow_direction": "forward",
+      "description": "Top feedback line labeled SHARD from CloudWatch back to Collect Kinesis Data Stream"
+    }
+  ]
+}

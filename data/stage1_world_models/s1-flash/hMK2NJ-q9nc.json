@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "service",
+      "rationale": "AWS CloudFormation icon on the upper left, used for template-driven deployment of the cloud infrastructure."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Amazon S3 icon on the lower left, storing master video files."
+    },
+    {
+      "service": "AutoScaling",
+      "name": "ASG",
+      "type": "management",
+      "rationale": "AutoScaling Group icon drawn above the dashed container enclosing the EC2 instances across Availability Zones."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 - Top",
+      "type": "compute",
+      "rationale": "Top EC2 instance running Eberts ORT playout software for 10 channels inside the AutoScaling group boundary."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 - Middle",
+      "type": "compute",
+      "rationale": "Middle EC2 instance running Eberts ORT playout software for 10 channels inside the AutoScaling group boundary."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 - Bottom",
+      "type": "compute",
+      "rationale": "Bottom EC2 instance running Eberts ORT playout software for 10 channels inside the AutoScaling group boundary."
+    },
+    {
+      "service": "DirectConnect",
+      "name": "DIRECT CONNECT",
+      "type": "network",
+      "rationale": "AWS Direct Connect icon handling unicast playout signal transmission back to on-premises facilities."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "NYC",
+      "type": "datacenter",
+      "rationale": "On-premises Hudson Yards NYC satellite uplink facility for BCP feed."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "ATL",
+      "type": "datacenter",
+      "rationale": "On-premises Atlanta satellite uplink facility for distribution."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "TWD/CNN CENTER",
+      "type": "datacenter",
+      "rationale": "On-premises Techwood / CNN Center facility."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CloudFormation",
+      "target_label": "EC2 - Top",
+      "arrow_direction": "right",
+      "description": "CloudFormation template provisions EC2 instances."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 - Top",
+      "arrow_direction": "right",
+      "description": "Master files transferred from S3 to local EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 - Middle",
+      "arrow_direction": "right",
+      "description": "Master files transferred from S3 to local EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 - Bottom",
+      "arrow_direction": "right",
+      "description": "Master files transferred from S3 to local EC2 instance."
+    },
+    {
+      "source_label": "EC2 - Top",
+      "target_label": "DIRECT CONNECT",
+      "arrow_direction": "right",
+      "description": "Playout signal sent via Direct Connect."
+    },
+    {
+      "source_label": "EC2 - Middle",
+      "target_label": "DIRECT CONNECT",
+      "arrow_direction": "right",
+      "description": "Playout signal sent via Direct Connect."
+    },
+    {
+      "source_label": "EC2 - Bottom",
+      "target_label": "DIRECT CONNECT",
+      "arrow_direction": "right",
+      "description": "Playout signal sent via Direct Connect."
+    },
+    {
+      "source_label": "DIRECT CONNECT",
+      "target_label": "NYC",
+      "arrow_direction": "right",
+      "description": "BCP path feeding NYC uplink."
+    },
+    {
+      "source_label": "DIRECT CONNECT",
+      "target_label": "TWD/CNN CENTER",
+      "arrow_direction": "right",
+      "description": "X-chain path feeding Techwood/CNN Center."
+    },
+    {
+      "source_label": "TWD/CNN CENTER",
+      "target_label": "ATL",
+      "arrow_direction": "right",
+      "description": "Signal sent to Atlanta uplink."
+    },
+    {
+      "source_label": "TWD/CNN CENTER",
+      "target_label": "S3",
+      "arrow_direction": "left",
+      "description": "Linear Ops in Atlanta transfers QC master files up to S3."
+    }
+  ]
+}

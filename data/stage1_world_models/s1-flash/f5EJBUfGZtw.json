@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "Expedia group",
+      "type": "External System",
+      "rationale": "Expedia group logo and text representing external applications generating data."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "Storage",
+      "rationale": "Data ingestion layer S3 bucket receiving heterogeneous raw data."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "Compute",
+      "rationale": "EC2 compute instance performing custom data transformations."
+    },
+    {
+      "service": "Glue",
+      "name": "GLUE",
+      "type": "ETL",
+      "rationale": "AWS Glue serverless ETL service transforming ingested data."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (csv)",
+      "type": "Storage",
+      "rationale": "S3 bucket storing transformed data in CSV format for Salesforce consumption."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "salesforce",
+      "type": "Cloud Destination",
+      "rationale": "Salesforce Einstein Analytics cloud platform destination."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "Compute",
+      "rationale": "AWS ECS cluster running Kafka consumers for real-time events."
+    },
+    {
+      "service": "Aurora",
+      "name": "AURORA",
+      "type": "Database",
+      "rationale": "Amazon Aurora MySQL database aggregating and sorting real-time stream data."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "Compute",
+      "rationale": "AWS Lambda function processing real-time stream events."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "Messaging",
+      "rationale": "Amazon SQS queue storing queued messages for API invocation to Salesforce."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Expedia group",
+      "target_label": "S3",
+      "arrow_direction": "right",
+      "description": "Orange arrow pointing from Expedia Group to the ingestion S3 bucket."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2",
+      "arrow_direction": "up-right",
+      "description": "Orange arrow pointing from ingestion S3 to EC2."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "GLUE",
+      "arrow_direction": "down-right",
+      "description": "Orange arrow pointing from ingestion S3 to Glue."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "S3 (csv)",
+      "arrow_direction": "down-right",
+      "description": "Orange arrow pointing from EC2 to the output S3 bucket."
+    },
+    {
+      "source_label": "GLUE",
+      "target_label": "S3 (csv)",
+      "arrow_direction": "up-right",
+      "description": "Orange arrow pointing from Glue to the output S3 bucket."
+    },
+    {
+      "source_label": "S3 (csv)",
+      "target_label": "salesforce",
+      "arrow_direction": "up-right",
+      "description": "Orange arrow pointing from the output S3 bucket to Salesforce."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "AURORA",
+      "arrow_direction": "right",
+      "description": "Orange arrow pointing from ECS to Aurora."
+    },
+    {
+      "source_label": "AURORA",
+      "target_label": "LAMBDA",
+      "arrow_direction": "right",
+      "description": "Orange arrow pointing from Aurora to Lambda."
+    },
+    {
+      "source_label": "LAMBDA",
+      "target_label": "SQS",
+      "arrow_direction": "right",
+      "description": "Orange arrow pointing from Lambda to SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "salesforce",
+      "arrow_direction": "up",
+      "description": "Curved orange line with arrowhead pointing up from SQS to Salesforce."
+    }
+  ]
+}

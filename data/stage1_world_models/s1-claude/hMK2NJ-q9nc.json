@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "AutoScaling",
+      "name": "ASG",
+      "type": "AWS",
+      "rationale": "Icon at top labeled ASG, positioned above the dashed container of EC2 instances; auto scaling groups support the primary/backup EC2 instances."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "AWS",
+      "rationale": "Pink icon labeled CLOUDFORMATION at left; used to deploy the solution (about 40 YAML templates). No explicit lines drawn from it."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled S3 at left; stores master files uploaded from Atlanta via Aspera; fans out to the three EC2 boxes."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (AZ 1)",
+      "type": "AWS",
+      "rationale": "Top EC2 icon inside its own blue box (an AZ) annotated '10' (10 channels), contained inside the orange dashed container (US East 1 region / ASG group). Runs Evertz ORT playout software."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (AZ 2)",
+      "type": "AWS",
+      "rationale": "Middle EC2 icon inside its own blue box (an AZ) annotated '10', contained inside the orange dashed container. Runs Evertz ORT playout software."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (AZ 3)",
+      "type": "AWS",
+      "rationale": "Bottom EC2 icon inside its own blue box (an AZ) annotated '10', contained inside the orange dashed container. Runs Evertz ORT playout software."
+    },
+    {
+      "service": "DirectConnect",
+      "name": "Direct Connect",
+      "type": "AWS",
+      "rationale": "Purple icon labeled DIRECT CONNECT at right of the EC2 container; carries playout back to on-prem (Atlanta and New York)."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "TWD/CNN Center",
+      "type": "ThirdParty",
+      "rationale": "Building drawing labeled TWD/CNN CENTER (Techwood/CNN Center Atlanta on-prem facility); source of master files and receiver of the 'X' chain playout."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "ATL Uplink",
+      "type": "ThirdParty",
+      "rationale": "Satellite dish drawing labeled ATL; uplink for distribution to affiliates, fed from the TWD/CNN Center."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "NYC Uplink (Hudson Yards)",
+      "type": "ThirdParty",
+      "rationale": "Satellite dish drawing labeled NYC; BCP path of eight channels via Direct Connect to Hudson Yards and its uplink."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "TWD/CNN Center",
+      "target_label": "S3",
+      "arrow_direction": "TWD/CNN Center -> S3",
+      "description": "Pink line running from below the TWD/CNN Center building along the bottom of the board and up to S3: master files sent via Aspera to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 (AZ 1)",
+      "arrow_direction": "S3 -> EC2 (AZ 1)",
+      "description": "Pink arrow from S3 to the top EC2 box: files transferred to local EC2 running ORT."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 (AZ 2)",
+      "arrow_direction": "S3 -> EC2 (AZ 2)",
+      "description": "Pink arrow from S3 to the middle EC2 box."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 (AZ 3)",
+      "arrow_direction": "S3 -> EC2 (AZ 3)",
+      "description": "Pink arrow from S3 to the bottom EC2 box."
+    },
+    {
+      "source_label": "EC2 (AZ 1)",
+      "target_label": "Direct Connect",
+      "arrow_direction": "EC2 (AZ 1) -> Direct Connect",
+      "description": "Pink line from top EC2 to Direct Connect: playout signal leaving the cloud."
+    },
+    {
+      "source_label": "EC2 (AZ 2)",
+      "target_label": "Direct Connect",
+      "arrow_direction": "EC2 (AZ 2) -> Direct Connect",
+      "description": "Pink line from middle EC2 to Direct Connect."
+    },
+    {
+      "source_label": "EC2 (AZ 3)",
+      "target_label": "Direct Connect",
+      "arrow_direction": "EC2 (AZ 3) -> Direct Connect",
+      "description": "Pink line from bottom EC2 to Direct Connect."
+    },
+    {
+      "source_label": "Direct Connect",
+      "target_label": "TWD/CNN Center",
+      "arrow_direction": "Direct Connect -> TWD/CNN Center",
+      "description": "Pink line labeled 'X' (X chain, tertiary path to air) from Direct Connect down to the on-prem building."
+    },
+    {
+      "source_label": "TWD/CNN Center",
+      "target_label": "ATL Uplink",
+      "arrow_direction": "TWD/CNN Center -> ATL Uplink",
+      "description": "Pink arrow from the building going right and up to the ATL satellite dish: compressed signal to uplink for affiliates."
+    },
+    {
+      "source_label": "Direct Connect",
+      "target_label": "NYC Uplink (Hudson Yards)",
+      "arrow_direction": "Direct Connect -> NYC Uplink (Hudson Yards)",
+      "description": "Pink arrow labeled 'BCP' from Direct Connect to the NYC dish: business continuity path, eight channels."
+    }
+  ]
+}

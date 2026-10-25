@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "UserCompanyAnalyst",
+      "type": "UserCompanyAnalyst",
+      "rationale": "Three stick figures on the left side representing internal NHS Digital teams who access the data access environment. Located outside (left of) the dashed line."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Guacamole Gateway",
+      "type": "EC2",
+      "rationale": "EC2 icon labeled 'EC2' on the left of the dashed vertical line; public gateway running Guacamole where users log in. Sits in the public side, outside the secure sandbox."
+    },
+    {
+      "service": "DirectoryService",
+      "name": "AD Directory Service",
+      "type": "DirectoryService",
+      "rationale": "Green icon labeled 'AD' on the right side of the dashed line (secure sandbox); users authenticate via directory services."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "EMR",
+      "rationale": "Icon labeled 'EMR' in the center, right of the dashed line (inside the secure sandbox); runs analytics jobs and reads data from S3."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Icon labeled 'S3' on the right, inside the secure sandbox; stores datasets converted to Parquet, encrypted with KMS."
+    },
+    {
+      "service": "KMS",
+      "name": "KMS",
+      "type": "KMS",
+      "rationale": "Hand-drawn box labeled 'KMS' at top right, inside the secure sandbox; provides the key to encrypt data in S3 and elsewhere."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "RDS",
+      "rationale": "Blue icon labeled 'RDS' at top center, right of the dashed line (inside the secure sandbox); receives an arrow from KMS indicating encryption of its data. Not discussed explicitly in the transcript."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Sandbox Instance",
+      "type": "EC2",
+      "rationale": "Second EC2 icon labeled 'EC2' at bottom right, inside the secure sandbox (right of the dashed line); likely hosts data processing/analysis tooling (e.g. RStudio, JupyterHub, Hue); an arrow goes from it up to S3."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "UserCompanyAnalyst",
+      "target_label": "EC2 Guacamole Gateway",
+      "arrow_direction": "UserCompanyAnalyst -> EC2 Guacamole Gateway",
+      "description": "Green arrow from the users to the EC2 gateway; users log into Guacamole."
+    },
+    {
+      "source_label": "EC2 Guacamole Gateway",
+      "target_label": "AD Directory Service",
+      "arrow_direction": "EC2 Guacamole Gateway -> AD Directory Service",
+      "description": "Curved green arrow from the gateway EC2 down and across the dashed line to AD; users authenticate via directory services."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "EMR -> S3",
+      "description": "Green arrow from EMR to S3; EMR reads the data from S3 for analytics jobs."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "KMS",
+      "arrow_direction": "S3 -> KMS",
+      "description": "Curved green arrow from S3 up to the KMS box; S3 data is encrypted with a KMS key."
+    },
+    {
+      "source_label": "KMS",
+      "target_label": "RDS",
+      "arrow_direction": "KMS -> RDS",
+      "description": "Curved green arrow from the KMS box towards RDS; other information in the system is also encrypted with KMS."
+    },
+    {
+      "source_label": "EC2 Sandbox Instance",
+      "target_label": "S3",
+      "arrow_direction": "EC2 Sandbox Instance -> S3",
+      "description": "Curved green arrow from the bottom-right EC2 area up to S3; sandbox instance accesses data in S3."
+    }
+  ]
+}

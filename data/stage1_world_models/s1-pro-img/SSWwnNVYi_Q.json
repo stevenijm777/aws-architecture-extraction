@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "Stick figures on the left representing users."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Left",
+      "type": "cloud service",
+      "rationale": "AWS EC2 icon labeled 'EC2' on the left side of the dashed line."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "cloud service",
+      "rationale": "AWS RDS icon labeled 'RDS' on the top right."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "cloud service",
+      "rationale": "AWS EMR icon labeled 'EMR' in the middle right."
+    },
+    {
+      "service": "DirectoryService",
+      "name": "AD",
+      "type": "cloud service",
+      "rationale": "Icon labeled 'AD' (Active Directory) on the bottom right, mapped to DirectoryService."
+    },
+    {
+      "service": "KMS",
+      "name": "KMS",
+      "type": "cloud service",
+      "rationale": "Box labeled 'KMS' on the top right."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "cloud service",
+      "rationale": "AWS S3 icon labeled 'S3' in the middle right."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Right",
+      "type": "cloud service",
+      "rationale": "AWS EC2 icon labeled 'EC2' on the bottom right."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "EC2 Left",
+      "arrow_direction": "directed",
+      "description": "Arrow from the users to the left EC2 instance."
+    },
+    {
+      "source_label": "EC2 Left",
+      "target_label": "AD",
+      "arrow_direction": "directed",
+      "description": "Arrow from the left EC2 instance to AD."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Arrow from EMR to S3."
+    },
+    {
+      "source_label": "EC2 Right",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Arrow from the right EC2 instance to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "KMS",
+      "arrow_direction": "directed",
+      "description": "Arrow from S3 to KMS."
+    },
+    {
+      "source_label": "KMS",
+      "target_label": "RDS",
+      "arrow_direction": "directed",
+      "description": "Arrow from KMS to RDS."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Users",
+      "type": "UserCompanyAnalyst",
+      "rationale": "Three stick figures drawn on the far left of the whiteboard, left of the dashed vertical line; the middle one has an arrow to the left EC2 icon."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (client/edge)",
+      "type": "EC2",
+      "rationale": "Orange EC2 icon labelled 'EC2' on the left of the dashed vertical divider, next to the users. Not inside any box."
+    },
+    {
+      "service": "DirectoryService",
+      "name": "AD",
+      "type": "DirectoryService",
+      "rationale": "Green icon labelled 'AD' (Active Directory) at bottom centre, right of the dashed vertical line. Receives a curved arrow from the left EC2."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "EMR",
+      "rationale": "Orange icon labelled 'EMR' at centre, right of the dashed vertical line; arrow towards S3."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Orange/red icon labelled 'S3' at centre-right; receives arrow from EMR, has arrow up to KMS and a curved arrow coming from the lower right."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "RDS",
+      "rationale": "Blue icon labelled 'RDS' at top centre, right of the dashed vertical line; curved line links it with the KMS box."
+    },
+    {
+      "service": "KMS",
+      "name": "KMS",
+      "type": "KMS",
+      "rationale": "Text 'KMS' drawn inside a hand-drawn rectangle at top right; no icon, just a labelled box. Connected to S3 and RDS."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (lower right)",
+      "type": "EC2",
+      "rationale": "Second orange EC2 icon labelled 'EC2' at bottom right, right of the dashed vertical line, beside AD. No clearly drawn line attached to it; the curved arrow into S3 starts nearby on the right."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "EC2 (client/edge)",
+      "arrow_direction": "Users -> EC2 (client/edge)",
+      "description": "Straight green arrow from the middle stick figure to the left EC2 icon."
+    },
+    {
+      "source_label": "EC2 (client/edge)",
+      "target_label": "AD",
+      "arrow_direction": "EC2 (client/edge) -> AD",
+      "description": "Curved green arrow from the bottom of the left EC2 down and right, crossing the dashed line, to the AD icon."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "EMR -> S3",
+      "description": "Straight green arrow from EMR pointing right to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "KMS",
+      "arrow_direction": "S3 -> KMS",
+      "description": "Curved green arrow from the top of S3 up to the KMS box."
+    },
+    {
+      "source_label": "KMS",
+      "target_label": "RDS",
+      "arrow_direction": "KMS -> RDS",
+      "description": "Curved green arrow from the bottom-left of the KMS box towards the RDS icon; arrowhead appears to be at the RDS end."
+    },
+    {
+      "source_label": "EC2 (lower right)",
+      "target_label": "S3",
+      "arrow_direction": "EC2 (lower right) -> S3",
+      "description": "Curved green arrow rising from the lower-right area into the right side of S3; its origin is not clearly attached and is assumed to be the lower-right EC2 (uncertain)."
+    }
+  ]
+}

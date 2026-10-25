@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWeb",
+      "name": "USER",
+      "type": "actor",
+      "rationale": "User icon labeled 'USER'"
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "cloud service",
+      "rationale": "S3 bucket icon labeled 'S3'"
+    },
+    {
+      "service": "CloudFront",
+      "name": "CLOUDFRONT",
+      "type": "cloud service",
+      "rationale": "CloudFront icon labeled 'CLOUDFRONT'"
+    },
+    {
+      "service": "ELB",
+      "name": "LOAD BALANCER",
+      "type": "cloud service",
+      "rationale": "ELB icon labeled 'LOAD BALANCER'"
+    },
+    {
+      "service": "EC2",
+      "name": "LEGACY",
+      "type": "cloud service",
+      "rationale": "EC2 instances icon labeled 'LEGACY'"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "MONGO/KAFKA",
+      "type": "cloud service",
+      "rationale": "Generic database icon labeled 'MONGO/KAFKA'"
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "cloud service",
+      "rationale": "EKS icon labeled 'EKS'"
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "cloud service",
+      "rationale": "RDS icon labeled 'RDS'"
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "cloud service",
+      "rationale": "Lambda icon labeled 'LAMBDA'"
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "cloud service",
+      "rationale": "EC2 icon labeled 'EC2'"
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CLOUDWATCH",
+      "type": "cloud service",
+      "rationale": "CloudWatch icon labeled 'CLOUDWATCH'"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "USER",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "directed",
+      "description": "Arrow from USER to CLOUDFRONT"
+    },
+    {
+      "source_label": "CLOUDFRONT",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Arrow from CLOUDFRONT to S3"
+    },
+    {
+      "source_label": "CLOUDFRONT",
+      "target_label": "LOAD BALANCER",
+      "arrow_direction": "directed",
+      "description": "Arrow from CLOUDFRONT to LOAD BALANCER"
+    },
+    {
+      "source_label": "LOAD BALANCER",
+      "target_label": "LEGACY",
+      "arrow_direction": "directed",
+      "description": "Arrow from LOAD BALANCER to LEGACY"
+    },
+    {
+      "source_label": "LOAD BALANCER",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "Arrow from LOAD BALANCER to EKS"
+    },
+    {
+      "source_label": "LEGACY",
+      "target_label": "MONGO/KAFKA",
+      "arrow_direction": "directed",
+      "description": "Arrow from LEGACY to MONGO/KAFKA"
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "MONGO/KAFKA",
+      "arrow_direction": "directed",
+      "description": "Arrow from EKS to MONGO/KAFKA"
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "RDS",
+      "arrow_direction": "directed",
+      "description": "Arrow from EKS to RDS"
+    },
+    {
+      "source_label": "LAMBDA",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "directed",
+      "description": "Arrow from LAMBDA to CLOUDFRONT"
+    },
+    {
+      "source_label": "CLOUDWATCH",
+      "target_label": "LOAD BALANCER",
+      "arrow_direction": "directed",
+      "description": "Arrow from CLOUDWATCH to LOAD BALANCER"
+    }
+  ]
+}

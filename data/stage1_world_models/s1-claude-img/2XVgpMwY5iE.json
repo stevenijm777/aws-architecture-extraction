@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "UserConsumerHospital (Clinician)",
+      "type": "UserConsumerHospital",
+      "rationale": "White outlined icon top-left showing a medical person (doctor/clinician with a cross). Standalone actor at the top of the board, not inside any container."
+    },
+    {
+      "service": "User",
+      "name": "UserConsumerHospital (Hospital)",
+      "type": "UserConsumerHospital",
+      "rationale": "White outlined icon top-right showing a hospital building with a cross. Standalone actor at the top of the board, not inside any container; source of the data (label 5TB) flowing to the left S3 bucket."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "EKS",
+      "rationale": "Orange icon labelled 'EKS' at center top (AWS_Icon_6, 927,382). Standalone, not inside any box. Central hub connected to the users, both S3 buckets and SageMaker."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (left, input data)",
+      "type": "S3",
+      "rationale": "Green bucket icon labelled 'S3' on the left (AWS_Icon_4, 701,581). Standalone, not inside any box. Annotated nearby with '5TB' and '30%'; receives data from the hospital."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "SageMaker",
+      "rationale": "Teal icon labelled 'SAGEMAKER' at the center (AWS_Icon_5, 930,581). Standalone, not inside any box. Connected to EKS, right S3, FSx and IAM."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (right, output/HDS)",
+      "type": "S3",
+      "rationale": "Green bucket icon labelled 'S3' on the right (AWS_Icon_3, 1157,583). Standalone, not inside any box. Annotated nearby with 'HDS'; receives output from SageMaker and feeds EKS."
+    },
+    {
+      "service": "FSX",
+      "name": "FSx",
+      "type": "FSX",
+      "rationale": "Green icon labelled 'FSx' bottom-left (AWS_Icon_2, 830,803). Standalone, not inside any box. Linked by a line to SageMaker."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "IAM",
+      "rationale": "Red icon labelled 'IAM' bottom-right (AWS_Icon_1, 1019,803). Standalone, not inside any box. Linked by a line to SageMaker."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "UserConsumerHospital (Clinician)",
+      "target_label": "EKS",
+      "arrow_direction": "undirected (line, no visible arrowhead)",
+      "description": "Short line from the bottom of the clinician icon down to the top of the EKS icon."
+    },
+    {
+      "source_label": "UserConsumerHospital (Hospital)",
+      "target_label": "S3 (left, input data)",
+      "arrow_direction": "source -> target",
+      "description": "Long curved green arrow from the bottom of the hospital icon sweeping left and down, ending with an arrowhead at the left S3 bucket (near the '5TB' annotation)."
+    },
+    {
+      "source_label": "S3 (left, input data)",
+      "target_label": "EKS",
+      "arrow_direction": "source -> target",
+      "description": "Curved green arrow from the top-right of the left S3 bucket up to the left side of EKS, arrowhead at EKS."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "SageMaker",
+      "arrow_direction": "source -> target",
+      "description": "Curved green arrow from the bottom-left of EKS down to the left side of SageMaker, arrowhead at SageMaker."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "S3 (right, output/HDS)",
+      "arrow_direction": "source -> target",
+      "description": "Horizontal green arrow from SageMaker to the right S3 bucket, arrowhead at S3."
+    },
+    {
+      "source_label": "S3 (right, output/HDS)",
+      "target_label": "EKS",
+      "arrow_direction": "source -> target",
+      "description": "Curved arrow from the top of the right S3 bucket up to the right side of EKS, arrowhead at EKS (near the 'HDS' annotation)."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "FSx",
+      "arrow_direction": "undirected (line, no visible arrowhead)",
+      "description": "Short line from the bottom-left of SageMaker down to the FSx icon."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "IAM",
+      "arrow_direction": "undirected (line, no visible arrowhead)",
+      "description": "Short line from the bottom-right of SageMaker down to the IAM icon."
+    }
+  ]
+}

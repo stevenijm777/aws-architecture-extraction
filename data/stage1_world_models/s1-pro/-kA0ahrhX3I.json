@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "Organizations",
+      "name": "Central AWS Account",
+      "type": "group",
+      "rationale": "Large box on the left labeled 'AWS Account' containing multiple services and actors."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Security Engineers",
+      "type": "actor",
+      "rationale": "Icon representing users labeled 'Security Engineers' located inside the Central AWS Account."
+    },
+    {
+      "service": "QuickSight",
+      "name": "Amazon QuickSight",
+      "type": "service",
+      "rationale": "Icon labeled 'Amazon QuickSight' located inside the Central AWS Account."
+    },
+    {
+      "service": "Athena",
+      "name": "Amazon Athena",
+      "type": "service",
+      "rationale": "Icon labeled 'Amazon Athena' located inside the Central AWS Account."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "MySQL",
+      "type": "service",
+      "rationale": "Icon labeled 'MySQL' representing a database, located inside the Central AWS Account."
+    },
+    {
+      "service": "Glue",
+      "name": "AWS Glue",
+      "type": "service",
+      "rationale": "Icon labeled 'AWS Glue' located inside the Central AWS Account."
+    },
+    {
+      "service": "S3",
+      "name": "Central S3 Bucket",
+      "type": "service",
+      "rationale": "Unlabeled S3 bucket icon centrally located inside the Central AWS Account."
+    },
+    {
+      "service": "Macie",
+      "name": "Central Amazon Macie",
+      "type": "service",
+      "rationale": "Icon labeled 'Amazon Macie' located inside the Central AWS Account."
+    },
+    {
+      "service": "Organizations",
+      "name": "Top Right AWS Account",
+      "type": "group",
+      "rationale": "Box on the top right labeled 'AWS Account' containing Macie and S3."
+    },
+    {
+      "service": "Macie",
+      "name": "Top Right Amazon Macie",
+      "type": "service",
+      "rationale": "Icon labeled 'Amazon Macie' located inside the Top Right AWS Account."
+    },
+    {
+      "service": "S3",
+      "name": "Top Right Amazon S3",
+      "type": "service",
+      "rationale": "Icon labeled 'Amazon Simple Storage Service (Amazon S3)' located inside the Top Right AWS Account."
+    },
+    {
+      "service": "Organizations",
+      "name": "Bottom Right AWS Account",
+      "type": "group",
+      "rationale": "Box on the bottom right labeled 'AWS Account' containing Macie and S3."
+    },
+    {
+      "service": "Macie",
+      "name": "Bottom Right Amazon Macie",
+      "type": "service",
+      "rationale": "Icon labeled 'Amazon Macie' located inside the Bottom Right AWS Account."
+    },
+    {
+      "service": "S3",
+      "name": "Bottom Right Amazon S3",
+      "type": "service",
+      "rationale": "Icon labeled 'Amazon Simple Storage Service (Amazon S3)' located inside the Bottom Right AWS Account."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Central Amazon Macie",
+      "target_label": "Central S3 Bucket",
+      "arrow_direction": "TO_TARGET",
+      "description": "Solid line with an arrow pointing from Central Amazon Macie to the Central S3 Bucket."
+    },
+    {
+      "source_label": "Amazon Athena",
+      "target_label": "Central S3 Bucket",
+      "arrow_direction": "TO_TARGET",
+      "description": "Solid line with an arrow pointing from Amazon Athena to the Central S3 Bucket."
+    },
+    {
+      "source_label": "Central S3 Bucket",
+      "target_label": "Amazon Athena",
+      "arrow_direction": "TO_TARGET",
+      "description": "Solid line with an arrow pointing from the Central S3 Bucket to Amazon Athena."
+    },
+    {
+      "source_label": "Amazon Athena",
+      "target_label": "MySQL",
+      "arrow_direction": "TO_TARGET",
+      "description": "Solid line with an arrow pointing from Amazon Athena to MySQL."
+    },
+    {
+      "source_label": "Amazon QuickSight",
+      "target_label": "Central S3 Bucket",
+      "arrow_direction": "TO_TARGET",
+      "description": "Solid line with an arrow pointing from Amazon QuickSight to the Central S3 Bucket."
+    }
+  ]
+}

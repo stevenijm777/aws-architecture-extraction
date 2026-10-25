@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "service",
+      "rationale": "Stores uploaded media files to initiate the workflow."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "service",
+      "rationale": "Orchestrates execution of downstream media processing tasks."
+    },
+    {
+      "service": "MediaConvert",
+      "name": "Elemental MediaConvert",
+      "type": "service",
+      "rationale": "Transcodes videos into browser playback proxies."
+    },
+    {
+      "service": "Rekognition",
+      "name": "Rekognition",
+      "type": "service",
+      "rationale": "Analyzes video for metadata such as celebrities, violence, and visual content."
+    },
+    {
+      "service": "Transcribe",
+      "name": "Transcribe",
+      "type": "service",
+      "rationale": "Converts media audio into text."
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend",
+      "type": "service",
+      "rationale": "Performs text analysis on transcribed text to extract entities and profanity."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "service",
+      "rationale": "Serves as a temporary store for extracted metadata from processing services."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "service",
+      "rationale": "Drawn inside the Reach Engine box container."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "service",
+      "rationale": "Drawn inside the Reach Engine box container alongside EC2."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3",
+      "target_label": "Step Functions",
+      "arrow_direction": "forward",
+      "description": "File upload to S3 triggers Step Functions."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Elemental MediaConvert",
+      "arrow_direction": "forward",
+      "description": "Step Functions kicks off video transcoding in Elemental MediaConvert."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Rekognition",
+      "arrow_direction": "forward",
+      "description": "Step Functions triggers media content analysis in Rekognition."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Transcribe",
+      "arrow_direction": "forward",
+      "description": "Step Functions triggers audio extraction and speech-to-text conversion in Transcribe."
+    },
+    {
+      "source_label": "Elemental MediaConvert",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Transcode details and video metadata are sent to DynamoDB."
+    },
+    {
+      "source_label": "Rekognition",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Video metadata and timestamped tagging data are saved to DynamoDB."
+    },
+    {
+      "source_label": "Transcribe",
+      "target_label": "Comprehend",
+      "arrow_direction": "forward",
+      "description": "Transcribed text is passed to Comprehend for natural language processing."
+    },
+    {
+      "source_label": "Transcribe",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Transcription results are stored in DynamoDB."
+    },
+    {
+      "source_label": "Comprehend",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Extracted entity and sentiment data are saved to DynamoDB."
+    },
+    {
+      "source_label": "DynamoDB",
+      "target_label": "EC2",
+      "arrow_direction": "forward",
+      "description": "Metadata from DynamoDB is ingested into Reach Engine running on EC2/EKS."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green bucket icon labeled 'S3' representing the drop bucket for incoming files."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Red queue icon labeled 'SQS' used for messaging services."
+    },
+    {
+      "service": "Lambda",
+      "name": "Initiator Lambda",
+      "type": "Lambda",
+      "rationale": "Orange lambda icon labeled 'LAMBDA' representing the initiator job."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Purple database icon with lightning labeled 'DYNAMODB' storing metadata."
+    },
+    {
+      "service": "LakeFormation",
+      "name": "Data Lake",
+      "type": "LakeFormation",
+      "rationale": "Purple cylinder with waves labeled 'DATA LAKE' representing the raw and refined buckets."
+    },
+    {
+      "service": "Lambda",
+      "name": "Complex Lambda",
+      "type": "Lambda",
+      "rationale": "Orange lambda icon labeled 'LAMBDA' representing the complex job for merging datasets."
+    },
+    {
+      "service": "Redshift",
+      "name": "Redshift",
+      "type": "Redshift",
+      "rationale": "Purple database icon with nodes labeled 'REDSHIFT' used as the data warehouse."
+    },
+    {
+      "service": "VPN",
+      "name": "VPN",
+      "type": "VPN",
+      "rationale": "White box with lock and arrows labeled 'VPN' for secure network connection."
+    },
+    {
+      "service": "DMS",
+      "name": "DMS",
+      "type": "DMS",
+      "rationale": "Purple cylinder with arrows labeled 'DMS' used for data migration."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On Prem",
+      "type": "OnPremDC",
+      "rationale": "Building icon labeled 'ON PREM' representing the on-premises database."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3",
+      "target_label": "SQS",
+      "arrow_direction": "directed",
+      "description": "Files landing in S3 kick off an SQS message."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Initiator Lambda",
+      "arrow_direction": "directed",
+      "description": "SQS launches the initiator Lambda job."
+    },
+    {
+      "source_label": "Initiator Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "directed",
+      "description": "Initiator Lambda queries DynamoDB for metadata."
+    },
+    {
+      "source_label": "DynamoDB",
+      "target_label": "Initiator Lambda",
+      "arrow_direction": "directed",
+      "description": "DynamoDB returns metadata to the initiator Lambda."
+    },
+    {
+      "source_label": "Initiator Lambda",
+      "target_label": "Data Lake",
+      "arrow_direction": "directed",
+      "description": "Initiator Lambda populates the Data Lake."
+    },
+    {
+      "source_label": "Data Lake",
+      "target_label": "Complex Lambda",
+      "arrow_direction": "directed",
+      "description": "Event trigger on the Data Lake launches the complex Lambda job."
+    },
+    {
+      "source_label": "Complex Lambda",
+      "target_label": "Redshift",
+      "arrow_direction": "directed",
+      "description": "Complex Lambda feeds processed data into Redshift."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "Data Lake",
+      "arrow_direction": "directed",
+      "description": "Redshift makes data available back to the Data Lake."
+    },
+    {
+      "source_label": "On Prem",
+      "target_label": "VPN",
+      "arrow_direction": "directed",
+      "description": "On-premises data is piped through the VPN."
+    },
+    {
+      "source_label": "VPN",
+      "target_label": "DMS",
+      "arrow_direction": "directed",
+      "description": "DMS pulls data out of the VPN."
+    },
+    {
+      "source_label": "DMS",
+      "target_label": "Redshift",
+      "arrow_direction": "directed",
+      "description": "DMS populates the Redshift cluster."
+    }
+  ]
+}

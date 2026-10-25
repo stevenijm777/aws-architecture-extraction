@@ -1,0 +1,156 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "CSV/Excel Raw Data",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn box labelled 'CSV / XLS' outside and to the left of the Data Ingestion dashed box; external source of raw trade data uploaded into S3."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Raw Data)",
+      "type": "S3",
+      "rationale": "Top-left icon inside the 'Data Ingestion' dashed container; receives the raw CSV/Excel uploads."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (Validation)",
+      "type": "Lambda",
+      "rationale": "Top-middle icon inside the 'Data Ingestion' dashed container; triggered by the raw S3 bucket to validate data."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Validated Data)",
+      "type": "S3",
+      "rationale": "Top-right icon inside the 'Data Ingestion' dashed container; stores the validated copy of the data."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (Processing)",
+      "type": "Lambda",
+      "rationale": "Bottom-right icon inside the 'Data Ingestion' dashed container; triggered by validated data, processes and ingests it into OpenSearch."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (Ingestion)",
+      "type": "OpenSearch",
+      "rationale": "Icon inside the 'Data Ingestion' dashed container, annotated with a Graviton2 chip symbol; target of the processing Lambda."
+    },
+    {
+      "service": "User",
+      "name": "User",
+      "type": "UserConsumerWebMobile",
+      "rationale": "Actor icon labelled 'User' outside and to the left of the 'Data Retrieval' dashed box; handwritten 'Web' and 'Mob' annotations indicate access by web browser and mobile app."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Frontend Application (FE)",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn box labelled 'FE' inside the 'Data Retrieval' dashed container; Angular front-end web application."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Backend Application (BE)",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn box labelled 'BE' inside the 'Data Retrieval' dashed container; Python backend application that queries the data layer."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (Retrieval)",
+      "type": "OpenSearch",
+      "rationale": "Icon inside the 'Data Retrieval' dashed container, annotated with a Graviton2 chip symbol; part of the data layer queried by the backend."
+    },
+    {
+      "service": "RDS",
+      "name": "Amazon RDS",
+      "type": "RDS",
+      "rationale": "Icon inside the 'Data Retrieval' dashed container, next to the BE box; part of the data layer, with arrows drawn to and from the backend."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Reports)",
+      "type": "S3",
+      "rationale": "Icon at the right of the 'Data Retrieval' dashed container, marked with a short hand-drawn arrow; stores large reports for download via pre-signed URL."
+    },
+    {
+      "service": "SES",
+      "name": "Amazon SES",
+      "type": "SES",
+      "rationale": "Icon at the bottom-right of the 'Data Retrieval' dashed container; sends the user a notification email with the report download link."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CSV/Excel Raw Data",
+      "target_label": "Amazon S3 (Raw Data)",
+      "arrow_direction": "forward",
+      "description": "Arrow drawn from the CSV/XLS box to the first S3 bucket: raw files are uploaded."
+    },
+    {
+      "source_label": "Amazon S3 (Raw Data)",
+      "target_label": "AWS Lambda (Validation)",
+      "arrow_direction": "forward",
+      "description": "Arrow from the first S3 bucket to the top Lambda: upload triggers validation."
+    },
+    {
+      "source_label": "AWS Lambda (Validation)",
+      "target_label": "Amazon S3 (Validated Data)",
+      "arrow_direction": "forward",
+      "description": "Arrow from the top Lambda to the second S3 bucket: validated copy is stored."
+    },
+    {
+      "source_label": "AWS Lambda (Processing)",
+      "target_label": "Amazon S3 (Validated Data)",
+      "arrow_direction": "forward",
+      "description": "Short arrow drawn pointing up from the lower Lambda to the validated S3 bucket; per the transcript, the validated data in this bucket triggers the Lambda."
+    },
+    {
+      "source_label": "AWS Lambda (Processing)",
+      "target_label": "AWS OpenSearch (Ingestion)",
+      "arrow_direction": "forward",
+      "description": "Arrow from the lower Lambda to OpenSearch: processed data is ingested into the cluster."
+    },
+    {
+      "source_label": "User",
+      "target_label": "Frontend Application (FE)",
+      "arrow_direction": "forward",
+      "description": "Arrow labelled 'Web' from the user to the FE box: web browser request to the front end."
+    },
+    {
+      "source_label": "Frontend Application (FE)",
+      "target_label": "User",
+      "arrow_direction": "forward",
+      "description": "Return arrow from the FE box back to the user's browser."
+    },
+    {
+      "source_label": "User",
+      "target_label": "Backend Application (BE)",
+      "arrow_direction": "forward",
+      "description": "Line from the user ('Mob' annotation) to the BE box: browser and mobile app requests go to the backend."
+    },
+    {
+      "source_label": "Backend Application (BE)",
+      "target_label": "User",
+      "arrow_direction": "forward",
+      "description": "Return arrows from the BE box back towards the user: response is sent via the backend."
+    },
+    {
+      "source_label": "Backend Application (BE)",
+      "target_label": "Amazon RDS",
+      "arrow_direction": "bidirectional",
+      "description": "Arrows drawn in both directions between the BE box and the data layer at the RDS icon: request and response."
+    },
+    {
+      "source_label": "Backend Application (BE)",
+      "target_label": "AWS OpenSearch (Retrieval)",
+      "arrow_direction": "bidirectional",
+      "description": "Arrow from the BE box pointing up towards the data layer; the backend queries OpenSearch and receives the response (endpoint inferred from the transcript, the drawn arrow is short)."
+    },
+    {
+      "source_label": "Backend Application (BE)",
+      "target_label": "Amazon S3 (Reports)",
+      "arrow_direction": "forward",
+      "description": "Short arrow drawn pointing into the reports S3 bucket: large reports (over 10,000 records) are uploaded. Source inferred from the transcript; the drawn arrow has no visible origin."
+    }
+  ]
+}

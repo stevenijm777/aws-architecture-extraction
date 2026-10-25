@@ -1,0 +1,186 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "Viewer Devices (Mobile/PC)",
+      "type": "User",
+      "rationale": "Mobile phone and PC icons at far left; the viewer requests a personalized video and plays the segments. Standalone, not inside any container."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "AWS",
+      "rationale": "Labeled 'API GATEWAY' icon; first stop for rendering requests, with usage plans and API keys. Standalone."
+    },
+    {
+      "service": "Lambda",
+      "name": "RaaS Frontend Lambda",
+      "type": "AWS",
+      "rationale": "Lambda icon right of API Gateway; validates rendering request, pushes instructions to SQS and polls the response queue. Standalone."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS Response Queues",
+      "type": "AWS",
+      "rationale": "Two overlapping SQS icons labeled 'SQS' at top; rendering engine responds here and the frontend Lambda pulls the response (playlist link). Standalone."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS Rendering Jobs Queue",
+      "type": "AWS",
+      "rationale": "Lower 'SQS' icon; holds rendering instructions pulled by engine instances. Standalone."
+    },
+    {
+      "service": "AutoScaling",
+      "name": "EC2 Auto Scaling Group",
+      "type": "AWS",
+      "rationale": "Orange auto scaling icon inside the orange box labeled 'EC2 AUTO SCALING'; the box contains this icon together with the Spot instances icon."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot Rendering Engine Instances",
+      "type": "AWS",
+      "rationale": "White/orange spot instance icon drawn INSIDE the orange 'EC2 AUTO SCALING' box next to the Auto Scaling icon; rendering engines running on Spot instances across multiple AZs and instance types."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Video Segments",
+      "type": "AWS",
+      "rationale": "Green bucket labeled 'S3'; rendering engine uploads video segments, origin for CloudFront. Standalone."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "AWS",
+      "rationale": "Labeled 'CLOUDFRONT' icon top-left; serves video segments to the player from the S3 origin. Standalone."
+    },
+    {
+      "service": "Lambda",
+      "name": "Scaling Lambda",
+      "type": "AWS",
+      "rationale": "Lambda icon above Step Functions; triggered every 15 seconds by Step Functions, consumes CloudWatch metrics and tells the Auto Scaling group to scale. Standalone."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "AWS",
+      "rationale": "Labeled 'STEP FUNCTIONS' icon; triggers the scaling Lambda every 15 seconds. Standalone."
+    },
+    {
+      "service": "Lambda",
+      "name": "Spot Interruption Lambda",
+      "type": "AWS",
+      "rationale": "Lambda icon above 'CLOUDWATCH EVENTS' label; notified of spot interruption, calls the instance to drain jobs and detaches it from the ASG. Standalone."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch",
+      "type": "AWS",
+      "rationale": "Large pink CloudWatch icon at bottom right; receives metrics pushed from rendering instances, consumed by the scaling Lambda. Standalone, with small event icon overlapping its top-right corner."
+    },
+    {
+      "service": "EventBridge",
+      "name": "CloudWatch Events",
+      "type": "AWS",
+      "rationale": "Small light-pink icon labeled 'CLOUDWATCH EVENTS' overlapping the corner of the CloudWatch icon; emits the spot interruption notice event to the Lambda."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Viewer Devices (Mobile/PC)",
+      "target_label": "API Gateway",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow from the devices to API Gateway: rendering request enters RaaS."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "RaaS Frontend Lambda",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow from API Gateway to the frontend Lambda."
+    },
+    {
+      "source_label": "RaaS Frontend Lambda",
+      "target_label": "SQS Rendering Jobs Queue",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow from Lambda down to the lower SQS: pushes rendering instructions."
+    },
+    {
+      "source_label": "SQS Rendering Jobs Queue",
+      "target_label": "EC2 Auto Scaling Group",
+      "arrow_direction": "target_to_source",
+      "description": "Arrow drawn from the Auto Scaling box pointing to the lower SQS: engine instances pull rendering jobs from the queue."
+    },
+    {
+      "source_label": "EC2 Auto Scaling Group",
+      "target_label": "SQS Response Queues",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow from the Auto Scaling box up to the upper SQS icons: engine responds quickly with the result."
+    },
+    {
+      "source_label": "RaaS Frontend Lambda",
+      "target_label": "SQS Response Queues",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow from Lambda up toward the upper SQS: the same Lambda invocation polls the response queue."
+    },
+    {
+      "source_label": "RaaS Frontend Lambda",
+      "target_label": "Viewer Devices (Mobile/PC)",
+      "arrow_direction": "source_to_target",
+      "description": "Curved green arrow labeled 'playlist' from the Lambda area back to the devices: returns the playlist file link."
+    },
+    {
+      "source_label": "EC2 Auto Scaling Group",
+      "target_label": "S3 Video Segments",
+      "arrow_direction": "source_to_target",
+      "description": "Green curved arrow from the Auto Scaling box up to S3: rendering engine uploads video segments."
+    },
+    {
+      "source_label": "S3 Video Segments",
+      "target_label": "CloudFront",
+      "arrow_direction": "source_to_target",
+      "description": "Long green arc from S3 to CloudFront: CloudFront pulls video segments from the origin."
+    },
+    {
+      "source_label": "Viewer Devices (Mobile/PC)",
+      "target_label": "CloudFront",
+      "arrow_direction": "source_to_target",
+      "description": "Green curved arrow from the devices up to CloudFront: player requests video segments."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Scaling Lambda",
+      "arrow_direction": "source_to_target",
+      "description": "Green curved arrow from Step Functions up to the Lambda: triggers it every 15 seconds."
+    },
+    {
+      "source_label": "Scaling Lambda",
+      "target_label": "CloudWatch",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow from the scaling Lambda down toward CloudWatch: Lambda consumes the metrics."
+    },
+    {
+      "source_label": "Scaling Lambda",
+      "target_label": "EC2 Auto Scaling Group",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow from the scaling Lambda up to the Auto Scaling box: increases the number of in-service instances."
+    },
+    {
+      "source_label": "EC2 Auto Scaling Group",
+      "target_label": "CloudWatch",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow from the Auto Scaling box down to CloudWatch: rendering instances push metrics."
+    },
+    {
+      "source_label": "CloudWatch Events",
+      "target_label": "Spot Interruption Lambda",
+      "arrow_direction": "source_to_target",
+      "description": "Green curved arrow from the CloudWatch Events icon up to the right-hand Lambda: spot interruption notice."
+    },
+    {
+      "source_label": "Spot Interruption Lambda",
+      "target_label": "EC2 Auto Scaling Group",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow from the right-hand Lambda up to the Auto Scaling box: API call to drain the instance, then detach it from the ASG."
+    }
+  ]
+}

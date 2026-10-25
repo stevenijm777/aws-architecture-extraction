@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "CLI",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Single-user icon labeled 'CLI' at upper left; an actor using a command-line interface that sends requests to the upper-left EC2. Not inside any container."
+    },
+    {
+      "service": "User",
+      "name": "Users",
+      "type": "UserConsumerWeb",
+      "rationale": "Multi-user group icon at lower left (label partly hidden by presenter); arrow goes to the bottom EC2. Not inside any container."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Blue database icon labeled 'DYNAMO DB' at top center; receives an arrow from the left EC2. Left of the green vertical divider."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (left, API/frontend)",
+      "type": "EC2",
+      "rationale": "Orange EC2 icon labeled 'EC2' at middle left (775,428); receives from CLI, writes to DynamoDB and sends to SQS. Left of the green vertical divider."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Pink queue icon labeled 'SQS' at center (957,424), between the two EC2 icons; both EC2 arrows point at it. Left of the green vertical divider."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (right, worker)",
+      "type": "EC2",
+      "rationale": "Orange EC2 icon labeled 'EC2' at middle right (1133,419); arrow toward SQS (polling the queue) and a curved arrow to Lambda. Left of the green vertical divider."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (bottom)",
+      "type": "EC2",
+      "rationale": "Orange EC2 icon labeled 'EC2' at bottom center (978,673); receives from the users group and sends an arrow to Lambda. Left of the green vertical divider."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Orange Lambda icon labeled 'LAMBDA' at right (1367,660), on the right side of the green vertical line that separates it from the rest of the diagram; receives arrows from the right EC2 and the bottom EC2."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CLI",
+      "target_label": "EC2 (left, API/frontend)",
+      "arrow_direction": "CLI -> EC2 (left)",
+      "description": "Blue curved arrow from the CLI user icon down to the left EC2."
+    },
+    {
+      "source_label": "EC2 (left, API/frontend)",
+      "target_label": "DynamoDB",
+      "arrow_direction": "EC2 (left) -> DynamoDB",
+      "description": "Blue curved arrow from the left EC2 up to DynamoDB."
+    },
+    {
+      "source_label": "EC2 (left, API/frontend)",
+      "target_label": "SQS",
+      "arrow_direction": "EC2 (left) -> SQS",
+      "description": "Short blue arrow from the left EC2 pointing right into SQS."
+    },
+    {
+      "source_label": "EC2 (right, worker)",
+      "target_label": "SQS",
+      "arrow_direction": "EC2 (right) -> SQS",
+      "description": "Short blue arrow from the right EC2 pointing left into SQS (arrowhead on the SQS side)."
+    },
+    {
+      "source_label": "EC2 (right, worker)",
+      "target_label": "Lambda",
+      "arrow_direction": "EC2 (right) -> Lambda",
+      "description": "Blue curved arrow from the right EC2 crossing the green vertical line down to Lambda."
+    },
+    {
+      "source_label": "Users",
+      "target_label": "EC2 (bottom)",
+      "arrow_direction": "Users -> EC2 (bottom)",
+      "description": "Blue arrow from the users group icon to the bottom EC2."
+    },
+    {
+      "source_label": "EC2 (bottom)",
+      "target_label": "Lambda",
+      "arrow_direction": "EC2 (bottom) -> Lambda",
+      "description": "Blue arrow from the bottom EC2 crossing the green vertical line to Lambda."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Service Teams",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Represents the NAB service teams and developers who are building and deploying workloads."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "ECS",
+      "rationale": "Amazon ECS is used to run Kong, which publishes endpoints and receives build events from the service teams' pipelines."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "AWS Lambda functions capture events from ECS, store them in DynamoDB, and execute compliance assessments against the framework in RDS."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS PostgreSQL",
+      "type": "RDS",
+      "rationale": "Amazon RDS (PostgreSQL) stores the relational compliance framework, including standards, controls, and testing methods."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Amazon DynamoDB is used as a key-value store to capture and store all build events and evidence from the pipelines."
+    },
+    {
+      "service": "SNS",
+      "name": "SNS",
+      "type": "SNS",
+      "rationale": "Amazon SNS is used to securely fan out promotion notifications to trigger deployments in the production accounts."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "NON-PROD",
+      "type": "ThirdParty",
+      "rationale": "A dashed container representing the non-production AWS account where service teams run their pipelines."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "PROD",
+      "type": "ThirdParty",
+      "rationale": "A dashed container representing the production AWS account where compliant workloads are ultimately deployed."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "NON-PROD",
+      "target_label": "ECS",
+      "arrow_direction": "directed",
+      "description": "Pipelines running in the non-production account send build events to Kong running on ECS."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "Lambda",
+      "arrow_direction": "directed",
+      "description": "Events received by ECS are forwarded to Lambda functions for processing and storage."
+    },
+    {
+      "source_label": "NON-PROD",
+      "target_label": "PROD",
+      "arrow_direction": "directed",
+      "description": "Represents the promotion and deployment flow of compliant workloads from the non-production account to the production account."
+    }
+  ]
+}

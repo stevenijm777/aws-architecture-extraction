@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "VPC",
+      "name": "AWS",
+      "type": "AWS",
+      "rationale": "Green cloud-with-lock icon at top-left labeled 'AWS'. Represents the public cloud telemetry data sources (S3, SNS, SQS, CloudTrail, GuardDuty mentioned in transcript) feeding Apache Metron. Not inside any container."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "ON-PREM",
+      "type": "ThirdParty",
+      "rationale": "Grey computer icon at left labeled 'ON-PREM'. Represents on-premises data sources sending syslog/Kafka events to Apache Metron. Not inside any container."
+    },
+    {
+      "service": "EC2",
+      "name": "APACHE METRON",
+      "type": "AWS",
+      "rationale": "Orange EC2 icon at top-center labeled 'APACHE METRON'. Heart of the next-gen SOC, doing parsing, enrichment and profiling. Drawn outside (above) the Security Data Lake dashed box."
+    },
+    {
+      "service": "EC2",
+      "name": "SOAR",
+      "type": "AWS",
+      "rationale": "Orange EC2 icon at top-right labeled 'SOAR'. Security orchestration and response platform (Blitz) receiving alerts from Metron. Not inside any container."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "AWS",
+      "rationale": "Purple EMR icon labeled 'EMR', drawn INSIDE the yellow dashed box labeled 'Security Data Lake'. EMR job moves persistent HDFS data from Metron into S3."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled 'S3', drawn INSIDE the yellow dashed box labeled 'Security Data Lake'. Long-term storage of telemetry events."
+    },
+    {
+      "service": "Athena",
+      "name": "ATHENA",
+      "type": "AWS",
+      "rationale": "Purple Athena icon labeled 'ATHENA', drawn INSIDE the yellow dashed box labeled 'Security Data Lake'. SQL queries and analytics over S3 data."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "ALERTS",
+      "type": "User",
+      "rationale": "Grey users/group icon at right labeled 'ALERTS'. Represents SOC analysts receiving alerts from SOAR (mobile/Jira) and triggering response. Not inside any container."
+    },
+    {
+      "service": "EC2",
+      "name": "WAF",
+      "type": "AWS",
+      "rationale": "Orange EC2-style icon at bottom-right labeled 'WAF'. Drawn with the EC2 compute icon rather than the AWS WAF icon; represents WAF/firewall/router integrations used to block sources. Not inside any container."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "AWS",
+      "target_label": "APACHE METRON",
+      "arrow_direction": "AWS -> APACHE METRON",
+      "description": "Pink horizontal arrow from the AWS icon to Apache Metron: cloud telemetry ingested (via Apache NiFi per transcript)."
+    },
+    {
+      "source_label": "ON-PREM",
+      "target_label": "APACHE METRON",
+      "arrow_direction": "ON-PREM -> APACHE METRON",
+      "description": "Pink curved arrow rising from ON-PREM up to Apache Metron: syslog/Kafka ingestion of on-prem events."
+    },
+    {
+      "source_label": "APACHE METRON",
+      "target_label": "SOAR",
+      "arrow_direction": "APACHE METRON -> SOAR",
+      "description": "Pink horizontal arrow from Apache Metron to SOAR: alerts sent to the orchestration and response platform."
+    },
+    {
+      "source_label": "APACHE METRON",
+      "target_label": "EMR",
+      "arrow_direction": "APACHE METRON -> EMR",
+      "description": "Pink curved arrow leaving the left side of Apache Metron and going down into EMR: persistent HDFS data picked up by an EMR job."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "EMR -> S3",
+      "description": "Short pink arrow down from EMR to S3: transformed data written to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "ATHENA",
+      "arrow_direction": "S3 -> ATHENA",
+      "description": "Pink arrow pointing left from S3 to Athena: Athena queries data in S3."
+    },
+    {
+      "source_label": "Security Data Lake",
+      "target_label": "APACHE METRON",
+      "arrow_direction": "Security Data Lake -> APACHE METRON",
+      "description": "Pink curved arrow from the right edge of the Security Data Lake dashed box up to Apache Metron: feedback loop of long-term profiles/models into Metron."
+    },
+    {
+      "source_label": "SOAR",
+      "target_label": "ALERTS",
+      "arrow_direction": "SOAR -> ALERTS",
+      "description": "Short pink arrow down from SOAR to ALERTS: enriched alerts presented to SOC analysts."
+    },
+    {
+      "source_label": "ALERTS",
+      "target_label": "WAF",
+      "arrow_direction": "ALERTS -> WAF",
+      "description": "Short pink arrow down from ALERTS to WAF: analyst triggers mitigation such as blocking a source."
+    }
+  ]
+}

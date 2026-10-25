@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyAgent",
+      "name": "Agents",
+      "type": "actor",
+      "rationale": "Independent insurance agents accessing the application"
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "service",
+      "rationale": "Content delivery network serving single page application assets and routing API requests"
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "service",
+      "rationale": "Object storage bucket hosting modern single page application web assets"
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "service",
+      "rationale": "Entry point for backend API calls from the client web application"
+    },
+    {
+      "service": "Lambda",
+      "name": "Authorizer Lambda",
+      "type": "service",
+      "rationale": "Lambda function used as API Gateway custom authorizer to validate access"
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "service",
+      "rationale": "Serverless Python Lambda handling core application backend business logic"
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "service",
+      "rationale": "EC2 instance running legacy Tomcat application stack"
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "service",
+      "rationale": "DynamoDB database used for caching user session state across regions"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Agents",
+      "target_label": "CloudFront",
+      "arrow_direction": "bidirectional",
+      "description": "Agents initiate requests to CloudFront and receive application resources back"
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "CloudFront fetches web application static content from S3 bucket"
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "API Gateway",
+      "arrow_direction": "forward",
+      "description": "CloudFront forwards dynamic API requests to API Gateway"
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Authorizer Lambda",
+      "arrow_direction": "forward",
+      "description": "API Gateway invokes authorizer Lambda to validate user access"
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "API Gateway routes authorized backend requests to main application Lambda"
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "EC2",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda calls legacy backend functions running on EC2 Tomcat instance and receives responses"
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Lambda reads and writes user session data in DynamoDB cache"
+    }
+  ]
+}

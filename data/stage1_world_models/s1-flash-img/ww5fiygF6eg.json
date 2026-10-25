@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "3rd Party",
+      "type": "actor",
+      "rationale": "Visible on the left side of the whiteboard representing third-party drone and computer systems."
+    },
+    {
+      "service": "EventBridge",
+      "name": "CloudWatch Event",
+      "type": "service",
+      "rationale": "Visible red/pink icon labeled CloudWatch Event."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "service",
+      "rationale": "Visible Amazon S3 bucket icon at the top center."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "service",
+      "rationale": "Visible AWS Step Functions icon below CloudWatch Event."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "service",
+      "rationale": "Visible AWS Lambda icon at the bottom center."
+    },
+    {
+      "service": "StorageGateway",
+      "name": "Storage Gateway",
+      "type": "service",
+      "rationale": "Visible AWS Storage Gateway icon at the top right."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Premises Data Center",
+      "type": "datacenter",
+      "rationale": "Visible container box on the far right containing Server and Database icons."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "3rd Party",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "Curved arrow drawn from 3rd Party drone system uploading data directly to S3 bucket."
+    },
+    {
+      "source_label": "3rd Party",
+      "target_label": "CloudWatch Event",
+      "arrow_direction": "forward",
+      "description": "Arrow drawn from 3rd Party system triggering a CloudWatch Event."
+    },
+    {
+      "source_label": "CloudWatch Event",
+      "target_label": "Step Functions",
+      "arrow_direction": "forward",
+      "description": "Arrow drawn from CloudWatch Event to trigger Step Functions workflow."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "Arrow drawn from Step Functions pointing up to S3 bucket."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "Arrow drawn from Step Functions pointing down to Lambda function."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "Arrow drawn from Lambda function pointing up to S3 bucket."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "3rd Party",
+      "arrow_direction": "forward",
+      "description": "Curved arrow drawn from Lambda back to 3rd Party system representing REST API response."
+    },
+    {
+      "source_label": "On-Premises Data Center",
+      "target_label": "Storage Gateway",
+      "arrow_direction": "forward",
+      "description": "Arrow drawn from On-Premises Server box to AWS Storage Gateway."
+    },
+    {
+      "source_label": "Storage Gateway",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "Arrow drawn from Storage Gateway into the Amazon S3 bucket."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWeb",
+      "name": "USER",
+      "type": "actor",
+      "rationale": "Represents the end user accessing the web application."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Amazon S3 bucket serving static assets or acting as origin."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CLOUDFRONT",
+      "type": "service",
+      "rationale": "Amazon CloudFront CDN serving content globally."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "service",
+      "rationale": "AWS Lambda function connected to CloudFront."
+    },
+    {
+      "service": "ELB",
+      "name": "LOAD BALANCER",
+      "type": "service",
+      "rationale": "Elastic Load Balancer routing incoming traffic."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "LEGACY",
+      "type": "service",
+      "rationale": "Legacy backend system receives traffic from Load Balancer."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "service",
+      "rationale": "Amazon EKS cluster handling container workloads."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "MONGO/KAFKA",
+      "type": "database",
+      "rationale": "External Mongo/Kafka data store."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "Amazon RDS database used for persistent storage."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "service",
+      "rationale": "Amazon EC2 instance integrated into the architecture."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CLOUDWATCH",
+      "type": "service",
+      "rationale": "Amazon CloudWatch for monitoring system metrics."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "USER",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "right",
+      "description": "User requests route directly to CloudFront."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "down",
+      "description": "S3 bucket provides origin content to CloudFront."
+    },
+    {
+      "source_label": "LAMBDA",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "up",
+      "description": "Lambda function integrates with CloudFront."
+    },
+    {
+      "source_label": "CLOUDFRONT",
+      "target_label": "LOAD BALANCER",
+      "arrow_direction": "right",
+      "description": "CloudFront routes request traffic to the Load Balancer."
+    },
+    {
+      "source_label": "LOAD BALANCER",
+      "target_label": "LEGACY",
+      "arrow_direction": "up_right",
+      "description": "Load Balancer forwards traffic to the Legacy system."
+    },
+    {
+      "source_label": "LOAD BALANCER",
+      "target_label": "EKS",
+      "arrow_direction": "right",
+      "description": "Load Balancer routes traffic into the EKS cluster."
+    },
+    {
+      "source_label": "LOAD BALANCER",
+      "target_label": "EC2",
+      "arrow_direction": "down",
+      "description": "Load Balancer connects to EC2 instance."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "MONGO/KAFKA",
+      "arrow_direction": "up_right",
+      "description": "EKS connects to Mongo/Kafka cluster."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "RDS",
+      "arrow_direction": "right",
+      "description": "EKS connects to Amazon RDS database."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "CLOUDWATCH",
+      "arrow_direction": "right",
+      "description": "EC2 sends logs and metrics to CloudWatch."
+    }
+  ]
+}

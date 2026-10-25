@@ -1,0 +1,162 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "End users accessing the portal web application, represented by the user icon on top right."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "service",
+      "rationale": "Content Delivery Network distribution delivering static website content from S3."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Sanofi SSO",
+      "type": "thirdparty",
+      "rationale": "External identity provider / single sign-on system integrated with Cognito."
+    },
+    {
+      "service": "Cognito",
+      "name": "Cognito",
+      "type": "service",
+      "rationale": "AWS user pool and identity federation service handling user authentication."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Website",
+      "type": "service",
+      "rationale": "S3 bucket hosting static web portal content placed centrally in the diagram."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "service",
+      "rationale": "API management service for dynamic backend portal endpoints."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "Dynamo DB",
+      "type": "service",
+      "rationale": "NoSQL database storing user metadata and user activity traceability logs."
+    },
+    {
+      "service": "ServiceCatalog",
+      "name": "Service Catalog",
+      "type": "service",
+      "rationale": "Manages catalog of pre-approved CloudFormation templates to provision analytics workspaces."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "service",
+      "rationale": "Serverless compute functions processing requests for Translate and Comprehend Medical."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "R Studio",
+      "type": "thirdparty",
+      "rationale": "Analytics environment provisioned via Service Catalog for data scientists."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "service",
+      "rationale": "Machine learning notebook instances provisioned for data science analyses."
+    },
+    {
+      "service": "Translate",
+      "name": "Translate",
+      "type": "service",
+      "rationale": "AWS Translation service used to automatically translate batch text files."
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend Medical",
+      "type": "service",
+      "rationale": "NLP service used to detect medical entities and anonymize text data."
+    },
+    {
+      "service": "S3",
+      "name": "Data Lake",
+      "type": "service",
+      "rationale": "Central storage bucket for user datasets and environment data isolation."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "CloudFront",
+      "arrow_direction": "bidirectional",
+      "description": "Users connect to the CloudFront distribution to access the application portal."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3 Website",
+      "arrow_direction": "source_to_target",
+      "description": "CloudFront fetches static web content from the central S3 bucket."
+    },
+    {
+      "source_label": "S3 Website",
+      "target_label": "Cognito",
+      "arrow_direction": "bidirectional",
+      "description": "S3 web portal interacts with Cognito for identity management."
+    },
+    {
+      "source_label": "Cognito",
+      "target_label": "Sanofi SSO",
+      "arrow_direction": "bidirectional",
+      "description": "Cognito federates authentication with corporate Sanofi SSO."
+    },
+    {
+      "source_label": "S3 Website",
+      "target_label": "API Gateway",
+      "arrow_direction": "bidirectional",
+      "description": "S3 web portal calls dynamic APIs exposed via API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Dynamo DB",
+      "arrow_direction": "bidirectional",
+      "description": "API Gateway reads and writes user metadata and audit logs into DynamoDB."
+    },
+    {
+      "source_label": "S3 Website",
+      "target_label": "Service Catalog",
+      "arrow_direction": "bidirectional",
+      "description": "S3 web portal requests environment provisioning from Service Catalog."
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "R Studio",
+      "arrow_direction": "source_to_target",
+      "description": "Service Catalog provisions R Studio analytical workspaces."
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "SageMaker",
+      "arrow_direction": "source_to_target",
+      "description": "Service Catalog provisions SageMaker Notebook instances."
+    },
+    {
+      "source_label": "S3 Website",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "S3 portal triggers backend processing tasks via Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Translate",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda invokes AWS Translate SDK for automated document translation."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Comprehend Medical",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda invokes Comprehend Medical SDK to detect and process health entities."
+    }
+  ]
+}

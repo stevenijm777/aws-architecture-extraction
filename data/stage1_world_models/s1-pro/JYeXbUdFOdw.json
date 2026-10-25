@@ -1,0 +1,174 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "User",
+      "type": "Actor",
+      "rationale": "Represents the end user accessing the system via web or mobile applications."
+    },
+    {
+      "service": "Group",
+      "name": "Data Ingestion",
+      "type": "Group",
+      "rationale": "Dashed container representing the data ingestion workflow."
+    },
+    {
+      "service": "S3",
+      "name": "S3_Raw",
+      "type": "AWS Service",
+      "rationale": "Amazon S3 bucket for receiving raw data. Contained within the Data Ingestion group."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda_Validate",
+      "type": "AWS Service",
+      "rationale": "AWS Lambda function to validate raw data. Contained within the Data Ingestion group."
+    },
+    {
+      "service": "S3",
+      "name": "S3_Validated",
+      "type": "AWS Service",
+      "rationale": "Amazon S3 bucket for storing validated data. Contained within the Data Ingestion group."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda_Process",
+      "type": "AWS Service",
+      "rationale": "AWS Lambda function to process validated data. Contained within the Data Ingestion group."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "OpenSearch_Ingest",
+      "type": "AWS Service",
+      "rationale": "Amazon OpenSearch cluster for indexing processed data, running on Graviton2. Contained within the Data Ingestion group."
+    },
+    {
+      "service": "Group",
+      "name": "Data Retrieval",
+      "type": "Group",
+      "rationale": "Dashed container representing the data retrieval workflow."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Frontend",
+      "type": "Custom Application",
+      "rationale": "Custom Angular frontend application (labeled 'FE'). Contained within the Data Retrieval group."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Backend",
+      "type": "Custom Application",
+      "rationale": "Custom Python backend application (labeled 'BE'). Contained within the Data Retrieval group."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "OpenSearch_Retrieve",
+      "type": "AWS Service",
+      "rationale": "Amazon OpenSearch cluster for querying data, running on Graviton2. Contained within the Data Retrieval group."
+    },
+    {
+      "service": "S3",
+      "name": "S3_Report",
+      "type": "AWS Service",
+      "rationale": "Amazon S3 bucket for storing large generated reports. Contained within the Data Retrieval group."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "AWS Service",
+      "rationale": "Amazon RDS database, part of the data layer. Contained within the Data Retrieval group."
+    },
+    {
+      "service": "SES",
+      "name": "SES",
+      "type": "AWS Service",
+      "rationale": "Amazon SES for sending email notifications to users. Contained within the Data Retrieval group."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3_Raw",
+      "target_label": "Lambda_Validate",
+      "arrow_direction": "Right",
+      "description": "Triggers validation function when raw data is uploaded."
+    },
+    {
+      "source_label": "Lambda_Validate",
+      "target_label": "S3_Validated",
+      "arrow_direction": "Right",
+      "description": "Uploads validated data to a new S3 bucket."
+    },
+    {
+      "source_label": "S3_Validated",
+      "target_label": "Lambda_Process",
+      "arrow_direction": "Down",
+      "description": "Triggers processing function when validated data is uploaded."
+    },
+    {
+      "source_label": "Lambda_Process",
+      "target_label": "OpenSearch_Ingest",
+      "arrow_direction": "Left",
+      "description": "Ingests processed data into the OpenSearch cluster."
+    },
+    {
+      "source_label": "User",
+      "target_label": "Frontend",
+      "arrow_direction": "Right",
+      "description": "Web user sends request to the frontend application."
+    },
+    {
+      "source_label": "Frontend",
+      "target_label": "User",
+      "arrow_direction": "Left",
+      "description": "Frontend application returns response to the web user."
+    },
+    {
+      "source_label": "Frontend",
+      "target_label": "Backend",
+      "arrow_direction": "Down-Right",
+      "description": "Frontend application forwards request to the backend application."
+    },
+    {
+      "source_label": "User",
+      "target_label": "Backend",
+      "arrow_direction": "Right",
+      "description": "Mobile user sends request directly to the backend application."
+    },
+    {
+      "source_label": "Backend",
+      "target_label": "User",
+      "arrow_direction": "Left",
+      "description": "Backend application returns response directly to the mobile user."
+    },
+    {
+      "source_label": "Backend",
+      "target_label": "OpenSearch_Retrieve",
+      "arrow_direction": "Right",
+      "description": "Backend application queries the OpenSearch cluster."
+    },
+    {
+      "source_label": "Backend",
+      "target_label": "RDS",
+      "arrow_direction": "Right",
+      "description": "Backend application queries the RDS database."
+    },
+    {
+      "source_label": "Backend",
+      "target_label": "SES",
+      "arrow_direction": "Right",
+      "description": "Backend application triggers SES to send an email."
+    },
+    {
+      "source_label": "Backend",
+      "target_label": "S3_Report",
+      "arrow_direction": "Right",
+      "description": "Backend application uploads large reports to the S3 bucket."
+    },
+    {
+      "source_label": "SES",
+      "target_label": "User",
+      "arrow_direction": "Left",
+      "description": "SES sends an email notification with a pre-signed URL to the user."
+    }
+  ]
+}

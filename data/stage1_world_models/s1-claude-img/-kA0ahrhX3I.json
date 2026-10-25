@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Security Engineers",
+      "type": "UserCompanyAnalyst",
+      "rationale": "Actor icon labeled 'Security Engineers' drawn inside the left (central) AWS Account box."
+    },
+    {
+      "service": "Athena",
+      "name": "Amazon Athena",
+      "type": "Athena",
+      "rationale": "Icon labeled 'Amazon Athena' inside the left (central) AWS Account box; circled in yellow, with a hand-drawn arrow to the central S3 bucket."
+    },
+    {
+      "service": "QuickSight",
+      "name": "Amazon QuickSight",
+      "type": "QuickSight",
+      "rationale": "Icon labeled 'Amazon QuickSight' inside the left (central) AWS Account box; circled in yellow, with a hand-drawn arrow toward the central S3 bucket."
+    },
+    {
+      "service": "S3",
+      "name": "Central S3 Bucket",
+      "type": "S3",
+      "rationale": "Hand-drawn green bucket inside the left (central) AWS Account box, between Athena and Macie; receives arrows from Macie, Athena and QuickSight."
+    },
+    {
+      "service": "Macie",
+      "name": "Amazon Macie (central account)",
+      "type": "Macie",
+      "rationale": "Icon labeled 'Amazon Macie' inside the left (central) AWS Account box; circled in yellow, with a hand-drawn arrow to the central S3 bucket."
+    },
+    {
+      "service": "Glue",
+      "name": "AWS Glue",
+      "type": "Glue",
+      "rationale": "Icon labeled 'AWS Glue' inside the left (central) AWS Account box; circled in yellow."
+    },
+    {
+      "service": "RDS",
+      "name": "MySQL Database",
+      "type": "RDS",
+      "rationale": "Icon labeled 'MySQL' with database cylinder inside the left (central) AWS Account box; connected by a double-headed hand-drawn arrow to the central S3 bucket."
+    },
+    {
+      "service": "Macie",
+      "name": "Amazon Macie (member account 1)",
+      "type": "Macie",
+      "rationale": "Icon labeled 'Amazon Macie' inside the top-right AWS Account box; circled in yellow."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (member account 1)",
+      "type": "S3",
+      "rationale": "Icon labeled 'Amazon Simple Storage Service (Amazon S3)' inside the top-right AWS Account box, next to Macie."
+    },
+    {
+      "service": "Macie",
+      "name": "Amazon Macie (member account 2)",
+      "type": "Macie",
+      "rationale": "Icon labeled 'Amazon Macie' inside the bottom-right AWS Account box; circled in yellow."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (member account 2)",
+      "type": "S3",
+      "rationale": "Icon labeled 'Amazon Simple Storage Service (Amazon S3)' inside the bottom-right AWS Account box; circled in yellow, next to Macie."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Amazon Macie (central account)",
+      "target_label": "Central S3 Bucket",
+      "arrow_direction": "source_to_target",
+      "description": "Hand-drawn yellow curved arrow from the top of the central Amazon Macie icon to the green S3 bucket."
+    },
+    {
+      "source_label": "Amazon Athena",
+      "target_label": "Central S3 Bucket",
+      "arrow_direction": "source_to_target",
+      "description": "Hand-drawn yellow arrow from Amazon Athena pointing to the green S3 bucket."
+    },
+    {
+      "source_label": "Amazon QuickSight",
+      "target_label": "Central S3 Bucket",
+      "arrow_direction": "source_to_target",
+      "description": "Long hand-drawn yellow line from Amazon QuickSight running diagonally up, passing over the Athena label, ending in an arrowhead at the green S3 bucket."
+    },
+    {
+      "source_label": "Central S3 Bucket",
+      "target_label": "MySQL Database",
+      "arrow_direction": "bidirectional",
+      "description": "Hand-drawn yellow double-headed arrow between the green S3 bucket and the MySQL database icon."
+    }
+  ]
+}

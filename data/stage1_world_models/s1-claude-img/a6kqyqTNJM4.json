@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "User",
+      "type": "UserConsumerWebMobile",
+      "rationale": "User icon on the left labeled USER, with handwritten '300k' note beneath; starting point of the request flow. Not inside any container."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Bucket icon labeled S3 at the top, above CloudFront; arrow drawn down to CloudFront (origin for static content). Not inside any container."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "CloudFront",
+      "rationale": "Icon labeled CLOUDFRONT in the middle row; receives arrows from User, S3 and Lambda, and sends an arrow to the Load Balancer. Not inside any container."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Icon labeled LAMBDA in the bottom row, below CloudFront, with an arrow pointing up to CloudFront. Not inside any container."
+    },
+    {
+      "service": "ALB",
+      "name": "Load Balancer",
+      "type": "ALB",
+      "rationale": "Icon labeled LOAD BALANCER in the middle row between CloudFront and EKS; handwritten '60' next to it. Not inside any container."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "EKS",
+      "rationale": "Icon labeled EKS in the middle row; handwritten '80 / 250' above it. Receives traffic from the Load Balancer and has arrows to RDS and Mongo/Kafka. Not inside any container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Legacy",
+      "type": "ThirdParty",
+      "rationale": "Icon with stacked squares labeled LEGACY in the top row; legacy system receiving an arrow from the Load Balancer. Not inside any container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Mongo/Kafka",
+      "type": "ThirdParty",
+      "rationale": "Database icon labeled MONGO/KAFKA at the top right; a single generic icon representing Mongo and Kafka data stores, receiving an arrow from EKS. Not inside any container."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "RDS",
+      "rationale": "Icon labeled RDS at the right of the middle row; receives an arrow from EKS. Not inside any container."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "Icon labeled EC2 in the bottom row; a curved line without a visible arrowhead runs from its left side up toward the CloudFront / Load Balancer area. Not inside any container."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch",
+      "type": "CloudWatch",
+      "rationale": "Icon labeled CLOUDWATCH in the bottom row at the right; a curved line leaves its right side going upward to the right with no clear target visible. Not inside any container."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User",
+      "target_label": "CloudFront",
+      "arrow_direction": "User -> CloudFront",
+      "description": "Pink curved arrow from above the User icon to the top of CloudFront."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "CloudFront",
+      "arrow_direction": "S3 -> CloudFront",
+      "description": "Pink arrow from the S3 bucket down to the top of CloudFront."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "CloudFront",
+      "arrow_direction": "Lambda -> CloudFront",
+      "description": "Pink arrow from Lambda pointing up to the CloudFront label."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "Load Balancer",
+      "arrow_direction": "CloudFront -> Load Balancer",
+      "description": "Pink curved arrow from CloudFront to the top of the Load Balancer, next to the handwritten '60'."
+    },
+    {
+      "source_label": "Load Balancer",
+      "target_label": "EKS",
+      "arrow_direction": "Load Balancer -> EKS",
+      "description": "Pink arrow from the top right of the Load Balancer to EKS, near the handwritten '80 / 250'."
+    },
+    {
+      "source_label": "Load Balancer",
+      "target_label": "Legacy",
+      "arrow_direction": "Load Balancer -> Legacy",
+      "description": "Pink curved arrow from the top right of the Load Balancer up to the Legacy label."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "RDS",
+      "arrow_direction": "EKS -> RDS",
+      "description": "Pink arrow from the top right of EKS to RDS."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "Mongo/Kafka",
+      "arrow_direction": "EKS -> Mongo/Kafka",
+      "description": "Pink curved arrow from the top right of EKS up to the Mongo/Kafka label."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "CloudFront",
+      "arrow_direction": "undirected",
+      "description": "Pink curved line from the left side of EC2 running up toward the area between CloudFront and the Load Balancer; no arrowhead visible, so the exact endpoint and direction are uncertain."
+    },
+    {
+      "source_label": "CloudWatch",
+      "target_label": "RDS",
+      "arrow_direction": "undirected",
+      "description": "Pink curved line leaving the right side of CloudWatch and going up to the right; no arrowhead and the endpoint is not clearly visible, so the target is uncertain."
+    }
+  ]
+}

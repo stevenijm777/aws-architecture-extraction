@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerTV",
+      "name": "TV",
+      "type": "Actor",
+      "rationale": "A TV icon is drawn on the left side of the diagram, representing the source of logs, performance, and user data."
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Kinesis",
+      "type": "AWS Service",
+      "rationale": "An AWS Kinesis icon is drawn, labeled 'KINESIS', receiving data from the TV."
+    },
+    {
+      "service": "Firehose",
+      "name": "Kinesis Firehose",
+      "type": "AWS Service",
+      "rationale": "An AWS Kinesis Firehose icon is drawn, labeled 'KINESIS FIREHOSE', receiving data from Kinesis."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS Service",
+      "rationale": "An AWS S3 icon is drawn, labeled 'S3', receiving data from Kinesis Firehose."
+    },
+    {
+      "service": "RedShift",
+      "name": "Redshift",
+      "type": "AWS Service",
+      "rationale": "An AWS Redshift icon is drawn, labeled 'REDSHIFT', receiving data from Kinesis Firehose."
+    },
+    {
+      "service": "QuickSight",
+      "name": "QuickSight",
+      "type": "AWS Service",
+      "rationale": "An AWS QuickSight icon is drawn, labeled 'QUICKSIGHT', receiving data from Redshift."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "TV",
+      "target_label": "Kinesis",
+      "arrow_direction": "directed",
+      "description": "An arrow points from the TV icon to the Kinesis icon."
+    },
+    {
+      "source_label": "Kinesis",
+      "target_label": "Kinesis Firehose",
+      "arrow_direction": "directed",
+      "description": "An arrow points from the Kinesis icon to the Kinesis Firehose icon."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "An arrow points from the Kinesis Firehose icon to the S3 icon."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "Redshift",
+      "arrow_direction": "directed",
+      "description": "An arrow points from the Kinesis Firehose icon to the Redshift icon."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "QuickSight",
+      "arrow_direction": "directed",
+      "description": "An arrow points from the Redshift icon to the QuickSight icon."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "UserConsumerWebMobile",
+      "type": "Actor",
+      "rationale": "Represents the end users accessing the service via web or mobile devices, shown on the left."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "Cloud Service",
+      "rationale": "CDN for delivering content to users, labeled 'CLOUDFRONT' at the top left."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "ApiGateway",
+      "type": "Cloud Service",
+      "rationale": "Entry point for API requests, labeled 'API GATEWAY'."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda_API",
+      "type": "Cloud Service",
+      "rationale": "Processes API requests and routes them to SQS queues, located between API Gateway and SQS."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS_Top",
+      "type": "Cloud Service",
+      "rationale": "Top queue for rendering tasks, labeled 'SQS'."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS_Middle",
+      "type": "Cloud Service",
+      "rationale": "Middle queue for rendering tasks, visually grouped with the other SQS icons."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS_Bottom",
+      "type": "Cloud Service",
+      "rationale": "Bottom queue for rendering tasks, labeled 'SQS'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "Cloud Service",
+      "rationale": "Compute instances for rendering, drawn inside the orange 'EC2 AUTO SCALING' box."
+    },
+    {
+      "service": "AutoScaling",
+      "name": "AutoScaling",
+      "type": "Cloud Service",
+      "rationale": "Manages the scaling of EC2 instances, drawn inside the orange 'EC2 AUTO SCALING' box."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "Cloud Service",
+      "rationale": "Storage for rendered output, labeled 'S3' at the top right."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "StepFunctions",
+      "type": "Cloud Service",
+      "rationale": "Orchestrates complex workflows, labeled 'STEP FUNCTIONS' at the bottom left."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda_StepFunctions",
+      "type": "Cloud Service",
+      "rationale": "Executes tasks within the Step Functions workflow, located above Step Functions."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatchEvents",
+      "type": "Cloud Service",
+      "rationale": "Triggers scaling events based on metrics or schedule, labeled 'CLOUDWATCH EVENTS' at the bottom right."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda_CloudWatch",
+      "type": "Cloud Service",
+      "rationale": "Processes CloudWatch Events to adjust Auto Scaling, located above CloudWatch Events."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "UserConsumerWebMobile",
+      "target_label": "CloudFront",
+      "arrow_direction": "up",
+      "description": "User requests content from CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "UserConsumerWebMobile",
+      "arrow_direction": "down",
+      "description": "CloudFront delivers the playlist to the user."
+    },
+    {
+      "source_label": "UserConsumerWebMobile",
+      "target_label": "ApiGateway",
+      "arrow_direction": "right",
+      "description": "User sends API requests to API Gateway."
+    },
+    {
+      "source_label": "ApiGateway",
+      "target_label": "Lambda_API",
+      "arrow_direction": "right",
+      "description": "API Gateway triggers Lambda to process the request."
+    },
+    {
+      "source_label": "Lambda_API",
+      "target_label": "SQS_Top",
+      "arrow_direction": "up-right",
+      "description": "Lambda sends messages to the top SQS queue."
+    },
+    {
+      "source_label": "Lambda_API",
+      "target_label": "SQS_Bottom",
+      "arrow_direction": "down-right",
+      "description": "Lambda sends messages to the bottom SQS queue."
+    },
+    {
+      "source_label": "SQS_Top",
+      "target_label": "EC2",
+      "arrow_direction": "right",
+      "description": "EC2 instances pull tasks from the top SQS queue."
+    },
+    {
+      "source_label": "SQS_Bottom",
+      "target_label": "EC2",
+      "arrow_direction": "right",
+      "description": "EC2 instances pull tasks from the bottom SQS queue."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "S3",
+      "arrow_direction": "up-right",
+      "description": "EC2 instances upload rendered output to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "CloudFront",
+      "arrow_direction": "left",
+      "description": "S3 serves as the origin for CloudFront, labeled 'RaaS'."
+    },
+    {
+      "source_label": "CloudWatchEvents",
+      "target_label": "Lambda_CloudWatch",
+      "arrow_direction": "up",
+      "description": "CloudWatch Events triggers a Lambda function."
+    },
+    {
+      "source_label": "Lambda_CloudWatch",
+      "target_label": "AutoScaling",
+      "arrow_direction": "up-left",
+      "description": "Lambda adjusts the Auto Scaling group capacity."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "StepFunctions",
+      "arrow_direction": "down-left",
+      "description": "EC2 instances interact with Step Functions for workflow orchestration."
+    },
+    {
+      "source_label": "StepFunctions",
+      "target_label": "Lambda_StepFunctions",
+      "arrow_direction": "up",
+      "description": "Step Functions triggers a Lambda function."
+    },
+    {
+      "source_label": "Lambda_StepFunctions",
+      "target_label": "EC2",
+      "arrow_direction": "up-right",
+      "description": "Lambda interacts with the EC2 instances."
+    }
+  ]
+}

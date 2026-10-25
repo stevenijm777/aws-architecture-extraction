@@ -1,0 +1,108 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "Satellite Data Source",
+      "type": "actor",
+      "rationale": "Hand-drawn satellite icon at top-left supplying daily satellite imagery tiles."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 SPOT",
+      "type": "compute",
+      "rationale": "Orange AWS icon labeled EC2 SPOT, performing post-processing on satellite image data."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Green AWS S3 icon storing bulk satellite imagery data (~5 PB)."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "Blue AWS RDS icon storing metadata corresponding to source imagery."
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ELASTICACHE",
+      "type": "database",
+      "rationale": "Blue AWS ElastiCache icon caching common map tiles."
+    },
+    {
+      "service": "Fargate",
+      "name": "AWS FARGATE",
+      "type": "compute",
+      "rationale": "Orange AWS Fargate icon serving web tile requests."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "compute",
+      "rationale": "Orange AWS Lambda icon computing time-series calculations over custom areas of interest."
+    },
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "White user icon representing end-user app access."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Satellite Data Source",
+      "target_label": "EC2 SPOT",
+      "arrow_direction": "source_to_target",
+      "description": "Satellite imagery ingested directly into EC2 Spot cluster."
+    },
+    {
+      "source_label": "EC2 SPOT",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "EC2 Spot processes data and writes output imagery bulk data to S3."
+    },
+    {
+      "source_label": "EC2 SPOT",
+      "target_label": "RDS",
+      "arrow_direction": "bidirectional",
+      "description": "EC2 Spot writes imagery catalog metadata to RDS."
+    },
+    {
+      "source_label": "AWS FARGATE",
+      "target_label": "RDS",
+      "arrow_direction": "bidirectional",
+      "description": "Fargate queries RDS to find source imagery metadata for requested tile."
+    },
+    {
+      "source_label": "AWS FARGATE",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "Fargate retrieves imagery chunks from S3 using HTTP range requests."
+    },
+    {
+      "source_label": "AWS FARGATE",
+      "target_label": "ELASTICACHE",
+      "arrow_direction": "bidirectional",
+      "description": "Fargate reads and writes cached generated map tiles in ElastiCache."
+    },
+    {
+      "source_label": "AWS FARGATE",
+      "target_label": "Users",
+      "arrow_direction": "bidirectional",
+      "description": "Fargate serves map tiles back to user application."
+    },
+    {
+      "source_label": "LAMBDA",
+      "target_label": "RDS",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda queries RDS for source imagery metadata."
+    },
+    {
+      "source_label": "LAMBDA",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda pulls source imagery data from S3 to clip and compute field time-series data."
+    }
+  ]
+}

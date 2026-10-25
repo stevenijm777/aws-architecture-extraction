@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled S3 (AWS_Icon_6). Receives an incoming arrow from the left (external upload source not drawn) and connects down to Step Functions."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "AWS",
+      "rationale": "Pink icon labeled STEP FUNCTIONS (AWS_Icon_3). Orchestrator fanning out to MediaConvert, Rekognition, Transcribe and DynamoDB."
+    },
+    {
+      "service": "MediaConvert",
+      "name": "Elemental MediaConvert",
+      "type": "AWS",
+      "rationale": "Orange icon labeled ELEMENTAL MEDIACONVERT (AWS_Icon_7). Target of an arrow from Step Functions."
+    },
+    {
+      "service": "Rekognition",
+      "name": "Rekognition",
+      "type": "AWS",
+      "rationale": "Teal icon labeled REKOGNITION (AWS_Icon_4). Receives from Step Functions and outputs to DynamoDB."
+    },
+    {
+      "service": "Transcribe",
+      "name": "Transcribe",
+      "type": "AWS",
+      "rationale": "Teal icon labeled TRANSCRIBE (AWS_Icon_1). Receives from Step Functions, outputs to Comprehend and DynamoDB."
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend",
+      "type": "AWS",
+      "rationale": "Teal icon labeled COMPREHEND (AWS_Icon_2). Receives from Transcribe and outputs to DynamoDB."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "AWS",
+      "rationale": "Purple icon labeled DYNAMODB (AWS_Icon_5). Stores results from Step Functions, Rekognition, Transcribe and Comprehend; arrow goes up to the Reach Engine box."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "AWS",
+      "rationale": "Orange icon labeled EC2 (AWS_Icon_9). Drawn inside the green rectangular box labeled REACH ENGINE, together with EKS."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "AWS",
+      "rationale": "Orange icon labeled EKS (AWS_Icon_8). Drawn inside the green rectangular box labeled REACH ENGINE, together with EC2."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Reach Engine",
+      "type": "ThirdParty",
+      "rationale": "Green rectangular container labeled REACH ENGINE that contains the EC2 and EKS icons; represents the Reach Engine application running on EC2/EKS. Receives an arrow from DynamoDB."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "External source (not drawn)",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "Green arrow entering from the left into S3; no source entity is drawn."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Step Functions",
+      "arrow_direction": "forward",
+      "description": "Curved green arrow from the lower left of S3 down into the left side of Step Functions."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Elemental MediaConvert",
+      "arrow_direction": "forward",
+      "description": "Green arrow from Step Functions curving up to the left side of MediaConvert."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Rekognition",
+      "arrow_direction": "forward",
+      "description": "Green arrow from Step Functions right to Rekognition."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Transcribe",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the bottom right of Step Functions curving down to Transcribe."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Long green arrow from Step Functions arcing above Rekognition into the left side of DynamoDB."
+    },
+    {
+      "source_label": "Rekognition",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the right side of Rekognition to DynamoDB."
+    },
+    {
+      "source_label": "Transcribe",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the top right of Transcribe curving up to the lower left of DynamoDB."
+    },
+    {
+      "source_label": "Transcribe",
+      "target_label": "Comprehend",
+      "arrow_direction": "forward",
+      "description": "Green arrow from Transcribe right to Comprehend."
+    },
+    {
+      "source_label": "Comprehend",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the right side of Comprehend curving up into the bottom of DynamoDB."
+    },
+    {
+      "source_label": "DynamoDB",
+      "target_label": "Reach Engine",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the top of DynamoDB up to the bottom of the Reach Engine box (containing EC2 and EKS)."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWeb",
+      "name": "Web Browser",
+      "type": "user",
+      "rationale": "Drawn as a text box labeled Web Browser on the left."
+    },
+    {
+      "service": "EC2",
+      "name": "WEB SERVER JOB MANAGER",
+      "type": "compute",
+      "rationale": "Drawn with an EC2 icon labeled WEB SERVER JOB MANAGER."
+    },
+    {
+      "service": "RDS",
+      "name": "DATABASE",
+      "type": "database",
+      "rationale": "Drawn with a database icon labeled DATABASE."
+    },
+    {
+      "service": "EC2",
+      "name": "IMF",
+      "type": "compute",
+      "rationale": "Drawn with an EC2 icon labeled IMF."
+    },
+    {
+      "service": "EC2",
+      "name": "G3",
+      "type": "compute",
+      "rationale": "Drawn with an EC2 icon labeled G3."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Drawn with an S3 bucket icon labeled S3."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "compute",
+      "rationale": "Drawn with a Lambda icon labeled LAMBDA."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Web Browser",
+      "target_label": "WEB SERVER JOB MANAGER",
+      "arrow_direction": "both",
+      "description": "Double-headed arrow connecting Web Browser and WEB SERVER JOB MANAGER."
+    },
+    {
+      "source_label": "WEB SERVER JOB MANAGER",
+      "target_label": "DATABASE",
+      "arrow_direction": "both",
+      "description": "Double-headed arrows connecting WEB SERVER JOB MANAGER and DATABASE."
+    },
+    {
+      "source_label": "WEB SERVER JOB MANAGER",
+      "target_label": "LAMBDA",
+      "arrow_direction": "both",
+      "description": "Vertical double-headed arrow connecting WEB SERVER JOB MANAGER and LAMBDA."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "LAMBDA",
+      "arrow_direction": "both",
+      "description": "Horizontal double-headed arrow connecting S3 and LAMBDA."
+    },
+    {
+      "source_label": "G3",
+      "target_label": "S3",
+      "arrow_direction": "target",
+      "description": "Pink line extending from G3 around LAMBDA pointing to S3."
+    }
+  ]
+}

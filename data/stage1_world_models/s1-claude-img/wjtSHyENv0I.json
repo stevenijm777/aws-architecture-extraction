@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Users",
+      "type": "UserConsumerWebMobile",
+      "rationale": "White icon of a group of users at the far left of the whiteboard (around 663,406). Not inside any box; connected to CloudFront with two arrows."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "CloudFront",
+      "rationale": "Purple icon labeled 'CLOUDFRONT' at (827,406). Standalone, no container. Sits between users and S3/API Gateway."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green bucket icon labeled 'S3' at (984,238). Standalone, no container. Connected to CloudFront by a curved arrow."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "ApiGateway",
+      "rationale": "Purple icon labeled 'API GATEWAY' at (988,410). Standalone, no container. Receives from CloudFront, connects to Lambda and to the authorizer Lambda."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Orange lambda icon labeled 'LAMBDA' at (1178,412). Standalone, no container. Backend function connected to API Gateway, EC2 and DynamoDB."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda Authorizer",
+      "type": "Lambda",
+      "rationale": "Orange lambda icon at (994,656) labeled 'LAMBDA' with the heading 'AUTHORIZER' above it. Standalone, no container. Connected to API Gateway by a curved line."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "Orange icon labeled 'EC2' at (1167,243). Standalone, no container. Connected to the backend Lambda by a double-headed curved arrow."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Blue database icon labeled 'DYNAMODB' at (1188,654). Standalone, no container. Connected to the backend Lambda by a curved arrow."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "CloudFront",
+      "arrow_direction": "forward",
+      "description": "Lower green arrow from the users icon pointing right to CloudFront (request)."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "Users",
+      "arrow_direction": "forward",
+      "description": "Upper green arrow from CloudFront pointing left back to the users icon (response)."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "CloudFront",
+      "arrow_direction": "forward",
+      "description": "Curved green arrow from the bottom-left of S3 down to the top-right of CloudFront, arrowhead at CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "API Gateway",
+      "arrow_direction": "forward",
+      "description": "Green arrow from CloudFront pointing right to API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "Green arrow from API Gateway pointing right to the backend Lambda."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda Authorizer",
+      "arrow_direction": "forward",
+      "description": "Curved green line from the bottom-left of API Gateway down to the Lambda labeled AUTHORIZER, arrowhead at the authorizer Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "EC2",
+      "arrow_direction": "bidirectional",
+      "description": "Curved green double-headed arrow between the top-left of the backend Lambda and the bottom-left of EC2."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Curved green line from the bottom-left of the backend Lambda down to the top of DynamoDB, arrowhead at DynamoDB."
+    }
+  ]
+}

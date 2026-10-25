@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled S3 at top-left (AWS_Icon_8). Standalone, not inside any container."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "AWS",
+      "rationale": "Queue icon labeled SQS (AWS_Icon_9), to the right of S3. Standalone."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (ingest)",
+      "type": "AWS",
+      "rationale": "Orange Lambda icon labeled LAMBDA (AWS_Icon_6) below SQS. Standalone."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "AWS",
+      "rationale": "Icon labeled DYNAMODB (AWS_Icon_3) below the first Lambda. Standalone, sits just above the dashed boundary line."
+    },
+    {
+      "service": "LakeFormation",
+      "name": "Data Lake",
+      "type": "AWS",
+      "rationale": "Icon labeled DATA LAKE (AWS_Icon_7), to the right of the first Lambda. Data lake icon mapped to LakeFormation. Standalone."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (load)",
+      "type": "AWS",
+      "rationale": "Second orange Lambda icon labeled LAMBDA (AWS_Icon_4), below the Data Lake. Standalone."
+    },
+    {
+      "service": "RedShift",
+      "name": "Redshift",
+      "type": "AWS",
+      "rationale": "Purple icon labeled REDSHIFT (AWS_Icon_5) at the right. Standalone."
+    },
+    {
+      "service": "VPN",
+      "name": "VPN",
+      "type": "AWS",
+      "rationale": "Padlock icon labeled VPN (AWS_Icon_1) at the bottom, located inside the pink dashed boundary (AWS side) that separates the on-prem building from the cloud."
+    },
+    {
+      "service": "DMS",
+      "name": "DMS",
+      "type": "AWS",
+      "rationale": "Purple database icon labeled DMS (AWS_Icon_2), right of VPN, inside the pink dashed boundary area (AWS side)."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Prem",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn pink building labeled ON PREM at bottom-left, outside (left of) the pink dashed boundary line; represents the on-premises data center."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3",
+      "target_label": "SQS",
+      "arrow_direction": "S3 -> SQS",
+      "description": "Green curved arrow from the top of S3 arcing over into the top of SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Lambda (ingest)",
+      "arrow_direction": "SQS -> Lambda (ingest)",
+      "description": "Green curved arrow from the left side of SQS down to the left side of the first Lambda."
+    },
+    {
+      "source_label": "Lambda (ingest)",
+      "target_label": "DynamoDB",
+      "arrow_direction": "Lambda (ingest) -> DynamoDB",
+      "description": "Green curved arrow from the left side of the first Lambda down to the left side of DynamoDB."
+    },
+    {
+      "source_label": "Lambda (ingest)",
+      "target_label": "Data Lake",
+      "arrow_direction": "Lambda (ingest) -> Data Lake",
+      "description": "Green straight arrow from the first Lambda rightwards to the Data Lake."
+    },
+    {
+      "source_label": "Data Lake",
+      "target_label": "Lambda (load)",
+      "arrow_direction": "Data Lake -> Lambda (load)",
+      "description": "Green curved arrow from the left side of the Data Lake down to the left side of the second Lambda."
+    },
+    {
+      "source_label": "Lambda (load)",
+      "target_label": "Redshift",
+      "arrow_direction": "Lambda (load) -> Redshift",
+      "description": "Green short arrow from the second Lambda rightwards to Redshift."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "Data Lake",
+      "arrow_direction": "Redshift -> Data Lake",
+      "description": "Green curved arrow from the top of Redshift arcing up and over to the top of the Data Lake."
+    },
+    {
+      "source_label": "On-Prem",
+      "target_label": "VPN",
+      "arrow_direction": "On-Prem -> VPN",
+      "description": "Green arrow from the on-prem building crossing the pink dashed boundary into VPN."
+    },
+    {
+      "source_label": "VPN",
+      "target_label": "DMS",
+      "arrow_direction": "VPN -> DMS",
+      "description": "Green straight arrow from VPN rightwards to DMS."
+    },
+    {
+      "source_label": "DMS",
+      "target_label": "Redshift",
+      "arrow_direction": "DMS -> Redshift",
+      "description": "Green curved arrow from the right side of DMS going up to the bottom of Redshift."
+    }
+  ]
+}

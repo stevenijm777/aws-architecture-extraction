@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "Kinesis",
+      "name": "Ingestion Kinesis",
+      "type": "Data Stream",
+      "rationale": "Receives streaming data at the entry point of the pipeline"
+    },
+    {
+      "service": "Lambda",
+      "name": "Ingestion Lambda",
+      "type": "Compute",
+      "rationale": "Processes records from the Ingestion Kinesis stream"
+    },
+    {
+      "service": "RDS",
+      "name": "Enrichment RDS",
+      "type": "Database",
+      "rationale": "Relational database used for data enrichment during ingestion"
+    },
+    {
+      "service": "SQS",
+      "name": "SQS Queue",
+      "type": "Queue",
+      "rationale": "Buffers messages sent from the Ingestion Lambda"
+    },
+    {
+      "service": "Lambda",
+      "name": "Processing Lambda",
+      "type": "Compute",
+      "rationale": "Processes messages consumed from the SQS queue"
+    },
+    {
+      "service": "RDS",
+      "name": "Destination RDS",
+      "type": "Database",
+      "rationale": "Stores processed output data from Processing Lambda"
+    },
+    {
+      "service": "Kinesis",
+      "name": "Destination Kinesis",
+      "type": "Data Stream",
+      "rationale": "Receives processed event output from Processing Lambda"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Ingestion Kinesis",
+      "target_label": "Ingestion Lambda",
+      "arrow_direction": "RIGHT",
+      "description": "Data stream feeds into Ingestion Lambda function"
+    },
+    {
+      "source_label": "Ingestion Lambda",
+      "target_label": "Enrichment RDS",
+      "arrow_direction": "RIGHT",
+      "description": "Ingestion Lambda sends query/request to Enrichment RDS"
+    },
+    {
+      "source_label": "Enrichment RDS",
+      "target_label": "Ingestion Lambda",
+      "arrow_direction": "LEFT",
+      "description": "Enrichment RDS returns data to Ingestion Lambda"
+    },
+    {
+      "source_label": "Ingestion Lambda",
+      "target_label": "SQS Queue",
+      "arrow_direction": "DOWN",
+      "description": "Ingestion Lambda pushes messages to SQS Queue"
+    },
+    {
+      "source_label": "SQS Queue",
+      "target_label": "Processing Lambda",
+      "arrow_direction": "DOWN",
+      "description": "SQS Queue triggers Processing Lambda"
+    },
+    {
+      "source_label": "Processing Lambda",
+      "target_label": "Destination RDS",
+      "arrow_direction": "DOWN_LEFT",
+      "description": "Processing Lambda writes data to Destination RDS"
+    },
+    {
+      "source_label": "Processing Lambda",
+      "target_label": "Destination Kinesis",
+      "arrow_direction": "DOWN_RIGHT",
+      "description": "Processing Lambda publishes events to Destination Kinesis"
+    }
+  ]
+}

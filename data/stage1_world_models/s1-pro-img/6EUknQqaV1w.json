@@ -1,0 +1,108 @@
+{
+  "entities": [
+    {
+      "service": "KinesisDataStream",
+      "name": "Collect_Kinesis",
+      "type": "service",
+      "rationale": "Top left icon labeled 'COLLECT' and 'KINESIS DATA STREAMS'"
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Rules_Kinesis",
+      "type": "service",
+      "rationale": "Bottom left icon labeled 'RULES' and 'KINESIS DATA STREAMS'"
+    },
+    {
+      "service": "Neptune",
+      "name": "Neptune",
+      "type": "service",
+      "rationale": "Center icon labeled 'NEPTUNE'"
+    },
+    {
+      "service": "OpenSearch",
+      "name": "Elasticsearch",
+      "type": "service",
+      "rationale": "Top right icon labeled 'ELASTICSEARCH'"
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "service",
+      "rationale": "Bottom right icon labeled 'DYNAMODB'"
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch",
+      "type": "service",
+      "rationale": "Far right top icon labeled 'CLOUDWATCH'"
+    },
+    {
+      "service": "SNS",
+      "name": "SNS",
+      "type": "service",
+      "rationale": "Envelope icon on the far right, representing notifications"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Slack",
+      "type": "service",
+      "rationale": "Slack logo on the far right bottom"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Collect_Kinesis",
+      "target_label": "Neptune",
+      "arrow_direction": "->",
+      "description": "Arrow pointing from Collect Kinesis to Neptune, labeled '50M+'"
+    },
+    {
+      "source_label": "Collect_Kinesis",
+      "target_label": "Rules_Kinesis",
+      "arrow_direction": "->",
+      "description": "Arrow pointing down from Collect Kinesis to Rules Kinesis"
+    },
+    {
+      "source_label": "Rules_Kinesis",
+      "target_label": "Neptune",
+      "arrow_direction": "->",
+      "description": "Arrow pointing up-right from Rules Kinesis to Neptune"
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "Elasticsearch",
+      "arrow_direction": "->",
+      "description": "Arrow pointing up-right from Neptune to Elasticsearch"
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "CloudWatch",
+      "arrow_direction": "->",
+      "description": "Arrow pointing right from Neptune to CloudWatch"
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "DynamoDB",
+      "arrow_direction": "->",
+      "description": "Arrow pointing down-right from Neptune to DynamoDB"
+    },
+    {
+      "source_label": "Rules_Kinesis",
+      "target_label": "DynamoDB",
+      "arrow_direction": "->",
+      "description": "Arrow pointing right from Rules Kinesis to DynamoDB"
+    },
+    {
+      "source_label": "Elasticsearch",
+      "target_label": "Collect_Kinesis",
+      "arrow_direction": "->",
+      "description": "Arrow pointing from Elasticsearch through a 'SHARD' box, curving back to Collect Kinesis"
+    },
+    {
+      "source_label": "DynamoDB",
+      "target_label": "Slack",
+      "arrow_direction": "->",
+      "description": "Arrow pointing down-right from DynamoDB to Slack"
+    }
+  ]
+}

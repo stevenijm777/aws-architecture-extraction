@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "UserConsumerTV",
+      "type": "UserConsumerTV",
+      "rationale": "Blue hand-drawn TV/monitor on the left with the notes 'Logs, Perf, User' beneath it; represents the VIZIO smart TVs emitting log, performance and user data. Not inside any box."
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Kinesis",
+      "type": "KinesisDataStream",
+      "rationale": "Purple icon labeled 'KINESIS' (AWS_Icon_3 at 794,404). Standalone, no container; ingests the data stream from the TVs."
+    },
+    {
+      "service": "Firehose",
+      "name": "Kinesis Firehose",
+      "type": "Firehose",
+      "rationale": "Purple icon labeled 'KINESIS FIREHOSE' (AWS_Icon_5 at 1020,205). Standalone, no container; delivers the stream to Redshift and S3."
+    },
+    {
+      "service": "RedShift",
+      "name": "Redshift",
+      "type": "RedShift",
+      "rationale": "Purple icon labeled 'REDSHIFT' (AWS_Icon_4 at 1289,210). Standalone, no container; data warehouse fed by Firehose."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green bucket icon labeled 'S3' (AWS_Icon_1 at 1025,523). Standalone, no container; storage destination fed by Firehose."
+    },
+    {
+      "service": "QuickSight",
+      "name": "QuickSight",
+      "type": "QuickSight",
+      "rationale": "Purple icon labeled 'QUICKSIGHT' (AWS_Icon_2 at 1294,485). Standalone, no container; visualization layer below Redshift."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "UserConsumerTV",
+      "target_label": "Kinesis",
+      "arrow_direction": "UserConsumerTV -> Kinesis",
+      "description": "Red arrow from the TV/monitor to the Kinesis icon; logs, performance and user data are sent to the stream."
+    },
+    {
+      "source_label": "Kinesis",
+      "target_label": "Kinesis Firehose",
+      "arrow_direction": "Kinesis -> Kinesis Firehose",
+      "description": "Red arrow pointing up and right from Kinesis to Kinesis Firehose."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "Redshift",
+      "arrow_direction": "Kinesis Firehose -> Redshift",
+      "description": "Red arrow pointing right from Kinesis Firehose to Redshift."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "S3",
+      "arrow_direction": "Kinesis Firehose -> S3",
+      "description": "Red arrow pointing down from Kinesis Firehose to S3."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "QuickSight",
+      "arrow_direction": "Redshift -> QuickSight",
+      "description": "Red arrow pointing down from Redshift to QuickSight."
+    }
+  ]
+}

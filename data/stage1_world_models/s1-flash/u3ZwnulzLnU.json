@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "DEVELOPERS",
+      "type": "actor",
+      "rationale": "Icon representing developers pushing code to repository and consuming UI/API endpoints."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "GITHUB",
+      "type": "third_party",
+      "rationale": "External source control repository service host."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "compute",
+      "rationale": "AWS Lambda function processing repository webhook events."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "queue",
+      "rationale": "Amazon SQS queue buffering analysis requests for autoscaling."
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS FARGATE (Code Analysis)",
+      "type": "compute",
+      "rationale": "First ECS Fargate cluster pulling messages from SQS, cloning code, and running code analysis."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "compute",
+      "rationale": "Amazon EC2 instance receiving report payload via API."
+    },
+    {
+      "service": "Aurora",
+      "name": "AURORA",
+      "type": "database",
+      "rationale": "Amazon Aurora database storing temporary reports and quality metrics."
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS FARGATE (Compute Engine)",
+      "type": "compute",
+      "rationale": "Second ECS Fargate cluster acting as the Compute Engine polling Aurora database."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "ES",
+      "type": "database",
+      "rationale": "Elasticsearch cluster storing optimized search and shared data."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "DEVELOPERS",
+      "target_label": "GITHUB",
+      "arrow_direction": "left",
+      "description": "Developers push code changes to GitHub repository."
+    },
+    {
+      "source_label": "DEVELOPERS",
+      "target_label": "EC2",
+      "arrow_direction": "right",
+      "description": "Developers access UI or API hosted on EC2."
+    },
+    {
+      "source_label": "GITHUB",
+      "target_label": "LAMBDA",
+      "arrow_direction": "down",
+      "description": "GitHub sends push event trigger to Lambda."
+    },
+    {
+      "source_label": "LAMBDA",
+      "target_label": "SQS",
+      "arrow_direction": "right",
+      "description": "Lambda creates and pushes analysis request into SQS queue."
+    },
+    {
+      "source_label": "ECS FARGATE (Code Analysis)",
+      "target_label": "SQS",
+      "arrow_direction": "left",
+      "description": "ECS Fargate worker pulls messages from SQS queue."
+    },
+    {
+      "source_label": "ECS FARGATE (Code Analysis)",
+      "target_label": "GITHUB",
+      "arrow_direction": "up",
+      "description": "ECS Fargate clones repository code from GitHub."
+    },
+    {
+      "source_label": "ECS FARGATE (Code Analysis)",
+      "target_label": "EC2",
+      "arrow_direction": "right",
+      "description": "ECS Fargate pushes generated analysis report to EC2 via API."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "AURORA",
+      "arrow_direction": "down",
+      "description": "EC2 persists analysis reports into Aurora database."
+    },
+    {
+      "source_label": "AURORA",
+      "target_label": "ECS FARGATE (Compute Engine)",
+      "arrow_direction": "right",
+      "description": "Compute Engine Fargate cluster polls reports from Aurora database."
+    },
+    {
+      "source_label": "ECS FARGATE (Compute Engine)",
+      "target_label": "AURORA",
+      "arrow_direction": "left",
+      "description": "Compute Engine updates computed metrics back into Aurora database."
+    },
+    {
+      "source_label": "ECS FARGATE (Compute Engine)",
+      "target_label": "ES",
+      "arrow_direction": "up",
+      "description": "Compute Engine stores optimized search data in Elasticsearch."
+    }
+  ]
+}

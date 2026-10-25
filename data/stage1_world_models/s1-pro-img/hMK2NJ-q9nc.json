@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "AutoScaling",
+      "name": "ASG",
+      "type": "AWS service",
+      "rationale": "Orange icon with arrows pointing outwards, labelled 'ASG'."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "AWS service",
+      "rationale": "Pink icon with a document and cloud, labelled 'CLOUDFORMATION'."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS service",
+      "rationale": "Green icon with a bucket, labelled 'S3'."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Top)",
+      "type": "AWS service",
+      "rationale": "Orange icon with a chip, labelled 'EC2'. Visually grouped inside a dashed orange container under the ASG icon."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Middle)",
+      "type": "AWS service",
+      "rationale": "Orange icon with a chip, labelled 'EC2'. Visually grouped inside a dashed orange container under the ASG icon."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Bottom)",
+      "type": "AWS service",
+      "rationale": "Orange icon with a chip, labelled 'EC2'. Visually grouped inside a dashed orange container under the ASG icon."
+    },
+    {
+      "service": "DirectConnect",
+      "name": "Direct Connect",
+      "type": "AWS service",
+      "rationale": "Purple icon with a cloud and connection, labelled 'DIRECT CONNECT'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "NYC",
+      "type": "External system",
+      "rationale": "Drawing of a satellite dish, labelled 'NYC'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "ATL",
+      "type": "External system",
+      "rationale": "Drawing of a satellite dish, labelled 'ATL'."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "TWD/CNN CENTER",
+      "type": "On-premise data center",
+      "rationale": "Drawing of a building, labelled 'TWD/CNN CENTER'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CloudFormation",
+      "target_label": "EC2 (Top)",
+      "arrow_direction": "directed",
+      "description": "Pink arrow from CloudFormation to the top EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 (Middle)",
+      "arrow_direction": "directed",
+      "description": "Pink arrow from S3 to the middle EC2 instance."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2 (Bottom)",
+      "arrow_direction": "directed",
+      "description": "Pink arrow from S3 to the bottom EC2 instance."
+    },
+    {
+      "source_label": "EC2 (Top)",
+      "target_label": "Direct Connect",
+      "arrow_direction": "directed",
+      "description": "Pink arrow from the top EC2 instance to Direct Connect."
+    },
+    {
+      "source_label": "EC2 (Middle)",
+      "target_label": "Direct Connect",
+      "arrow_direction": "directed",
+      "description": "Pink arrow from the middle EC2 instance to Direct Connect."
+    },
+    {
+      "source_label": "EC2 (Bottom)",
+      "target_label": "Direct Connect",
+      "arrow_direction": "directed",
+      "description": "Pink arrow from the bottom EC2 instance to Direct Connect."
+    },
+    {
+      "source_label": "Direct Connect",
+      "target_label": "NYC",
+      "arrow_direction": "directed",
+      "description": "Pink arrow from Direct Connect to NYC, labelled 'BGP'."
+    },
+    {
+      "source_label": "Direct Connect",
+      "target_label": "TWD/CNN CENTER",
+      "arrow_direction": "directed",
+      "description": "Pink line from Direct Connect to TWD/CNN CENTER, labelled 'X-' indicating a broken or disabled connection."
+    },
+    {
+      "source_label": "TWD/CNN CENTER",
+      "target_label": "ATL",
+      "arrow_direction": "directed",
+      "description": "Pink arrow from TWD/CNN CENTER to ATL."
+    },
+    {
+      "source_label": "TWD/CNN CENTER",
+      "target_label": "CloudFormation",
+      "arrow_direction": "directed",
+      "description": "Long pink line starting from TWD/CNN CENTER, going across the bottom, and pointing up to CloudFormation."
+    }
+  ]
+}

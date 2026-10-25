@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWeb",
+      "name": "User",
+      "type": "actor",
+      "rationale": "Implied by the arrow entering S3 from the left, representing a user uploading a file."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "cloud service",
+      "rationale": "Green bucket icon labeled 'S3' representing Amazon S3."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "cloud service",
+      "rationale": "Red icon labeled 'STEP FUNCTIONS' representing AWS Step Functions."
+    },
+    {
+      "service": "MediaConvert",
+      "name": "Elemental MediaConvert",
+      "type": "cloud service",
+      "rationale": "Orange icon labeled 'ELEMENTAL MEDIACONVERT' representing AWS Elemental MediaConvert."
+    },
+    {
+      "service": "Rekognition",
+      "name": "Rekognition",
+      "type": "cloud service",
+      "rationale": "Green icon labeled 'REKOGNITION' representing Amazon Rekognition."
+    },
+    {
+      "service": "Transcribe",
+      "name": "Transcribe",
+      "type": "cloud service",
+      "rationale": "Green icon labeled 'TRANSCRIBE' representing Amazon Transcribe."
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend",
+      "type": "cloud service",
+      "rationale": "Green icon labeled 'COMPREHEND' representing Amazon Comprehend."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "cloud service",
+      "rationale": "Purple icon labeled 'DYNAMODB' representing Amazon DynamoDB."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Reach Engine",
+      "type": "system",
+      "rationale": "A green box labeled 'REACH ENGINE' containing the EC2 and EKS icons, representing a custom platform."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "cloud service",
+      "rationale": "Orange icon labeled 'EC2' representing Amazon EC2. It is drawn inside the Reach Engine box."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "cloud service",
+      "rationale": "Orange icon labeled 'EKS' representing Amazon EKS. It is drawn inside the Reach Engine box."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User",
+      "target_label": "S3",
+      "arrow_direction": "right",
+      "description": "Arrow pointing from the left (User) to S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Step Functions",
+      "arrow_direction": "down",
+      "description": "Arrow pointing from S3 to Step Functions."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Elemental MediaConvert",
+      "arrow_direction": "up-right",
+      "description": "Arrow pointing from Step Functions to Elemental MediaConvert."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Rekognition",
+      "arrow_direction": "right",
+      "description": "Arrow pointing from Step Functions to Rekognition."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Transcribe",
+      "arrow_direction": "down-right",
+      "description": "Arrow pointing from Step Functions to Transcribe."
+    },
+    {
+      "source_label": "Transcribe",
+      "target_label": "Comprehend",
+      "arrow_direction": "right",
+      "description": "Arrow pointing from Transcribe to Comprehend."
+    },
+    {
+      "source_label": "Elemental MediaConvert",
+      "target_label": "DynamoDB",
+      "arrow_direction": "down-right",
+      "description": "Arrow pointing from Elemental MediaConvert to DynamoDB."
+    },
+    {
+      "source_label": "Rekognition",
+      "target_label": "DynamoDB",
+      "arrow_direction": "right",
+      "description": "Arrow pointing from Rekognition to DynamoDB."
+    },
+    {
+      "source_label": "Comprehend",
+      "target_label": "DynamoDB",
+      "arrow_direction": "up-right",
+      "description": "Arrow pointing from Comprehend to DynamoDB."
+    },
+    {
+      "source_label": "DynamoDB",
+      "target_label": "Reach Engine",
+      "arrow_direction": "up",
+      "description": "Arrow pointing from DynamoDB to the Reach Engine box."
+    }
+  ]
+}

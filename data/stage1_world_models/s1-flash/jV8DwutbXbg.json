@@ -1,0 +1,84 @@
+{
+  "entities": [
+    {
+      "service": "Kinesis",
+      "name": "Kinesis (Input)",
+      "type": "Kinesis",
+      "rationale": "Located at the top-left of the whiteboard, receiving account update events."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (Batching)",
+      "type": "Lambda",
+      "rationale": "Located at top-center, reads transactions from RDS and batches them to SQS."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS (Raw Data)",
+      "type": "RDS",
+      "rationale": "Located at top-right, stores raw transaction data."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Located in the center of the diagram, buffers batched transaction descriptions."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (NLP Processing)",
+      "type": "Lambda",
+      "rationale": "Located below SQS in the lower center, performs NLP parsing on transaction strings."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS (Enriched Data)",
+      "type": "RDS",
+      "rationale": "Located at bottom-left, receives parsed and enriched transaction data."
+    },
+    {
+      "service": "Kinesis",
+      "name": "Kinesis (Event Stream)",
+      "type": "Kinesis",
+      "rationale": "Located at bottom-right, publishes completion events for downstream services."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Kinesis (Input)",
+      "target_label": "Lambda (Batching)",
+      "arrow_direction": "right",
+      "description": "Triggers the batching Lambda function when account update events arrive."
+    },
+    {
+      "source_label": "RDS (Raw Data)",
+      "target_label": "Lambda (Batching)",
+      "arrow_direction": "left",
+      "description": "Lambda queries raw transaction records from RDS."
+    },
+    {
+      "source_label": "Lambda (Batching)",
+      "target_label": "SQS",
+      "arrow_direction": "down",
+      "description": "Publishes batched transaction strings into the SQS queue."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Lambda (NLP Processing)",
+      "arrow_direction": "down",
+      "description": "Fans out queued messages to parallel NLP processing Lambda functions."
+    },
+    {
+      "source_label": "Lambda (NLP Processing)",
+      "target_label": "RDS (Enriched Data)",
+      "arrow_direction": "down-left",
+      "description": "Writes parsed/enriched transactions and model version into RDS."
+    },
+    {
+      "source_label": "Lambda (NLP Processing)",
+      "target_label": "Kinesis (Event Stream)",
+      "arrow_direction": "down-right",
+      "description": "Publishes completion events to Kinesis stream for downstream consumers."
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "User Devices",
+      "type": "actor",
+      "rationale": "Mobile and PC device icons drawn on the far left of the whiteboard."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "service",
+      "rationale": "API Gateway icon labeled API GATEWAY."
+    },
+    {
+      "service": "Lambda",
+      "name": "Frontend Lambda",
+      "type": "service",
+      "rationale": "Orange Lambda icon positioned next to API Gateway acting as the RAS frontend service."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS Instructions Queue",
+      "type": "service",
+      "rationale": "Upper pink SQS queue icon for pushing rendering instructions."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS Response Queue",
+      "type": "service",
+      "rationale": "Lower pink SQS queue icon for returning rendering responses."
+    },
+    {
+      "service": "AutoScaling",
+      "name": "EC2 Auto Scaling",
+      "type": "container",
+      "rationale": "Box labeled EC2 AUTO SCALING enclosing rendering instances."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Bucket",
+      "type": "service",
+      "rationale": "Green S3 bucket icon labeled S3 storing video segments."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "service",
+      "rationale": "Purple CloudFront icon labeled CLOUDFRONT at top left."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "service",
+      "rationale": "Pink Step Functions icon labeled STEP FUNCTIONS at bottom center."
+    },
+    {
+      "service": "Lambda",
+      "name": "Scaling Lambda",
+      "type": "service",
+      "rationale": "Orange Lambda icon directly above Step Functions used for auto-scaling calculations."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch Events",
+      "type": "service",
+      "rationale": "Pink CloudWatch icon labeled CLOUDWATCH EVENTS at bottom right."
+    },
+    {
+      "service": "Lambda",
+      "name": "Spot Interruption Lambda",
+      "type": "service",
+      "rationale": "Orange Lambda icon above CloudWatch Events handling spot instance interruption events."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User Devices",
+      "target_label": "API Gateway",
+      "arrow_direction": "right",
+      "description": "User requests video via API Gateway"
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Frontend Lambda",
+      "arrow_direction": "right",
+      "description": "API Gateway routes rendering request to Frontend Lambda"
+    },
+    {
+      "source_label": "Frontend Lambda",
+      "target_label": "SQS Instructions Queue",
+      "arrow_direction": "up_right",
+      "description": "Frontend Lambda pushes rendering instructions to SQS queue"
+    },
+    {
+      "source_label": "SQS Instructions Queue",
+      "target_label": "EC2 Auto Scaling",
+      "arrow_direction": "right",
+      "description": "Rendering engines in EC2 Auto Scaling pull jobs from SQS instructions queue"
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "SQS Response Queue",
+      "arrow_direction": "left",
+      "description": "Rendering engine responds immediately to SQS response queue"
+    },
+    {
+      "source_label": "SQS Response Queue",
+      "target_label": "Frontend Lambda",
+      "arrow_direction": "up_left",
+      "description": "Frontend Lambda pulls response from SQS response queue"
+    },
+    {
+      "source_label": "Frontend Lambda",
+      "target_label": "User Devices",
+      "arrow_direction": "left",
+      "description": "Frontend Lambda returns playlist link to user device"
+    },
+    {
+      "source_label": "User Devices",
+      "target_label": "CloudFront",
+      "arrow_direction": "up",
+      "description": "User device requests video segments from CloudFront"
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3 Bucket",
+      "arrow_direction": "right",
+      "description": "CloudFront pulls video segments from S3 bucket origin"
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "S3 Bucket",
+      "arrow_direction": "up_right",
+      "description": "EC2 rendering engine uploads processed video segments to S3"
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Scaling Lambda",
+      "arrow_direction": "up",
+      "description": "Step Functions triggers Scaling Lambda periodically"
+    },
+    {
+      "source_label": "Scaling Lambda",
+      "target_label": "EC2 Auto Scaling",
+      "arrow_direction": "up_right",
+      "description": "Scaling Lambda interacts with Auto Scaling group to adjust capacity"
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "CloudWatch Events",
+      "arrow_direction": "down_right",
+      "description": "EC2 instances send metrics and event notices to CloudWatch Events"
+    },
+    {
+      "source_label": "CloudWatch Events",
+      "target_label": "Spot Interruption Lambda",
+      "arrow_direction": "up",
+      "description": "CloudWatch Events triggers Spot Interruption Lambda on spot notice"
+    },
+    {
+      "source_label": "Spot Interruption Lambda",
+      "target_label": "EC2 Auto Scaling",
+      "arrow_direction": "up_left",
+      "description": "Spot Interruption Lambda calls instance API to drain jobs and detach instance"
+    }
+  ]
+}

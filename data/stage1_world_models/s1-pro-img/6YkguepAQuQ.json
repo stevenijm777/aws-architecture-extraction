@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Dev",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Text 'Dev' representing a developer actor on the left side of the diagram."
+    },
+    {
+      "service": "CodePipeline",
+      "name": "CodePipeline",
+      "type": "CodePipeline",
+      "rationale": "AWS CodePipeline icon located at the top center, orchestrating the CI/CD flow."
+    },
+    {
+      "service": "CodeCommit",
+      "name": "CodeCommit",
+      "type": "CodeCommit",
+      "rationale": "AWS CodeCommit icon located below CodePipeline on the left."
+    },
+    {
+      "service": "CodeBuild",
+      "name": "CodeBuild",
+      "type": "CodeBuild",
+      "rationale": "AWS CodeBuild icon located below CodePipeline on the right."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "CloudFormation",
+      "rationale": "AWS CloudFormation icon located below CodeCommit."
+    },
+    {
+      "service": "ECR",
+      "name": "Registry",
+      "type": "ECR",
+      "rationale": "AWS ECR icon labeled 'REGISTRY' located at the bottom left."
+    },
+    {
+      "service": "VPC",
+      "name": "VPC",
+      "type": "VPC",
+      "rationale": "AWS VPC icon with a solid boundary box containing ECS, IAM, and ALB."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "ECS",
+      "rationale": "AWS ECS icon drawn strictly inside the VPC boundary box."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "IAM",
+      "rationale": "AWS IAM icon drawn strictly inside the VPC boundary box."
+    },
+    {
+      "service": "ALB",
+      "name": "ALB",
+      "type": "ALB",
+      "rationale": "AWS ALB icon drawn strictly inside the VPC boundary box."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Dev",
+      "target_label": "CodeCommit",
+      "arrow_direction": "directed",
+      "description": "Green arrow pointing from Dev to CodeCommit, indicating code commits."
+    },
+    {
+      "source_label": "CodeCommit",
+      "target_label": "CodeBuild",
+      "arrow_direction": "directed",
+      "description": "Green arrow pointing from CodeCommit to CodeBuild, indicating the build trigger."
+    },
+    {
+      "source_label": "CodeBuild",
+      "target_label": "Registry",
+      "arrow_direction": "directed",
+      "description": "Green arrow pointing from CodeBuild to Registry (ECR), indicating pushing a built image."
+    },
+    {
+      "source_label": "CodeBuild",
+      "target_label": "ECS",
+      "arrow_direction": "directed",
+      "description": "Green arrow pointing from CodeBuild into the VPC towards ECS, indicating deployment."
+    }
+  ]
+}

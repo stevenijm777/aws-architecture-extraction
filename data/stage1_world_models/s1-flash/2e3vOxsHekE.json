@@ -1,0 +1,66 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "Fire Hydrant",
+      "type": "ThirdParty",
+      "rationale": "Represented by a drawing of a red fire hydrant on the far left of the whiteboard."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "ApiGateway",
+      "rationale": "Represented by an API Gateway icon labeled 'API GATEWAY'."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Represented by an Amazon S3 icon labeled 'S3'."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "ECS",
+      "rationale": "Represented by an Amazon ECS icon labeled 'ECS'."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "SageMaker",
+      "rationale": "Represented by an Amazon SageMaker icon labeled 'SAGEMAKER'."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Analyst",
+      "type": "User",
+      "rationale": "Represented by a pink user icon labeled 'ANALYST'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Fire Hydrant",
+      "target_label": "API Gateway",
+      "arrow_direction": "pointing_to_target",
+      "description": "Green curved arrow drawn from the Fire Hydrant to the API Gateway icon."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "S3",
+      "arrow_direction": "pointing_to_target",
+      "description": "Green curved arrow drawn from API Gateway to the S3 bucket icon."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "ECS",
+      "arrow_direction": "pointing_to_target",
+      "description": "Green curved arrow drawn from the S3 bucket icon down to the ECS icon."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "SageMaker",
+      "arrow_direction": "pointing_to_target",
+      "description": "Green curved arrow drawn from the ECS icon to the SageMaker icon."
+    }
+  ]
+}

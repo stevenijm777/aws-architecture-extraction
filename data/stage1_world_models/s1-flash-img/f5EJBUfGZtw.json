@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "Expedia Group",
+      "type": "ThirdParty",
+      "rationale": "Expedia Group logo drawn on the top left"
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "Storage",
+      "rationale": "S3 bucket icon on the top-left section of the architecture"
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "Compute",
+      "rationale": "EC2 compute icon at top center"
+    },
+    {
+      "service": "Glue",
+      "name": "Glue",
+      "type": "Analytics",
+      "rationale": "AWS Glue icon below EC2 icon"
+    },
+    {
+      "service": "S3",
+      "name": "S3 (CSV)",
+      "type": "Storage",
+      "rationale": "S3 bucket icon labelled S3 (CSV) on the top-right section"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Salesforce",
+      "type": "ThirdParty",
+      "rationale": "Salesforce cloud drawn at top right"
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "Compute",
+      "rationale": "ECS icon at bottom left"
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora",
+      "type": "Database",
+      "rationale": "Aurora database icon in bottom row"
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Compute",
+      "rationale": "Lambda icon in bottom row"
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "Application Integration",
+      "rationale": "SQS icon at bottom right"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Expedia Group",
+      "target_label": "S3",
+      "arrow_direction": "pointing_to_target",
+      "description": "Orange arrow pointing from Expedia Group to S3"
+    },
+    {
+      "source_label": "S3",
+      "target_label": "EC2",
+      "arrow_direction": "pointing_to_target",
+      "description": "Orange arrow pointing from S3 to EC2"
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Glue",
+      "arrow_direction": "pointing_to_target",
+      "description": "Orange arrow pointing from S3 to Glue"
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "pointing_to_target",
+      "description": "Orange arrow pointing from EC2 to S3 (CSV)"
+    },
+    {
+      "source_label": "Glue",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "pointing_to_target",
+      "description": "Orange arrow pointing from Glue to S3 (CSV)"
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "Aurora",
+      "arrow_direction": "pointing_to_target",
+      "description": "Orange arrow pointing from ECS to Aurora"
+    },
+    {
+      "source_label": "Aurora",
+      "target_label": "Lambda",
+      "arrow_direction": "pointing_to_target",
+      "description": "Orange arrow pointing from Aurora to Lambda"
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "pointing_to_target",
+      "description": "Orange arrow pointing from Lambda to SQS"
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Salesforce",
+      "arrow_direction": "pointing_to_target",
+      "description": "Orange arrow extending from SQS up to Salesforce"
+    }
+  ]
+}

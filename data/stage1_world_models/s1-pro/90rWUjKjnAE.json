@@ -1,0 +1,108 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Developer",
+      "type": "actor",
+      "rationale": "Represents the developers who create code and push it into Git repositories."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Git",
+      "type": "system",
+      "rationale": "Git repository where developers push their code, which triggers webhooks to Lagoon."
+    },
+    {
+      "service": "EKS",
+      "name": "Lagoon EKS",
+      "type": "cloud service",
+      "rationale": "The Lagoon open-source application delivery platform running on an Amazon EKS cluster."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "cloud service",
+      "rationale": "The target Amazon EKS cluster where Lagoon deploys the developers' applications."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "cloud service",
+      "rationale": "Normal EC2 instances used for the base infrastructure and production workloads."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot",
+      "type": "cloud service",
+      "rationale": "EC2 Spot instances used for development or non-productive infrastructure to save costs."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora R6G",
+      "type": "cloud service",
+      "rationale": "Amazon Aurora database running on Graviton2 (R6G) instances, provisioned for projects."
+    },
+    {
+      "service": "EBS",
+      "name": "EBS GP3",
+      "type": "cloud service",
+      "rationale": "Amazon EBS GP3 volumes used for specialized workloads like databases or search servers."
+    },
+    {
+      "service": "EFS",
+      "name": "EFS",
+      "type": "cloud service",
+      "rationale": "Amazon EFS used for storing normal assets that don't require specific storage performance."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Developer",
+      "target_label": "Git",
+      "arrow_direction": "up",
+      "description": "Developers push code to the Git repository."
+    },
+    {
+      "source_label": "Git",
+      "target_label": "Lagoon EKS",
+      "arrow_direction": "right",
+      "description": "Webhooks from the Git repository notify Lagoon running on EKS."
+    },
+    {
+      "source_label": "Lagoon EKS",
+      "target_label": "EKS",
+      "arrow_direction": "right",
+      "description": "Lagoon deploys the required infrastructure and applications to the target EKS cluster."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2",
+      "arrow_direction": "down",
+      "description": "EKS schedules base workloads onto normal EC2 instances."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2 Spot",
+      "arrow_direction": "down",
+      "description": "EKS schedules non-productive workloads onto EC2 Spot instances."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Aurora R6G",
+      "arrow_direction": "down",
+      "description": "Workloads on EC2 instances connect to the provisioned Aurora database."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "EBS GP3",
+      "arrow_direction": "down",
+      "description": "Workloads on EC2 Spot instances utilize EBS GP3 volumes for specialized storage."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "EFS",
+      "arrow_direction": "down",
+      "description": "Workloads on EC2 Spot instances utilize EFS for general asset storage."
+    }
+  ]
+}

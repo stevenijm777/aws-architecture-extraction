@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "CLI",
+      "type": "actor",
+      "rationale": "Developers use the CLI to deploy custom applications written in JavaScript or TypeScript to the Atlassian Forge platform."
+    },
+    {
+      "service": "UserConsumerWeb",
+      "name": "Browser",
+      "type": "actor",
+      "rationale": "End users interact with the browser, which makes requests to invoke the deployed customer Lambda functions."
+    },
+    {
+      "service": "EC2",
+      "name": "Deployment_EC2",
+      "type": "compute",
+      "rationale": "A scalable web service behind an ALB that receives deployment requests from the CLI."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "State_DynamoDB",
+      "type": "database",
+      "rationale": "Stores the state and progress of deployments so the system can report back to the user."
+    },
+    {
+      "service": "SQS",
+      "name": "Deployment_Queue_SQS",
+      "type": "queue",
+      "rationale": "Queues deployment requests to decouple ingestion from creation, avoiding rate limits on the Lambda control plane."
+    },
+    {
+      "service": "EC2",
+      "name": "Worker_EC2",
+      "type": "compute",
+      "rationale": "A backend service that reads deployment requests from SQS and creates the Lambda functions at a controlled rate."
+    },
+    {
+      "service": "EC2",
+      "name": "Invocation_EC2",
+      "type": "compute",
+      "rationale": "An internal service that receives invocation requests from the browser, checks security permissions, and invokes the correct Lambda function."
+    },
+    {
+      "service": "Lambda",
+      "name": "Customer_Lambda",
+      "type": "compute",
+      "rationale": "Executes the deployed customer code. It runs in a separate, isolated AWS account (denoted by the green line) and uses V8 isolates to securely handle multi-tenant executions."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CLI",
+      "target_label": "Deployment_EC2",
+      "arrow_direction": "right",
+      "description": "The CLI sends deployment requests to the Deployment EC2 service."
+    },
+    {
+      "source_label": "Deployment_EC2",
+      "target_label": "State_DynamoDB",
+      "arrow_direction": "up-right",
+      "description": "The Deployment EC2 service writes the deployment state to DynamoDB."
+    },
+    {
+      "source_label": "Deployment_EC2",
+      "target_label": "Deployment_Queue_SQS",
+      "arrow_direction": "right",
+      "description": "The Deployment EC2 service pushes the deployment request onto the SQS queue."
+    },
+    {
+      "source_label": "Worker_EC2",
+      "target_label": "Customer_Lambda",
+      "arrow_direction": "down-right",
+      "description": "The Worker EC2 service creates and deploys the Customer Lambda function, crossing the account boundary."
+    },
+    {
+      "source_label": "Browser",
+      "target_label": "Invocation_EC2",
+      "arrow_direction": "right",
+      "description": "The Browser sends invocation requests to the Invocation EC2 service."
+    },
+    {
+      "source_label": "Invocation_EC2",
+      "target_label": "Customer_Lambda",
+      "arrow_direction": "right",
+      "description": "The Invocation EC2 service invokes the Customer Lambda function, crossing the account boundary."
+    }
+  ]
+}

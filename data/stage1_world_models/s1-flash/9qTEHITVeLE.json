@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "EKS",
+      "name": "EKS MetaManager",
+      "type": "compute",
+      "rationale": "EKS cluster hosting the MetaManager microservices architecture"
+    },
+    {
+      "service": "OpenSearch",
+      "name": "Elasticsearch Neo4j",
+      "type": "database",
+      "rationale": "MetaStore indexing schema, table, and graph/document metadata"
+    },
+    {
+      "service": "MSK",
+      "name": "Kafka",
+      "type": "streaming",
+      "rationale": "Kafka streaming platform inside the DataLake container"
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "analytics",
+      "rationale": "EMR cluster inside the DataLake container processing data"
+    },
+    {
+      "service": "S3",
+      "name": "S3 DataLake",
+      "type": "storage",
+      "rationale": "Centralized S3 storage bucket within the DataLake container"
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "Relational database used for publishing/consuming processed analytical data"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Vertica",
+      "type": "database",
+      "rationale": "Vertica data warehouse store for analytics"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Multiple Data Sources",
+      "type": "data_source",
+      "rationale": "External database sources feeding data into the platform"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Applications",
+      "type": "application",
+      "rationale": "Business applications ingesting and receiving data streams"
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "DA/DS",
+      "type": "actor",
+      "rationale": "Data Analysts and Data Scientists consuming data from analytics stores"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "EKS MetaManager",
+      "target_label": "Elasticsearch Neo4j",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from EKS MetaManager down to Elasticsearch Neo4j MetaStore"
+    },
+    {
+      "source_label": "Multiple Data Sources",
+      "target_label": "Kafka",
+      "arrow_direction": "both",
+      "description": "Bi-directional arrows connecting Multiple Data Sources and Kafka"
+    },
+    {
+      "source_label": "Applications",
+      "target_label": "EMR",
+      "arrow_direction": "both",
+      "description": "Bi-directional arrows connecting Applications and EMR"
+    },
+    {
+      "source_label": "Kafka",
+      "target_label": "S3 DataLake",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from Kafka up to S3 DataLake"
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3 DataLake",
+      "arrow_direction": "both",
+      "description": "Bi-directional arrows between EMR and S3 DataLake"
+    },
+    {
+      "source_label": "S3 DataLake",
+      "target_label": "RDS",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from S3 DataLake to RDS"
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "Vertica",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from EMR to Vertica"
+    },
+    {
+      "source_label": "EKS MetaManager",
+      "target_label": "Kafka",
+      "arrow_direction": "forward",
+      "description": "Pink control line extending from MetaManager towards Kafka streaming components"
+    }
+  ]
+}

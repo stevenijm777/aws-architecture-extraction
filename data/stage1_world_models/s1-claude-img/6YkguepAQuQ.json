@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Dev",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Handwritten green 'Dev' label at left, with an arrow pointing to CodeCommit. Represents the developer actor pushing code. Not inside any box."
+    },
+    {
+      "service": "CodePipeline",
+      "name": "CodePipeline",
+      "type": "CodePipeline",
+      "rationale": "Icon labelled 'CODEPIPELINE' at top (AWS_Icon_10). Positioned above CodeCommit and CodeBuild as orchestrator; outside the VPC box. No explicit lines drawn to it."
+    },
+    {
+      "service": "CodeCommit",
+      "name": "CodeCommit",
+      "type": "CodeCommit",
+      "rationale": "Icon labelled 'CODECOMMIT' (AWS_Icon_9). Outside the VPC box; receives arrow from Dev and points to CodeBuild."
+    },
+    {
+      "service": "CodeBuild",
+      "name": "CodeBuild",
+      "type": "CodeBuild",
+      "rationale": "Icon labelled 'CODEBUILD' (AWS_Icon_8). Outside the VPC box; receives arrow from CodeCommit and has a green line going down to Registry."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "CloudFormation",
+      "rationale": "Icon labelled 'CLOUDFORMATION' (AWS_Icon_6). Outside the VPC box; annotated with handwritten '#100' and steps '1) ChangeSet 2) Approve 3) Execute'. Arrow points from it into the VPC box."
+    },
+    {
+      "service": "ECR",
+      "name": "Registry",
+      "type": "ECR",
+      "rationale": "Icon labelled 'REGISTRY' (AWS_Icon_3), container registry (ECR). Outside the VPC box; receives arrow from CodeBuild."
+    },
+    {
+      "service": "VPC",
+      "name": "VPC",
+      "type": "VPC",
+      "rationale": "VPC icon (AWS_Icon_7) sitting on the top edge of a white rectangular box. This box is a container that holds ECS, IAM and ALB."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "ECS",
+      "rationale": "Icon labelled 'ECS' (AWS_Icon_5). Drawn inside the VPC box."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "IAM",
+      "rationale": "Icon labelled 'IAM' (AWS_Icon_4). Drawn inside the VPC box next to ECS."
+    },
+    {
+      "service": "ALB",
+      "name": "ALB",
+      "type": "ALB",
+      "rationale": "Icon labelled 'ALB' (AWS_Icon_2). Drawn inside the VPC box below ECS and IAM."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Dev",
+      "target_label": "CodeCommit",
+      "arrow_direction": "Dev -> CodeCommit",
+      "description": "Green arrow from the handwritten 'Dev' label to the CodeCommit icon (developer pushes code)."
+    },
+    {
+      "source_label": "CodeCommit",
+      "target_label": "CodeBuild",
+      "arrow_direction": "CodeCommit -> CodeBuild",
+      "description": "Short green arrow from CodeCommit to CodeBuild."
+    },
+    {
+      "source_label": "CodeBuild",
+      "target_label": "Registry",
+      "arrow_direction": "CodeBuild -> Registry",
+      "description": "Long green diagonal line from below CodeBuild down to the Registry (ECR) icon, with arrowhead at Registry (built image pushed to registry)."
+    },
+    {
+      "source_label": "CloudFormation",
+      "target_label": "VPC",
+      "arrow_direction": "CloudFormation -> VPC",
+      "description": "Green arrow from the right side of CloudFormation to the left edge of the VPC box (CloudFormation deploys the stack containing ECS, IAM and ALB)."
+    },
+    {
+      "source_label": "ChangeSet / Approve / Execute (#100)",
+      "target_label": "CloudFormation",
+      "arrow_direction": "ChangeSet annotation -> CloudFormation",
+      "description": "Green line from the handwritten '1) ChangeSet' step list to the left side of the CloudFormation icon; an annotation link rather than a link between two entities."
+    }
+  ]
+}

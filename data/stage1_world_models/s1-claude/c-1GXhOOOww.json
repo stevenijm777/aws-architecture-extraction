@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Tenant",
+      "type": "UserCompanyWebsite",
+      "rationale": "Upper stick figure drawn left of the CDN dashed lines; represents the tenant using the web wizard to create events. Outside the CDN boundary."
+    },
+    {
+      "service": "User",
+      "name": "Customer",
+      "type": "UserConsumerWebMobile",
+      "rationale": "Lower stick figure drawn left of the CDN dashed lines; represents the customer coming from omni-channel sources (mobile app, website, third-party resellers/OTAs). Outside the CDN boundary."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CDN",
+      "type": "CloudFront",
+      "rationale": "Two vertical dashed lines labeled 'CDN' forming a boundary column between the users and the AWS services; all requests pass through it. Not an icon, drawn as a dashed container/band."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green bucket icon (AWS_Icon_6) labeled S3, top of diagram to the right of CDN; hosts static website content served through the CDN."
+    },
+    {
+      "service": "AppSync",
+      "name": "AppSync",
+      "type": "AppSync",
+      "rationale": "Red icon (AWS_Icon_5) labeled APPSYNC, right of CDN; GraphQL gateway with resolvers to Lambda and direct DynamoDB resolvers."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "ApiGateway",
+      "rationale": "Purple icon (AWS_Icon_1) labeled API GATEWAY, bottom left right of CDN; REST endpoint for third-party resellers/OTAs."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Orange icon (AWS_Icon_3) labeled LAMBDA in the center; processes requests from AppSync and API Gateway, interacts with DynamoDB and SQS."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Blue icon (AWS_Icon_4) labeled DYNAMODB on the right; multi-tenant tables partitioned by tenant key."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Pink icon (AWS_Icon_2) labeled SQS below Lambda; receives fan-out messages from Lambda that are later reprocessed by Lambda."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Tenant",
+      "target_label": "CDN",
+      "arrow_direction": "forward",
+      "description": "Arrow from the upper stick figure to the CDN dashed line (request from the tenant web application)."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "Tenant",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from the CDN dashed line back to the upper stick figure (CDN returns content to the client)."
+    },
+    {
+      "source_label": "Customer",
+      "target_label": "CDN",
+      "arrow_direction": "forward",
+      "description": "Arrow from the lower stick figure to the CDN dashed line (customer request hits the CDN first)."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "Double-headed arrow between the CDN dashed line and S3 (static content fetched and returned)."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "AppSync",
+      "arrow_direction": "forward",
+      "description": "Arrow from CDN to AppSync (dynamic content / GraphQL requests)."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "API Gateway",
+      "arrow_direction": "forward",
+      "description": "Arrow from CDN to API Gateway (third-party reseller REST API requests)."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "Arrow from AppSync to Lambda (resolvers invoke Lambda)."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Line from AppSync going up and over Lambda, ending in an arrow at the top of DynamoDB (direct DynamoDB resolvers)."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from API Gateway up to Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "bidirectional",
+      "description": "Double-headed arrow between Lambda and DynamoDB."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "forward",
+      "description": "Arrow from Lambda down to SQS (Lambda sends messages)."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Lambda",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from SQS back up to Lambda (messages later processed by Lambda)."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "Satellite",
+      "type": "actor",
+      "rationale": "Represents external satellite data sources (like NASA) providing daily imagery tiles."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot",
+      "type": "compute",
+      "rationale": "A cluster of EC2 Spot instances used to quickly process incoming satellite data."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Stores the bulk processed imagery data."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "Stores the metadata associated with the imagery stored in S3."
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ElastiCache",
+      "type": "database",
+      "rationale": "Used as a central Redis cache for commonly requested map tiles."
+    },
+    {
+      "service": "Fargate",
+      "name": "AWS Fargate",
+      "type": "compute",
+      "rationale": "Processes user requests for map tiles, retrieves data, stitches images, and serves them."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "A series of functions that compute time series data for specific areas of interest provided by the user."
+    },
+    {
+      "service": "UserConsumerFarmer",
+      "name": "User",
+      "type": "actor",
+      "rationale": "Represents the individual farmers interacting with the app to view map layers and field data."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Satellite",
+      "target_label": "EC2 Spot",
+      "arrow_direction": "directed",
+      "description": "Satellite imagery data is ingested into EC2 Spot instances for initial processing."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "EC2 Spot instances store the processed bulk imagery data into S3."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "RDS",
+      "arrow_direction": "directed",
+      "description": "EC2 Spot instances store the metadata for the processed imagery into RDS."
+    },
+    {
+      "source_label": "User",
+      "target_label": "AWS Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Users request map layers, and Fargate serves the generated web tiles back to them."
+    },
+    {
+      "source_label": "AWS Fargate",
+      "target_label": "ElastiCache",
+      "arrow_direction": "bidirectional",
+      "description": "Fargate reads from and writes generated map tiles to ElastiCache to avoid recomputing common tiles."
+    },
+    {
+      "source_label": "AWS Fargate",
+      "target_label": "RDS",
+      "arrow_direction": "directed",
+      "description": "Fargate queries RDS to find which source imagery corresponds to a requested tile."
+    },
+    {
+      "source_label": "AWS Fargate",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Fargate retrieves specific chunks of imagery data from S3 using HTTP range requests."
+    },
+    {
+      "source_label": "User",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "Users provide a specific area of interest (their field), and Lambda computes and returns a time series of data for that area."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "RDS",
+      "arrow_direction": "directed",
+      "description": "Lambda queries RDS for metadata to locate imagery for the user's specific area of interest."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Lambda retrieves the required imagery data from S3 to compute the time series."
+    }
+  ]
+}

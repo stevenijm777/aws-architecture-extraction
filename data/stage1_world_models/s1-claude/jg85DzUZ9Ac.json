@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "S3",
+      "name": "S3 Drop Bucket",
+      "type": "AWS",
+      "rationale": "Green S3 icon at top-left (AWS_Icon_8), labeled 'S3'. Drop bucket receiving flat files/order-level data from the ERP system. Located outside the dashed box."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "AWS",
+      "rationale": "SQS icon at top (AWS_Icon_9), labeled 'SQS'. Triggered when files land in the S3 drop bucket; handles messaging and launches the initiator Lambda."
+    },
+    {
+      "service": "Lambda",
+      "name": "Initiator Lambda",
+      "type": "AWS",
+      "rationale": "Orange Lambda icon (AWS_Icon_6), labeled 'LAMBDA', below SQS. Initiator Lambda job that reads metadata from DynamoDB and populates the data lake."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "AWS",
+      "rationale": "DynamoDB icon (AWS_Icon_3), labeled 'DYNAMODB', below the initiator Lambda. Stores metadata and key information about incoming files."
+    },
+    {
+      "service": "S3",
+      "name": "Data Lake",
+      "type": "AWS",
+      "rationale": "Icon labeled 'DATA LAKE' (AWS_Icon_7), to the right of the initiator Lambda. Data lake made of raw and refined S3 buckets, with an event-driven S3 trigger that launches the second Lambda."
+    },
+    {
+      "service": "Lambda",
+      "name": "Complex Lambda",
+      "type": "AWS",
+      "rationale": "Orange Lambda icon (AWS_Icon_4), labeled 'LAMBDA', below the Data Lake. Complex Lambda job that merges order and inventory sales data, applies rules and Python stats models to create demand, then feeds Redshift."
+    },
+    {
+      "service": "RedShift",
+      "name": "Redshift",
+      "type": "AWS",
+      "rationale": "Purple Redshift icon (AWS_Icon_5), labeled 'REDSHIFT', on the right. Cluster populated by DMS and by the complex Lambda; makes data available to the data lake and to business users' analytics."
+    },
+    {
+      "service": "VPN",
+      "name": "VPN",
+      "type": "AWS",
+      "rationale": "VPN icon (AWS_Icon_1), labeled 'VPN', at the bottom. Drawn inside the pink dashed boundary that separates the on-prem building from the AWS side; on-premises data is piped through it."
+    },
+    {
+      "service": "DMS",
+      "name": "DMS",
+      "type": "AWS",
+      "rationale": "Purple DMS icon (AWS_Icon_2), labeled 'DMS', bottom centre, to the right of VPN and inside/under the pink dashed boundary line. Uses CDC to pull on-premises sales data and load it into Redshift."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "On-Prem Database",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn pink building labeled 'ON PREM' at bottom-left, outside (left of) the pink dashed boundary. Represents the on-premises database holding invoice-level sales data."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3 Drop Bucket",
+      "target_label": "SQS",
+      "arrow_direction": "S3 Drop Bucket -> SQS",
+      "description": "Green curved arrow from the top of S3 arcing over to the top of SQS; files landing in the drop bucket kick off SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Initiator Lambda",
+      "arrow_direction": "SQS -> Initiator Lambda",
+      "description": "Green curved arrow from the left side of SQS down to the left side of the first Lambda; SQS launches the initiator Lambda job."
+    },
+    {
+      "source_label": "Initiator Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "Initiator Lambda -> DynamoDB",
+      "description": "Green curved arrow from the left side of the first Lambda down to the left side of DynamoDB; Lambda pulls file metadata from DynamoDB."
+    },
+    {
+      "source_label": "Initiator Lambda",
+      "target_label": "Data Lake",
+      "arrow_direction": "Initiator Lambda -> Data Lake",
+      "description": "Green horizontal arrow from the first Lambda right to the Data Lake; Lambda pushes data into the raw and refined buckets."
+    },
+    {
+      "source_label": "Data Lake",
+      "target_label": "Complex Lambda",
+      "arrow_direction": "Data Lake -> Complex Lambda",
+      "description": "Green curved arrow from the left side of the Data Lake down to the left side of the second Lambda; S3 event trigger launches the complex Lambda job."
+    },
+    {
+      "source_label": "Complex Lambda",
+      "target_label": "Redshift",
+      "arrow_direction": "Complex Lambda -> Redshift",
+      "description": "Short green horizontal arrow from the second Lambda right to Redshift; merged and demand data is fed into Redshift."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "Data Lake",
+      "arrow_direction": "Redshift -> Data Lake",
+      "description": "Green curved arrow from the top of Redshift arcing up and left to the top of the Data Lake; Redshift data made available back to the data lake."
+    },
+    {
+      "source_label": "On-Prem Database",
+      "target_label": "VPN",
+      "arrow_direction": "On-Prem Database -> VPN",
+      "description": "Green horizontal arrow from the on-prem building right to the VPN icon, crossing the pink dashed boundary."
+    },
+    {
+      "source_label": "VPN",
+      "target_label": "DMS",
+      "arrow_direction": "VPN -> DMS",
+      "description": "Green horizontal arrow from VPN right to DMS; data pulled through the VPN using DMS and CDC."
+    },
+    {
+      "source_label": "DMS",
+      "target_label": "Redshift",
+      "arrow_direction": "DMS -> Redshift",
+      "description": "Green arrow from the right side of DMS curving up to the bottom of Redshift; DMS populates the Redshift cluster."
+    }
+  ]
+}

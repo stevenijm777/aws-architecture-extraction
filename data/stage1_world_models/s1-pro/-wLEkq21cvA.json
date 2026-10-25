@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "On-Prem",
+      "type": "system",
+      "rationale": "Represents the on-premises server that is being migrated to AWS."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Slack",
+      "type": "system",
+      "rationale": "Slack is used as the interface for the migration team to initiate the migration process."
+    },
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Migration Team",
+      "type": "actor",
+      "rationale": "The team responsible for triggering the migration commands via Slack."
+    },
+    {
+      "service": "AppDiscovery",
+      "name": "App Discovery Service",
+      "type": "cloud service",
+      "rationale": "AWS Application Discovery Service used to gather metadata and TCP connections from the on-premises server."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "cloud service",
+      "rationale": "Stores operational metadata, tags, and configuration details for the migration."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Migration Factory",
+      "type": "cloud service",
+      "rationale": "The central EC2 instance that orchestrates the migration process and integrates with other services."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Hot Replica",
+      "type": "cloud service",
+      "rationale": "The continuously replicated instance of the on-premises server in AWS."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "CloudEndure",
+      "type": "system",
+      "rationale": "Third-party service used for block-by-block volume replication from on-premises to AWS."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Target",
+      "type": "cloud service",
+      "rationale": "The final migrated EC2 instance launched in the target account."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "On-Prem",
+      "target_label": "App Discovery Service",
+      "arrow_direction": "directed",
+      "description": "Agent installed on the on-premises server sends metadata to the App Discovery Service."
+    },
+    {
+      "source_label": "On-Prem",
+      "target_label": "EC2 Hot Replica",
+      "arrow_direction": "directed",
+      "description": "Continuous block-by-block replication from the on-premises server to the EC2 Hot Replica."
+    },
+    {
+      "source_label": "Migration Team",
+      "target_label": "Slack",
+      "arrow_direction": "directed",
+      "description": "The migration team issues commands through Slack."
+    },
+    {
+      "source_label": "Slack",
+      "target_label": "EC2 Migration Factory",
+      "arrow_direction": "directed",
+      "description": "Slack triggers the migration process on the EC2 Migration Factory."
+    },
+    {
+      "source_label": "EC2 Migration Factory",
+      "target_label": "DynamoDB",
+      "arrow_direction": "directed",
+      "description": "The Migration Factory retrieves metadata and configuration from DynamoDB."
+    },
+    {
+      "source_label": "EC2 Migration Factory",
+      "target_label": "App Discovery Service",
+      "arrow_direction": "directed",
+      "description": "The Migration Factory queries the App Discovery Service for connection data."
+    },
+    {
+      "source_label": "EC2 Migration Factory",
+      "target_label": "CloudEndure",
+      "arrow_direction": "directed",
+      "description": "The Migration Factory makes API calls to CloudEndure to manage the replication process."
+    },
+    {
+      "source_label": "CloudEndure",
+      "target_label": "EC2 Hot Replica",
+      "arrow_direction": "directed",
+      "description": "CloudEndure manages the replication state of the EC2 Hot Replica."
+    },
+    {
+      "source_label": "EC2 Migration Factory",
+      "target_label": "EC2 Target",
+      "arrow_direction": "directed",
+      "description": "The Migration Factory orchestrates the launch of the final EC2 Target instance."
+    }
+  ]
+}

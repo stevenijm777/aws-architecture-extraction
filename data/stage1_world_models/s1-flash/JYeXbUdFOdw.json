@@ -1,0 +1,156 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "User",
+      "type": "actor",
+      "rationale": "End user interacting with web and mobile backend systems."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "CSV & XL",
+      "type": "component",
+      "rationale": "Raw CSV and Excel files uploaded to the data ingestion pipeline."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Raw)",
+      "type": "storage",
+      "rationale": "First S3 bucket in the Data Ingestion container storing uploaded raw files."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (Validate)",
+      "type": "compute",
+      "rationale": "Lambda function in Data Ingestion container that validates incoming raw data."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Validated)",
+      "type": "storage",
+      "rationale": "Second S3 bucket in Data Ingestion container storing validated data files."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (Process)",
+      "type": "compute",
+      "rationale": "Lambda function in Data Ingestion container that processes validated data."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (Ingestion)",
+      "type": "database",
+      "rationale": "OpenSearch cluster powered by Graviton2 in Data Ingestion container receiving processed data."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "FE (Front-End)",
+      "type": "component",
+      "rationale": "Angular web front-end application box inside Data Retrieval container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "BE (Back-End)",
+      "type": "component",
+      "rationale": "Python back-end application box inside Data Retrieval container."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (Retrieval)",
+      "type": "database",
+      "rationale": "OpenSearch cluster powered by Graviton2 used for querying in Data Retrieval container."
+    },
+    {
+      "service": "RDS",
+      "name": "Amazon RDS",
+      "type": "database",
+      "rationale": "Amazon RDS instance used for relational data queries inside Data Retrieval container."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Reports)",
+      "type": "storage",
+      "rationale": "S3 bucket in Data Retrieval container used for storing large generated reports."
+    },
+    {
+      "service": "SES",
+      "name": "Amazon SES",
+      "type": "service",
+      "rationale": "Amazon SES service in Data Retrieval container used for sending download intimations."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CSV & XL",
+      "target_label": "Amazon S3 (Raw)",
+      "arrow_direction": "right",
+      "description": "Raw data files are uploaded into the raw S3 bucket."
+    },
+    {
+      "source_label": "Amazon S3 (Raw)",
+      "target_label": "AWS Lambda (Validate)",
+      "arrow_direction": "right",
+      "description": "S3 triggers validation Lambda function."
+    },
+    {
+      "source_label": "AWS Lambda (Validate)",
+      "target_label": "Amazon S3 (Validated)",
+      "arrow_direction": "right",
+      "description": "Validated copy of data is uploaded to second S3 bucket."
+    },
+    {
+      "source_label": "Amazon S3 (Validated)",
+      "target_label": "AWS Lambda (Process)",
+      "arrow_direction": "down",
+      "description": "Validated S3 bucket triggers processing Lambda function."
+    },
+    {
+      "source_label": "AWS Lambda (Process)",
+      "target_label": "AWS OpenSearch (Ingestion)",
+      "arrow_direction": "left",
+      "description": "Processing Lambda ingests data into OpenSearch."
+    },
+    {
+      "source_label": "User",
+      "target_label": "FE (Front-End)",
+      "arrow_direction": "right",
+      "description": "Web browser sends request to front-end Angular application."
+    },
+    {
+      "source_label": "FE (Front-End)",
+      "target_label": "User",
+      "arrow_direction": "left",
+      "description": "Front-end application returns response back to browser."
+    },
+    {
+      "source_label": "User",
+      "target_label": "BE (Back-End)",
+      "arrow_direction": "right",
+      "description": "Mobile application sends request directly to Python back-end."
+    },
+    {
+      "source_label": "BE (Back-End)",
+      "target_label": "User",
+      "arrow_direction": "left",
+      "description": "Back-end returns response to user."
+    },
+    {
+      "source_label": "BE (Back-End)",
+      "target_label": "AWS OpenSearch (Retrieval)",
+      "arrow_direction": "right",
+      "description": "Back-end queries OpenSearch data layer."
+    },
+    {
+      "source_label": "BE (Back-End)",
+      "target_label": "Amazon RDS",
+      "arrow_direction": "right",
+      "description": "Back-end queries Amazon RDS database."
+    },
+    {
+      "source_label": "BE (Back-End)",
+      "target_label": "Amazon S3 (Reports)",
+      "arrow_direction": "up-right",
+      "description": "Back-end uploads large report files to S3 bucket."
+    }
+  ]
+}

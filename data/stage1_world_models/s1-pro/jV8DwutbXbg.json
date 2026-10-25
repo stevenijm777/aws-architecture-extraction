@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "ThirdParty_Aggregator",
+      "type": "ThirdParty",
+      "rationale": "Represents the external account aggregation service that scrapes bank websites and publishes events, indicated by the incoming arrow on the left."
+    },
+    {
+      "service": "Kinesis",
+      "name": "Kinesis_Ingest",
+      "type": "AWS",
+      "rationale": "Top-left Kinesis stream that receives account update events from the external aggregator."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda_Batch",
+      "type": "AWS",
+      "rationale": "Top Lambda function triggered by the Kinesis stream to query raw transactions from RDS and batch them."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS_Raw",
+      "type": "AWS",
+      "rationale": "Top-right RDS database storing raw transaction data, queried by the batching Lambda."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS_Queue",
+      "type": "AWS",
+      "rationale": "Middle SQS queue used to decouple and fan-out batched transaction messages."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda_NLP",
+      "type": "AWS",
+      "rationale": "Bottom Lambda function that scales out to process messages from SQS using a natural language processing model."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS_Processed",
+      "type": "AWS",
+      "rationale": "Bottom-left RDS database where the NLP Lambda stores enriched transaction data and model versions."
+    },
+    {
+      "service": "Kinesis",
+      "name": "Kinesis_Output",
+      "type": "AWS",
+      "rationale": "Bottom-right Kinesis stream where the NLP Lambda publishes events indicating customer transactions have been processed."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "ThirdParty_Aggregator",
+      "target_label": "Kinesis_Ingest",
+      "arrow_direction": "->",
+      "description": "Incoming arrow from off-screen representing external events published to the ingest stream."
+    },
+    {
+      "source_label": "Kinesis_Ingest",
+      "target_label": "Lambda_Batch",
+      "arrow_direction": "->",
+      "description": "Arrow indicating the Kinesis stream triggers the batching Lambda function."
+    },
+    {
+      "source_label": "Lambda_Batch",
+      "target_label": "RDS_Raw",
+      "arrow_direction": "->",
+      "description": "Curved arrow indicating the Lambda function querying the RDS database."
+    },
+    {
+      "source_label": "RDS_Raw",
+      "target_label": "Lambda_Batch",
+      "arrow_direction": "->",
+      "description": "Straight arrow indicating RDS returning raw transaction data to the Lambda function."
+    },
+    {
+      "source_label": "Lambda_Batch",
+      "target_label": "SQS_Queue",
+      "arrow_direction": "->",
+      "description": "Arrow indicating the batching Lambda sends messages to the SQS queue."
+    },
+    {
+      "source_label": "SQS_Queue",
+      "target_label": "Lambda_NLP",
+      "arrow_direction": "->",
+      "description": "Multiple arrows indicating the SQS queue fanning out messages to multiple NLP Lambda instances."
+    },
+    {
+      "source_label": "Lambda_NLP",
+      "target_label": "RDS_Processed",
+      "arrow_direction": "->",
+      "description": "Arrow indicating the NLP Lambda writes processed data to the bottom RDS database."
+    },
+    {
+      "source_label": "Lambda_NLP",
+      "target_label": "Kinesis_Output",
+      "arrow_direction": "->",
+      "description": "Arrow indicating the NLP Lambda publishes completion events to the bottom Kinesis stream."
+    }
+  ]
+}

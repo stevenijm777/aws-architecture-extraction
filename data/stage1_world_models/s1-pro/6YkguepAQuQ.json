@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Dev",
+      "type": "Actor",
+      "rationale": "Represents the developer committing code, labeled as 'Dev' on the left."
+    },
+    {
+      "service": "CodePipeline",
+      "name": "CodePipeline",
+      "type": "AWS Service",
+      "rationale": "Topmost icon representing the CI/CD pipeline orchestration."
+    },
+    {
+      "service": "CodeCommit",
+      "name": "CodeCommit",
+      "type": "AWS Service",
+      "rationale": "Source code repository icon, located below CodePipeline on the left."
+    },
+    {
+      "service": "CodeBuild",
+      "name": "CodeBuild",
+      "type": "AWS Service",
+      "rationale": "Build service icon, located below CodePipeline on the right."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CloudFormation",
+      "type": "AWS Service",
+      "rationale": "Infrastructure as code service icon, located below CodeCommit."
+    },
+    {
+      "service": "ECR",
+      "name": "Registry",
+      "type": "AWS Service",
+      "rationale": "Container registry icon labeled 'REGISTRY', located below CloudFormation."
+    },
+    {
+      "service": "VPC",
+      "name": "VPC",
+      "type": "AWS Service",
+      "rationale": "Virtual Private Cloud icon placed on the top border of a large dashed box that contains ECS, IAM, and ALB."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "AWS Service",
+      "rationale": "Elastic Container Service icon, drawn inside the VPC dashed box."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "AWS Service",
+      "rationale": "Identity and Access Management icon, drawn inside the VPC dashed box."
+    },
+    {
+      "service": "ALB",
+      "name": "ALB",
+      "type": "AWS Service",
+      "rationale": "Application Load Balancer icon, drawn inside the VPC dashed box."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Dev",
+      "target_label": "CodeCommit",
+      "arrow_direction": "Right",
+      "description": "Green arrow from the developer to CodeCommit, representing code commits."
+    },
+    {
+      "source_label": "CodeCommit",
+      "target_label": "CodeBuild",
+      "arrow_direction": "Right",
+      "description": "Green arrow from CodeCommit to CodeBuild, representing the transition to the build stage."
+    },
+    {
+      "source_label": "CodeBuild",
+      "target_label": "Registry",
+      "arrow_direction": "Down-Left",
+      "description": "Green arrow from CodeBuild to the Registry (ECR), representing the output of the container image."
+    },
+    {
+      "source_label": "CloudFormation",
+      "target_label": "VPC",
+      "arrow_direction": "Right",
+      "description": "Green arrow from CloudFormation to the VPC dashed box, representing the deployment of infrastructure and application components."
+    }
+  ]
+}

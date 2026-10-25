@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDrone",
+      "name": "Drone",
+      "type": "User",
+      "rationale": "Drone icon drawn at left of the dashed vertical line, above the 3rd party computer; flown by third-party pilots to capture well pad imagery. Located in the external/third-party zone left of the dashed divider."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "3rd Party Software",
+      "type": "ThirdParty",
+      "rationale": "Computer icon labeled '3rd Party' (AWS_Icon_3) left of the dashed divider; third-party image processing software/server that stores the processed imagery (orthomosaic, DTM, DEM). Grouped with the drone in the external zone."
+    },
+    {
+      "service": "EventBridge",
+      "name": "CloudWatch Event",
+      "type": "AWS",
+      "rationale": "Icon labeled 'CLOUDWATCH EVENT' (AWS_Icon_4); scheduled CloudWatch Event (EventBridge rule) that triggers the Step Function. Right of the dashed divider, in the AWS zone."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "AWS",
+      "rationale": "Pink icon labeled 'STEP FUNCTIONS' (AWS_Icon_2); workflow orchestrating three Lambda functions. In the AWS zone."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "AWS",
+      "rationale": "Orange icon labeled 'LAMBDA' (AWS_Icon_1); represents the three Lambda functions (check for new flights via API, copy images to S3, create raster proxy) invoked by Step Functions. In the AWS zone."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled 'S3' (AWS_Icon_7); stores the drone image files in Marathon Oil's environment. In the AWS zone."
+    },
+    {
+      "service": "StorageGateway",
+      "name": "Storage Gateway",
+      "type": "AWS",
+      "rationale": "Green icon labeled 'STORAGE GATEWAY' (AWS_Icon_6); lets on-prem mapping software read the image files from S3. In the AWS zone, next to S3."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Prem Mapping Server",
+      "type": "ThirdParty",
+      "rationale": "Icon labeled 'SERVER' (AWS_Icon_5) drawn INSIDE the white rectangular box on the right, which represents the on-premises environment; hosts the on-prem mapping software. Contained in the same box as the Database."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "On-Prem Database",
+      "type": "ThirdParty",
+      "rationale": "Icon labeled 'DATABASE' drawn INSIDE the white rectangular on-premises box, below the Server; the local server's database where raster proxies are stored. Contained in the same box as the Server."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Drone",
+      "target_label": "3rd Party Software",
+      "arrow_direction": "Drone -> 3rd Party Software",
+      "description": "Green arrow on the left from the drone down to the 3rd party computer: drone imagery is loaded into the third-party processing software."
+    },
+    {
+      "source_label": "CloudWatch Event",
+      "target_label": "Step Functions",
+      "arrow_direction": "CloudWatch Event -> Step Functions",
+      "description": "Green arrow from the top of CloudWatch Event curving to Step Functions: scheduled event triggers the step function."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Lambda",
+      "arrow_direction": "Step Functions -> Lambda",
+      "description": "Arrow from Step Functions curving down to Lambda: the step function invokes the three Lambda functions."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "3rd Party Software",
+      "arrow_direction": "Lambda -> 3rd Party Software",
+      "description": "Long green arrow from Lambda curving along the bottom to the left, labeled 'API', pointing to the 3rd party zone: first Lambda calls the third-party API to check for new flights/images."
+    },
+    {
+      "source_label": "3rd Party Software",
+      "target_label": "S3",
+      "arrow_direction": "3rd Party Software -> S3",
+      "description": "Arc drawn over the top from the drone/3rd party area to S3: images are copied from the third party into the S3 bucket (performed by the second Lambda)."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "S3",
+      "arrow_direction": "Lambda -> S3",
+      "description": "Line from Lambda up to the area below S3 with an arrowhead at S3: Lambda stores images in S3 / reads S3 images to create the raster proxy."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "On-Prem Database",
+      "arrow_direction": "Lambda -> On-Prem Database",
+      "description": "Green line from the S3/Lambda area running to the Database in the on-prem box, with arrowheads at both ends: third Lambda creates raster proxies from S3 images and stores them in the local server's database."
+    },
+    {
+      "source_label": "On-Prem Mapping Server",
+      "target_label": "Storage Gateway",
+      "arrow_direction": "On-Prem Mapping Server -> Storage Gateway",
+      "description": "Arrow from the top of the on-prem box (Server) up to Storage Gateway: mapping software accesses images through Storage Gateway."
+    },
+    {
+      "source_label": "Storage Gateway",
+      "target_label": "S3",
+      "arrow_direction": "Storage Gateway -> S3",
+      "description": "Short arrow from Storage Gateway pointing left to S3: Storage Gateway retrieves the image files from the S3 bucket."
+    }
+  ]
+}

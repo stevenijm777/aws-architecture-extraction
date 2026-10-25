@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "OnPremDC",
+      "name": "On-Prem",
+      "type": "ThirdParty",
+      "rationale": "Server stack icon labelled ON-PREM at top left; source servers where Application Discovery and CloudEndure agents are installed. Outside the AWS accounts."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Slack",
+      "type": "ThirdParty",
+      "rationale": "Slack logo labelled SLACK at top; the migration team issues a command from Slack that kicks off the migration factory."
+    },
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Migration Team",
+      "type": "User",
+      "rationale": "Person icon labelled MIGRATION TEAM at top; they trigger Slack and fill DynamoDB with metadata."
+    },
+    {
+      "service": "AppDiscovery",
+      "name": "App Discovery Service",
+      "type": "AWS",
+      "rationale": "Teal icon (AWS_Icon_6) labelled APP DISCOVERY SERVICE; left of the dashed line, in the source/migration account. Collects TCP connections and performance data from on-prem."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "AWS",
+      "rationale": "Purple icon (AWS_Icon_4) labelled DYNAMODB; left of the dashed line in the migration account. Stores operational metadata, tags, target account, subnet, IP."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Migration Factory)",
+      "type": "AWS",
+      "rationale": "Orange icon (AWS_Icon_5) labelled EC2; left of the dashed line in the migration account. The migration factory instance that orchestrates all API calls."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Hot Replica",
+      "type": "AWS",
+      "rationale": "Orange icon (AWS_Icon_1) labelled EC2 HOT REPLICA; left of the dashed line in the migration account. Target of CloudEndure block-level replication from on-prem."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "CloudEndure",
+      "type": "ThirdParty",
+      "rationale": "Green logo labelled CLOUDENDURE; left of the dashed line. Live migration / volume replication service called by the migration factory."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 (Target Account)",
+      "type": "AWS",
+      "rationale": "Orange icon (AWS_Icon_2) labelled EC2; right of the vertical dashed line, i.e. inside the target account. The final launched instance. BAKE AMI and SHARED AMI are drawn as grid icons but are disk images, so excluded as entities."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Migration Team",
+      "target_label": "Slack",
+      "arrow_direction": "Migration Team -> Slack",
+      "description": "Arrow from the migration team to Slack; the team issues one command in Slack."
+    },
+    {
+      "source_label": "Slack",
+      "target_label": "DynamoDB",
+      "arrow_direction": "Slack -> DynamoDB",
+      "description": "Arrow from the Slack / Migration Team area down into DynamoDB; the migration team fills DynamoDB with metadata."
+    },
+    {
+      "source_label": "Slack",
+      "target_label": "EC2 (Migration Factory)",
+      "arrow_direction": "Slack -> EC2 (Migration Factory)",
+      "description": "Arrow from Slack down to the EC2 migration factory; Slack calls the API on the instance to start the migration."
+    },
+    {
+      "source_label": "On-Prem",
+      "target_label": "App Discovery Service",
+      "arrow_direction": "On-Prem -> App Discovery Service",
+      "description": "Line from On-Prem going left and down into App Discovery Service; the discovery agent sends connection and performance metadata."
+    },
+    {
+      "source_label": "On-Prem",
+      "target_label": "EC2 Hot Replica",
+      "arrow_direction": "On-Prem -> EC2 Hot Replica",
+      "description": "Long line from On-Prem down the left side into EC2 Hot Replica; block-by-block volume replication via the CloudEndure agent."
+    },
+    {
+      "source_label": "EC2 (Migration Factory)",
+      "target_label": "App Discovery Service",
+      "arrow_direction": "EC2 (Migration Factory) -> App Discovery Service",
+      "description": "Arrow from the bottom of EC2 going left to App Discovery Service; API call to gather inbound/outbound TCP connections."
+    },
+    {
+      "source_label": "EC2 (Migration Factory)",
+      "target_label": "CloudEndure",
+      "arrow_direction": "EC2 (Migration Factory) -> CloudEndure",
+      "description": "Arrow from the right of EC2 down to CloudEndure; API call to stop replication."
+    },
+    {
+      "source_label": "CloudEndure",
+      "target_label": "EC2 Hot Replica",
+      "arrow_direction": "CloudEndure -> EC2 Hot Replica",
+      "description": "Arrow from CloudEndure left to EC2 Hot Replica; CloudEndure controls/stops replication on the hot replica."
+    },
+    {
+      "source_label": "EC2 (Migration Factory)",
+      "target_label": "Bake AMI",
+      "arrow_direction": "EC2 (Migration Factory) -> Bake AMI",
+      "description": "Arrow from EC2 right and down to the BAKE AMI grid icon; the migration factory bakes the AMI (AMI is not an entity)."
+    },
+    {
+      "source_label": "EC2 (Migration Factory)",
+      "target_label": "Shared AMI",
+      "arrow_direction": "EC2 (Migration Factory) -> Shared AMI",
+      "description": "Arrow from EC2 crossing the dashed account boundary down to the SHARED AMI grid icon; AMI shared, encrypted, with the target account (AMI is not an entity)."
+    },
+    {
+      "source_label": "EC2 (Migration Factory)",
+      "target_label": "EC2 (Target Account)",
+      "arrow_direction": "EC2 (Migration Factory) -> EC2 (Target Account)",
+      "description": "Topmost arrow from EC2 crossing the dashed account boundary and down into the target-account EC2; the migration factory starts the instance with the sizing, IP and tags from DynamoDB."
+    }
+  ]
+}

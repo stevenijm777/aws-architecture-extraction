@@ -1,0 +1,66 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerIOT",
+      "name": "Fire Hydrant",
+      "type": "actor",
+      "rationale": "Represents the smart fire hydrants collecting acoustic data on the pipe network."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "aws_service",
+      "rationale": "Receives acoustic data files from the fire hydrants daily, providing authentication and security."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "aws_service",
+      "rationale": "Persists the acoustic data files pushed through the API Gateway."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "aws_service",
+      "rationale": "Runs a daily batch process using microservices to find correlations in the acoustic signals."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "aws_service",
+      "rationale": "Hosts an ML endpoint that classifies persistent correlations and assigns a leak probability score."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Analyst",
+      "type": "actor",
+      "rationale": "Human analyst team that receives the leak score to further classify and investigate potential leaks."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Fire Hydrant",
+      "target_label": "API Gateway",
+      "arrow_direction": "directed",
+      "description": "Acoustic data is pushed from the fire hydrants to the API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Data received by API Gateway is persisted in S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "ECS",
+      "arrow_direction": "directed",
+      "description": "ECS pulls data from S3 for batch processing."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "SageMaker",
+      "arrow_direction": "directed",
+      "description": "ECS sends correlated data to SageMaker for ML classification."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "User",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Represents the end user or developer accessing the Orion portal to request a new environment."
+    },
+    {
+      "service": "Route53",
+      "name": "Route 53",
+      "type": "Route53",
+      "rationale": "Handles DNS resolution for the Orion portal requests."
+    },
+    {
+      "service": "ALB",
+      "name": "ALB",
+      "type": "ALB",
+      "rationale": "Application Load Balancer that receives resolved traffic from Route 53 and routes it to the Kubernetes pods."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Kubernetes Pods & Jobs",
+      "type": "ThirdParty",
+      "rationale": "Custom application pods and jobs (labeled M.S.1, M.S.2, M.S.3) responsible for launching microservices."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "EKS",
+      "rationale": "Amazon Elastic Kubernetes Service used as the container orchestrator for the application pods."
+    },
+    {
+      "service": "EC2",
+      "name": "Spot Instances",
+      "type": "EC2",
+      "rationale": "Underlying Amazon EC2 Spot instances providing cost-effective compute capacity for the EKS workloads."
+    },
+    {
+      "service": "SNS",
+      "name": "SNS",
+      "type": "SNS",
+      "rationale": "Receives events from the Kubernetes jobs when they are triggered or disrupted."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Queues the messages fanned out by SNS so that new jobs can poll for unfinished tasks."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User",
+      "target_label": "Route 53",
+      "arrow_direction": "directed",
+      "description": "User sends an HTTPS request to the Orion portal, which is routed to Route 53 for DNS resolution."
+    },
+    {
+      "source_label": "Route 53",
+      "target_label": "ALB",
+      "arrow_direction": "directed",
+      "description": "Route 53 resolves the DNS and forwards the traffic to the Application Load Balancer."
+    },
+    {
+      "source_label": "ALB",
+      "target_label": "Kubernetes Pods & Jobs",
+      "arrow_direction": "directed",
+      "description": "ALB routes the incoming requests to the main application pod."
+    },
+    {
+      "source_label": "Kubernetes Pods & Jobs",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "The application pods and jobs are orchestrated and managed by Amazon EKS."
+    },
+    {
+      "source_label": "Kubernetes Pods & Jobs",
+      "target_label": "Spot Instances",
+      "arrow_direction": "directed",
+      "description": "The application pods execute on the underlying EC2 Spot instances."
+    },
+    {
+      "source_label": "Kubernetes Pods & Jobs",
+      "target_label": "SNS",
+      "arrow_direction": "directed",
+      "description": "The application job sends an event to SNS when triggered or disrupted."
+    },
+    {
+      "source_label": "SNS",
+      "target_label": "SQS",
+      "arrow_direction": "directed",
+      "description": "SNS fans out the job state messages to SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Kubernetes Pods & Jobs",
+      "arrow_direction": "directed",
+      "description": "Replacement jobs watch SQS to pick up and resume unfinished microservice tasks."
+    }
+  ]
+}

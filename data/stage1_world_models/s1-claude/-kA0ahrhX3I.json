@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "Macie",
+      "name": "Amazon Macie (central account)",
+      "type": "AWS",
+      "rationale": "Macie icon inside the large left 'AWS Account' box (central/security account). Circled in yellow; aggregates findings and writes them to the findings S3 bucket."
+    },
+    {
+      "service": "S3",
+      "name": "Findings S3 Bucket",
+      "type": "AWS",
+      "rationale": "Hand-drawn green bucket inside the left 'AWS Account' box, between Athena and Macie. Stores Macie findings metadata (no PII)."
+    },
+    {
+      "service": "Athena",
+      "name": "Amazon Athena",
+      "type": "AWS",
+      "rationale": "Athena icon inside the left 'AWS Account' box, circled in yellow. Queries the findings S3 bucket with SQL."
+    },
+    {
+      "service": "QuickSight",
+      "name": "Amazon QuickSight",
+      "type": "AWS",
+      "rationale": "QuickSight icon inside the left 'AWS Account' box, circled in yellow. Dashboards built on findings read from the S3 bucket via Athena."
+    },
+    {
+      "service": "Glue",
+      "name": "AWS Glue",
+      "type": "AWS",
+      "rationale": "Glue icon inside the left 'AWS Account' box, circled in yellow. Automations that get, load and aggregate the findings data."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "MySQL Data Lake",
+      "type": "ThirdParty",
+      "rationale": "MySQL database icon inside the left 'AWS Account' box. Self-built MySQL data lake where findings data is dropped; no exact AWS service match, mapped to ThirdParty."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Security Engineers",
+      "type": "User",
+      "rationale": "People icon labelled 'Security Engineers' inside the left 'AWS Account' box. Actors who review dashboards and remediate with bucket owners."
+    },
+    {
+      "service": "Macie",
+      "name": "Amazon Macie (production account 1)",
+      "type": "AWS",
+      "rationale": "Macie icon inside the top-right 'AWS Account' box, circled in yellow. Member production account connected to Macie."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (production account 1)",
+      "type": "AWS",
+      "rationale": "S3 icon inside the top-right 'AWS Account' box next to Macie. Buckets in the production account that Macie inventories and scans."
+    },
+    {
+      "service": "Macie",
+      "name": "Amazon Macie (production account 2)",
+      "type": "AWS",
+      "rationale": "Macie icon inside the bottom-right 'AWS Account' box, circled in yellow. Member production account connected to Macie."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (production account 2)",
+      "type": "AWS",
+      "rationale": "S3 icon inside the bottom-right 'AWS Account' box, circled in yellow. Buckets in the production account that Macie inventories and scans."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Amazon Macie (central account)",
+      "target_label": "Findings S3 Bucket",
+      "arrow_direction": "forward",
+      "description": "Curved yellow arrow from the top of the central Macie icon to the hand-drawn S3 bucket: Macie findings (metadata) are written to the bucket."
+    },
+    {
+      "source_label": "Amazon Athena",
+      "target_label": "Findings S3 Bucket",
+      "arrow_direction": "forward",
+      "description": "Yellow arrow from Athena pointing to the S3 bucket: Athena queries the findings in the bucket."
+    },
+    {
+      "source_label": "Amazon QuickSight",
+      "target_label": "Findings S3 Bucket",
+      "arrow_direction": "forward",
+      "description": "Long yellow arrow from the QuickSight circle up to the S3 bucket: QuickSight peers into the findings in S3 (via Athena) for dashboards."
+    },
+    {
+      "source_label": "Findings S3 Bucket",
+      "target_label": "MySQL Data Lake",
+      "arrow_direction": "bidirectional",
+      "description": "Yellow double-headed arrow between the S3 bucket and the MySQL icon: findings data is dropped into the MySQL data lake."
+    }
+  ]
+}

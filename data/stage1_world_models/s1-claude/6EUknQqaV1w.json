@@ -1,0 +1,150 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDataStream",
+      "name": "Cloud Provider Event Sources",
+      "type": "User",
+      "rationale": "Unlabeled incoming arrow on the left entering the Collect Kinesis stream; transcript describes cloud providers' native security event streams (CloudWatch events, Azure activity log) feeding the collection framework."
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Collect Kinesis Data Streams",
+      "type": "KinesisDataStream",
+      "rationale": "Top-left purple icon labeled 'KINESIS DATA STREAMS' under the heading 'COLLECT' (AWS_Icon_10). Receives collected cloud resources."
+    },
+    {
+      "service": "Neptune",
+      "name": "Neptune",
+      "type": "Neptune",
+      "rationale": "Center icon labeled 'NEPTUNE' (AWS_Icon_7). Primary graph persistence; annotated with '50M+' resources nearby."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "Elasticsearch",
+      "type": "OpenSearch",
+      "rationale": "Top-center icon labeled 'ELASTICSEARCH' (AWS_Icon_11). Backing store for search/aggregations; mapped to OpenSearch."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Bottom-center icon labeled 'DYNAMODB' (AWS_Icon_4). Backing store for resource change history and security violations."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch",
+      "type": "CloudWatch",
+      "rationale": "Right-side pink icon labeled 'CLOUDWATCH' (AWS_Icon_8). Provides metrics from Neptune and Elasticsearch to the sharder service."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Sharder Service",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn box labeled 'SHARD' at top right (AWS_Icon_9). Custom sharder service that uses CloudWatch metrics to decide shard capacity; a curved arrow flows back from it toward the collection/Neptune write path."
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Rules Kinesis Data Streams",
+      "type": "KinesisDataStream",
+      "rationale": "Bottom-left purple icon labeled 'KINESIS DATA STREAMS' under the heading 'RULES' (AWS_Icon_6). Fronts the rule execution pipeline."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Email Notifications",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn envelope icon at the bottom right (AWS_Icon_5 region), representing email notifications to customers."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Slack",
+      "type": "ThirdParty",
+      "rationale": "Slack logo drawn at the bottom right (AWS_Icon_1/2/3 region); real-time notification channel (Slack, Splunk and similar) for security violations."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Cloud Provider Event Sources",
+      "target_label": "Collect Kinesis Data Streams",
+      "arrow_direction": "forward",
+      "description": "Arrow from the left entering the Collect Kinesis stream: collected cloud events/resources are published into the stream."
+    },
+    {
+      "source_label": "Collect Kinesis Data Streams",
+      "target_label": "Neptune",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from the Collect stream down to Neptune: consumer publishes resources (50M+) into the graph database."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "Elasticsearch",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from Neptune up to Elasticsearch: resource data also stored for search and aggregations."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from Neptune down to DynamoDB: resource data stored as a backing store for change history."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "CloudWatch",
+      "arrow_direction": "forward",
+      "description": "Straight arrow from Neptune to CloudWatch: Neptune metrics (CPU, memory) emitted to CloudWatch."
+    },
+    {
+      "source_label": "Elasticsearch",
+      "target_label": "CloudWatch",
+      "arrow_direction": "forward",
+      "description": "Arrow from Elasticsearch down-right to CloudWatch: Elasticsearch metrics emitted to CloudWatch."
+    },
+    {
+      "source_label": "CloudWatch",
+      "target_label": "Sharder Service",
+      "arrow_direction": "forward",
+      "description": "No distinct line drawn between them, but the SHARD box sits directly above CloudWatch and the transcript says the sharder uses CloudWatch metrics; inferred rather than explicitly drawn."
+    },
+    {
+      "source_label": "Sharder Service",
+      "target_label": "Collect Kinesis Data Streams",
+      "arrow_direction": "forward",
+      "description": "Long curved arrow from above the SHARD box arching over the top of the board and pointing down near '50M+' between the Collect stream and Neptune: shard capacity information flows back to the write path."
+    },
+    {
+      "source_label": "Collect Kinesis Data Streams",
+      "target_label": "Rules Kinesis Data Streams",
+      "arrow_direction": "forward",
+      "description": "Short downward arrow from below the Collect stream to the RULES heading: incoming events propagate to the rule execution pipeline."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "Rules Kinesis Data Streams",
+      "arrow_direction": "forward",
+      "description": "Short curved arrow from the left side of Neptune down to the RULES heading: resource changes propagate to the rule execution pipeline."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "Neptune",
+      "arrow_direction": "forward",
+      "description": "Curved arrow from the Rules stream up to Neptune: rules are executed against the graph database."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Arrow from the Rules stream right to DynamoDB: detected security violations are persisted."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "Slack",
+      "arrow_direction": "forward",
+      "description": "Long curved arrow from the Rules stream sweeping under DynamoDB and ending at the bottom right between the envelope and the Slack logo: real-time notifications to customers."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "Email Notifications",
+      "arrow_direction": "forward",
+      "description": "Same long curved arrow ending between the envelope and the Slack logo: real-time email notifications to customers."
+    }
+  ]
+}

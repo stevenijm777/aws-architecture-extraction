@@ -1,0 +1,174 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "Web and Mobile Clients",
+      "type": "actor",
+      "rationale": "Represented by mobile phone and laptop icons on the left side of the diagram."
+    },
+    {
+      "service": "CloudFront",
+      "name": "Amazon CloudFront",
+      "type": "service",
+      "rationale": "Represented by the purple CloudFront icon at top left."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "Amazon API Gateway",
+      "type": "service",
+      "rationale": "Represented by the red API Gateway icon labeled API GATEWAY."
+    },
+    {
+      "service": "Lambda",
+      "name": "API Lambda",
+      "type": "service",
+      "rationale": "Represented by the orange Lambda icon next to API Gateway."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS Top Queue",
+      "type": "service",
+      "rationale": "Represented by the top pink SQS icon labeled SQS."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS Bottom Queue",
+      "type": "service",
+      "rationale": "Represented by the bottom pink SQS icon labeled SQS."
+    },
+    {
+      "service": "EC2",
+      "name": "Amazon EC2",
+      "type": "service",
+      "rationale": "Drawn inside the EC2 Auto Scaling bounding box."
+    },
+    {
+      "service": "AutoScaling",
+      "name": "Auto Scaling",
+      "type": "service",
+      "rationale": "Drawn inside the EC2 Auto Scaling bounding box."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3",
+      "type": "service",
+      "rationale": "Represented by the green bucket icon labeled S3."
+    },
+    {
+      "service": "Lambda",
+      "name": "Step Functions Lambda",
+      "type": "service",
+      "rationale": "Represented by the orange Lambda icon above Step Functions."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "AWS Step Functions",
+      "type": "service",
+      "rationale": "Represented by the pink Step Functions icon labeled STEP FUNCTIONS."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "Amazon CloudWatch Events",
+      "type": "service",
+      "rationale": "Represented by the pink CloudWatch Events icon labeled CLOUDWATCH EVENTS."
+    },
+    {
+      "service": "Lambda",
+      "name": "CloudWatch Events Lambda",
+      "type": "service",
+      "rationale": "Represented by the orange Lambda icon above CloudWatch Events."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Web and Mobile Clients",
+      "target_label": "Amazon CloudFront",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing from client devices up to CloudFront."
+    },
+    {
+      "source_label": "Amazon CloudFront",
+      "target_label": "Web and Mobile Clients",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing from CloudFront down to client devices labeled playlist."
+    },
+    {
+      "source_label": "Web and Mobile Clients",
+      "target_label": "Amazon API Gateway",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing from client devices to API Gateway."
+    },
+    {
+      "source_label": "Amazon API Gateway",
+      "target_label": "API Lambda",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing from API Gateway to API Lambda."
+    },
+    {
+      "source_label": "API Lambda",
+      "target_label": "SQS Top Queue",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing up-right from API Lambda to top SQS queue."
+    },
+    {
+      "source_label": "API Lambda",
+      "target_label": "SQS Bottom Queue",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing down-right from API Lambda to bottom SQS queue."
+    },
+    {
+      "source_label": "SQS Top Queue",
+      "target_label": "Amazon EC2",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing right from top SQS queue to EC2 Auto Scaling box."
+    },
+    {
+      "source_label": "SQS Bottom Queue",
+      "target_label": "Amazon EC2",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing right from bottom SQS queue to EC2 Auto Scaling box."
+    },
+    {
+      "source_label": "Amazon EC2",
+      "target_label": "Amazon S3",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing up-right from EC2 Auto Scaling box to S3 bucket."
+    },
+    {
+      "source_label": "Amazon S3",
+      "target_label": "Amazon CloudFront",
+      "arrow_direction": "outbound",
+      "description": "Curved arrow drawn from S3 to CloudFront labeled RaaS."
+    },
+    {
+      "source_label": "Amazon EC2",
+      "target_label": "Step Functions Lambda",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing down-left from EC2 Auto Scaling box to Step Functions Lambda."
+    },
+    {
+      "source_label": "Step Functions Lambda",
+      "target_label": "AWS Step Functions",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing down from Lambda to Step Functions."
+    },
+    {
+      "source_label": "AWS Step Functions",
+      "target_label": "Amazon EC2",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing up-right from Step Functions to EC2 Auto Scaling box."
+    },
+    {
+      "source_label": "Amazon CloudWatch Events",
+      "target_label": "CloudWatch Events Lambda",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing up-left from CloudWatch Events to CloudWatch Events Lambda."
+    },
+    {
+      "source_label": "CloudWatch Events Lambda",
+      "target_label": "Amazon EC2",
+      "arrow_direction": "outbound",
+      "description": "Arrow drawn pointing up-left from CloudWatch Events Lambda to EC2 Auto Scaling box."
+    }
+  ]
+}

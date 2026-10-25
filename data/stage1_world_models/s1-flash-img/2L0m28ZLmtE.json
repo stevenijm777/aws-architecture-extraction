@@ -1,0 +1,156 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "User",
+      "type": "actor",
+      "rationale": "End user icon accessing CloudFront at the top right"
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "network",
+      "rationale": "CloudFront CDN service distributing web content"
+    },
+    {
+      "service": "ThirdParty",
+      "name": "SANOFI SSO",
+      "type": "third_party",
+      "rationale": "External identity provider labeled SANOFI SSO"
+    },
+    {
+      "service": "Cognito",
+      "name": "Cognito",
+      "type": "security",
+      "rationale": "AWS Cognito service handling user authentication"
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Central S3 bucket for web assets and data exchange"
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "api",
+      "rationale": "Amazon API Gateway icon connecting S3 and DynamoDB"
+    },
+    {
+      "service": "DynamoDB",
+      "name": "Dynamo DB",
+      "type": "database",
+      "rationale": "DynamoDB database storing application state and metadata"
+    },
+    {
+      "service": "ServiceCatalog",
+      "name": "Service Catalog",
+      "type": "management",
+      "rationale": "AWS Service Catalog managing and provisioning analytics workspaces"
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "AWS Lambda function orchestrating AI calls"
+    },
+    {
+      "service": "EC2",
+      "name": "R Studio",
+      "type": "compute",
+      "rationale": "R Studio compute instance provisioned by Service Catalog"
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "ml",
+      "rationale": "Amazon SageMaker environment provisioned by Service Catalog"
+    },
+    {
+      "service": "Translate",
+      "name": "Translate",
+      "type": "ai",
+      "rationale": "Amazon Translate service invoked by Lambda"
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend Medical",
+      "type": "ai",
+      "rationale": "Amazon Comprehend Medical service invoked by Lambda"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User",
+      "target_label": "CloudFront",
+      "arrow_direction": "bidirectional",
+      "description": "User requests routed through CloudFront"
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3",
+      "arrow_direction": "outbound",
+      "description": "CloudFront fetches web assets from S3 bucket"
+    },
+    {
+      "source_label": "SANOFI SSO",
+      "target_label": "Cognito",
+      "arrow_direction": "bidirectional",
+      "description": "SANOFI SSO federates identity with Amazon Cognito"
+    },
+    {
+      "source_label": "Cognito",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "Cognito authenticates access to S3 bucket"
+    },
+    {
+      "source_label": "S3",
+      "target_label": "ApiGateway",
+      "arrow_direction": "bidirectional",
+      "description": "S3 communicates with API Gateway"
+    },
+    {
+      "source_label": "ApiGateway",
+      "target_label": "Dynamo DB",
+      "arrow_direction": "bidirectional",
+      "description": "API Gateway interacts with DynamoDB database"
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Service Catalog",
+      "arrow_direction": "bidirectional",
+      "description": "S3 bucket interacts with Service Catalog"
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "R Studio",
+      "arrow_direction": "outbound",
+      "description": "Service Catalog provisions R Studio instances"
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "SageMaker",
+      "arrow_direction": "outbound",
+      "description": "Service Catalog provisions SageMaker environments"
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "Service Catalog connects with Lambda function"
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Translate",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda interacts bidirectionally with Amazon Translate"
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Comprehend Medical",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda interacts bidirectionally with Amazon Comprehend Medical"
+    }
+  ]
+}

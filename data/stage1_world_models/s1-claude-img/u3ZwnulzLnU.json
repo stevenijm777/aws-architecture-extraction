@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "GitHub",
+      "type": "ThirdParty",
+      "rationale": "GitHub logo icon at top-left labeled 'GITHUB'; external source code platform, not inside any container."
+    },
+    {
+      "service": "User",
+      "name": "Developers",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Group-of-people icon labeled 'DEVELOPERS' at top center; actors interacting with GitHub and EC2."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Orange Lambda icon labeled 'LAMBDA' at far left of the middle row; standalone, no container."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Pink SQS icon labeled 'SQS' in middle row between Lambda and ECS Fargate; standalone."
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS Fargate (middle)",
+      "type": "Fargate",
+      "rationale": "Orange ECS/Fargate icon labeled 'ECS FARGATE' in the center of the middle row; standalone, no container."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "Orange EC2 icon labeled 'EC2' in the middle row to the right of ECS Fargate; standalone."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "ES",
+      "type": "OpenSearch",
+      "rationale": "Purple Elasticsearch Service icon labeled 'ES' at far right of the middle row; mapped to OpenSearch."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora",
+      "type": "Aurora",
+      "rationale": "Blue Aurora database icon labeled 'AURORA' in the bottom row, below EC2; standalone."
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS Fargate (bottom right)",
+      "type": "Fargate",
+      "rationale": "Second orange ECS/Fargate icon labeled 'ECS FARGATE' in the bottom row at right, below ES; standalone."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Developers",
+      "target_label": "GitHub",
+      "arrow_direction": "Developers -> GitHub",
+      "description": "Straight arrow from the Developers icon pointing left to GitHub."
+    },
+    {
+      "source_label": "Developers",
+      "target_label": "EC2",
+      "arrow_direction": "Developers -> EC2",
+      "description": "Curved arrow from the right side of Developers down to the top of EC2."
+    },
+    {
+      "source_label": "GitHub",
+      "target_label": "Lambda",
+      "arrow_direction": "GitHub -> Lambda",
+      "description": "Curved arrow from the left side of GitHub down to the top of Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "Lambda -> SQS",
+      "description": "Horizontal arrow from Lambda pointing right to SQS."
+    },
+    {
+      "source_label": "ECS Fargate (middle)",
+      "target_label": "SQS",
+      "arrow_direction": "ECS Fargate (middle) -> SQS",
+      "description": "Horizontal arrow from the middle ECS Fargate pointing left to SQS."
+    },
+    {
+      "source_label": "ECS Fargate (middle)",
+      "target_label": "GitHub",
+      "arrow_direction": "ECS Fargate (middle) -> GitHub",
+      "description": "Diagonal arrow from the top of the middle ECS Fargate pointing up-left to GitHub."
+    },
+    {
+      "source_label": "ECS Fargate (middle)",
+      "target_label": "EC2",
+      "arrow_direction": "ECS Fargate (middle) -> EC2",
+      "description": "Horizontal arrow from the middle ECS Fargate pointing right to EC2."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Aurora",
+      "arrow_direction": "EC2 -> Aurora",
+      "description": "Curved line starting at the left side of EC2 going down, with arrowhead pointing into the left side of Aurora."
+    },
+    {
+      "source_label": "ECS Fargate (bottom right)",
+      "target_label": "Aurora",
+      "arrow_direction": "ECS Fargate (bottom right) -> Aurora",
+      "description": "Two parallel horizontal arrows from the bottom-right ECS Fargate pointing left to Aurora."
+    },
+    {
+      "source_label": "ECS Fargate (bottom right)",
+      "target_label": "ES",
+      "arrow_direction": "ECS Fargate (bottom right) -> ES",
+      "description": "Short arrow from the bottom-right ECS Fargate pointing up to ES."
+    }
+  ]
+}

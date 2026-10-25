@@ -1,0 +1,138 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "CSV / EC2 source",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn box labeled 'csv / ec2' outside (left of) the Data Ingestion dashed box; external data source that feeds the first S3 bucket."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (ingestion raw)",
+      "type": "S3",
+      "rationale": "Leftmost S3 icon inside the 'Data Ingestion' dashed container; receives data from the csv/ec2 source."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (ingestion transform)",
+      "type": "Lambda",
+      "rationale": "Top-middle Lambda icon inside the 'Data Ingestion' dashed container; between the two S3 buckets."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (ingestion processed)",
+      "type": "S3",
+      "rationale": "Top-right S3 icon (AWS_Icon_6) inside the 'Data Ingestion' dashed container; receives output from the first Lambda and has an arrow to/from the second Lambda below it."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (indexer)",
+      "type": "Lambda",
+      "rationale": "Bottom-right Lambda icon (AWS_Icon_5) inside the 'Data Ingestion' dashed container; sits below the second S3 bucket and points to OpenSearch."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (ingestion, Graviton2)",
+      "type": "OpenSearch",
+      "rationale": "OpenSearch icon inside the 'Data Ingestion' dashed container, annotated with a Graviton2 chip icon; receives data from the second Lambda."
+    },
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "User",
+      "type": "User",
+      "rationale": "User actor icon drawn outside (left of) the 'Data Retrieval' dashed container; handwritten 'web' and 'mobile' labels next to it."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "FE (Frontend)",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn box labeled 'FE' inside the 'Data Retrieval' dashed container; the user's web traffic goes to it."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "BE (Backend)",
+      "type": "ThirdParty",
+      "rationale": "Hand-drawn box labeled 'BE' inside the 'Data Retrieval' dashed container, at its lower-left next to Amazon RDS; the user's mobile traffic goes to it."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (retrieval, Graviton2)",
+      "type": "OpenSearch",
+      "rationale": "OpenSearch icon (AWS_Icon_4) inside the 'Data Retrieval' dashed container, annotated with a Graviton2 chip icon. No drawn line connects to it."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (retrieval)",
+      "type": "S3",
+      "rationale": "S3 icon (AWS_Icon_3) inside the 'Data Retrieval' dashed container; a short hand-drawn arrow points at it from the right, with no source entity."
+    },
+    {
+      "service": "RDS",
+      "name": "Amazon RDS",
+      "type": "RDS",
+      "rationale": "RDS icon (AWS_Icon_2) inside the 'Data Retrieval' dashed container; connected with arrows to/from the BE box."
+    },
+    {
+      "service": "SES",
+      "name": "Amazon SES",
+      "type": "SES",
+      "rationale": "SES icon (AWS_Icon_1) inside the 'Data Retrieval' dashed container; no drawn line connects to it."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CSV / EC2 source",
+      "target_label": "Amazon S3 (ingestion raw)",
+      "arrow_direction": "forward",
+      "description": "Hand-drawn arrow from the 'csv / ec2' box into the first S3 bucket in Data Ingestion."
+    },
+    {
+      "source_label": "Amazon S3 (ingestion raw)",
+      "target_label": "AWS Lambda (ingestion transform)",
+      "arrow_direction": "forward",
+      "description": "Arrow from the first S3 bucket to the top Lambda."
+    },
+    {
+      "source_label": "AWS Lambda (ingestion transform)",
+      "target_label": "Amazon S3 (ingestion processed)",
+      "arrow_direction": "forward",
+      "description": "Arrow from the top Lambda to the second S3 bucket."
+    },
+    {
+      "source_label": "AWS Lambda (indexer)",
+      "target_label": "Amazon S3 (ingestion processed)",
+      "arrow_direction": "forward",
+      "description": "Short vertical arrow drawn between the lower Lambda and the S3 bucket above it, with the arrowhead pointing up at S3 (the Lambda reads from the bucket)."
+    },
+    {
+      "source_label": "AWS Lambda (indexer)",
+      "target_label": "AWS OpenSearch (ingestion, Graviton2)",
+      "arrow_direction": "forward",
+      "description": "Arrow from the lower Lambda leftwards to OpenSearch."
+    },
+    {
+      "source_label": "User",
+      "target_label": "FE (Frontend)",
+      "arrow_direction": "bidirectional",
+      "description": "Two arrows labeled 'web': one from the User to the FE box and one returning from FE to the User."
+    },
+    {
+      "source_label": "User",
+      "target_label": "BE (Backend)",
+      "arrow_direction": "bidirectional",
+      "description": "Two lines labeled 'mobile': one from the User to the BE box and one returning with its arrowhead at the User."
+    },
+    {
+      "source_label": "BE (Backend)",
+      "target_label": "User",
+      "arrow_direction": "forward",
+      "description": "Additional long arrow from the bottom of the BE box pointing left towards the area below the User."
+    },
+    {
+      "source_label": "BE (Backend)",
+      "target_label": "Amazon RDS",
+      "arrow_direction": "bidirectional",
+      "description": "Several short arrows between the BE box and Amazon RDS, pointing in both directions."
+    }
+  ]
+}

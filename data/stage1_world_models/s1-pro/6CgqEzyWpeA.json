@@ -1,0 +1,174 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "User Devices",
+      "type": "User",
+      "rationale": "Mobile and PC device icons representing the end user."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "AWS service",
+      "rationale": "Purple CloudFront icon at the top left."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "AWS service",
+      "rationale": "Red API Gateway icon."
+    },
+    {
+      "service": "Lambda",
+      "name": "Frontend Lambda",
+      "type": "AWS service",
+      "rationale": "Orange Lambda icon next to API Gateway."
+    },
+    {
+      "service": "SQS",
+      "name": "Request Queue",
+      "type": "AWS service",
+      "rationale": "Top pink SQS icon."
+    },
+    {
+      "service": "SQS",
+      "name": "Response Queue",
+      "type": "AWS service",
+      "rationale": "Bottom pink SQS icon."
+    },
+    {
+      "service": "AutoScaling",
+      "name": "EC2 Auto Scaling",
+      "type": "AWS service",
+      "rationale": "Orange box labeled 'EC2 AUTO SCALING' containing EC2 instances."
+    },
+    {
+      "service": "EC2",
+      "name": "Rendering Instances",
+      "type": "AWS service",
+      "rationale": "EC2 and Spot instance icons drawn inside the Auto Scaling group."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Bucket",
+      "type": "AWS service",
+      "rationale": "Green S3 bucket icon at the top right."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "AWS service",
+      "rationale": "Pink Step Functions icon at the bottom left."
+    },
+    {
+      "service": "Lambda",
+      "name": "Scaling Lambda",
+      "type": "AWS service",
+      "rationale": "Orange Lambda icon above Step Functions."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch Events",
+      "type": "AWS service",
+      "rationale": "Pink CloudWatch icon at the bottom right."
+    },
+    {
+      "service": "Lambda",
+      "name": "Spot Interruption Lambda",
+      "type": "AWS service",
+      "rationale": "Orange Lambda icon above CloudWatch."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User Devices",
+      "target_label": "API Gateway",
+      "arrow_direction": "directed",
+      "description": "Green arrow from User Devices to API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Frontend Lambda",
+      "arrow_direction": "directed",
+      "description": "Green arrow from API Gateway to Frontend Lambda."
+    },
+    {
+      "source_label": "Frontend Lambda",
+      "target_label": "Request Queue",
+      "arrow_direction": "directed",
+      "description": "Green arrow from Frontend Lambda to Request Queue."
+    },
+    {
+      "source_label": "Request Queue",
+      "target_label": "EC2 Auto Scaling",
+      "arrow_direction": "directed",
+      "description": "Green arrow from Request Queue to EC2 Auto Scaling."
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "Response Queue",
+      "arrow_direction": "directed",
+      "description": "Green arrow from EC2 Auto Scaling to Response Queue."
+    },
+    {
+      "source_label": "Response Queue",
+      "target_label": "Frontend Lambda",
+      "arrow_direction": "directed",
+      "description": "Green arrow from Response Queue to Frontend Lambda."
+    },
+    {
+      "source_label": "Frontend Lambda",
+      "target_label": "User Devices",
+      "arrow_direction": "directed",
+      "description": "Green arrow from Frontend Lambda to User Devices, labeled 'playlist'."
+    },
+    {
+      "source_label": "User Devices",
+      "target_label": "CloudFront",
+      "arrow_direction": "directed",
+      "description": "Green arrow from User Devices to CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3 Bucket",
+      "arrow_direction": "directed",
+      "description": "Green arrow from CloudFront to S3 Bucket."
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "S3 Bucket",
+      "arrow_direction": "directed",
+      "description": "Green arrow from EC2 Auto Scaling to S3 Bucket."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Scaling Lambda",
+      "arrow_direction": "directed",
+      "description": "Green arrow from Step Functions to Scaling Lambda."
+    },
+    {
+      "source_label": "Scaling Lambda",
+      "target_label": "EC2 Auto Scaling",
+      "arrow_direction": "directed",
+      "description": "Green arrow from Scaling Lambda to EC2 Auto Scaling."
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "CloudWatch Events",
+      "arrow_direction": "directed",
+      "description": "Green arrow from EC2 Auto Scaling to CloudWatch Events."
+    },
+    {
+      "source_label": "CloudWatch Events",
+      "target_label": "Spot Interruption Lambda",
+      "arrow_direction": "directed",
+      "description": "Green arrow from CloudWatch Events to Spot Interruption Lambda."
+    },
+    {
+      "source_label": "Spot Interruption Lambda",
+      "target_label": "EC2 Auto Scaling",
+      "arrow_direction": "directed",
+      "description": "Green arrow from Spot Interruption Lambda to EC2 Auto Scaling."
+    }
+  ]
+}

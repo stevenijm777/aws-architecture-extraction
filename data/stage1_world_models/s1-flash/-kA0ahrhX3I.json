@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Security Engineers",
+      "type": "actor",
+      "rationale": "Visible on the left side inside the main AWS Account container."
+    },
+    {
+      "service": "QuickSight",
+      "name": "Amazon QuickSight",
+      "type": "service",
+      "rationale": "Visible at bottom left inside the main AWS Account container."
+    },
+    {
+      "service": "Athena",
+      "name": "Amazon Athena",
+      "type": "service",
+      "rationale": "Visible at middle top inside the main AWS Account container."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Central)",
+      "type": "service",
+      "rationale": "Central bucket icon inside the main AWS Account container receiving findings."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "MySQL",
+      "type": "database",
+      "rationale": "Visible below the central S3 bucket inside the main AWS Account container."
+    },
+    {
+      "service": "Glue",
+      "name": "AWS Glue",
+      "type": "service",
+      "rationale": "Visible at bottom center-right inside the main AWS Account container."
+    },
+    {
+      "service": "Macie",
+      "name": "Amazon Macie (Central)",
+      "type": "service",
+      "rationale": "Visible at middle right inside the main AWS Account container."
+    },
+    {
+      "service": "Macie",
+      "name": "Amazon Macie (Top Right)",
+      "type": "service",
+      "rationale": "Visible inside the top-right AWS Account container."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon Simple Storage Service (Top Right)",
+      "type": "service",
+      "rationale": "Visible inside the top-right AWS Account container."
+    },
+    {
+      "service": "Macie",
+      "name": "Amazon Macie (Bottom Right)",
+      "type": "service",
+      "rationale": "Visible inside the bottom-right AWS Account container."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon Simple Storage Service (Bottom Right)",
+      "type": "service",
+      "rationale": "Visible inside the bottom-right AWS Account container."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Amazon Macie (Central)",
+      "target_label": "Amazon S3 (Central)",
+      "arrow_direction": "target",
+      "description": "Yellow drawn arrow from Amazon Macie pointing to the central S3 findings bucket."
+    },
+    {
+      "source_label": "Amazon Athena",
+      "target_label": "Amazon S3 (Central)",
+      "arrow_direction": "target",
+      "description": "Yellow drawn arrow pointing from Amazon Athena to the central S3 bucket."
+    },
+    {
+      "source_label": "Amazon QuickSight",
+      "target_label": "Amazon S3 (Central)",
+      "arrow_direction": "target",
+      "description": "Yellow drawn arrow pointing from Amazon QuickSight to the central S3 bucket."
+    },
+    {
+      "source_label": "Amazon S3 (Central)",
+      "target_label": "MySQL",
+      "arrow_direction": "bidirectional",
+      "description": "Yellow double-headed arrow connecting the central Amazon S3 bucket and MySQL database."
+    }
+  ]
+}

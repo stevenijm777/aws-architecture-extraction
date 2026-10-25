@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "Icon representing end users connecting to the application"
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "service",
+      "rationale": "Amazon CloudFront content delivery network icon"
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Amazon S3 bucket icon for storing web content"
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "service",
+      "rationale": "Amazon API Gateway icon handling REST requests"
+    },
+    {
+      "service": "Lambda",
+      "name": "Authorizer Lambda",
+      "type": "compute",
+      "rationale": "AWS Lambda icon labeled AUTHORIZER used for request authorization"
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "compute",
+      "rationale": "Amazon EC2 icon for backend processing"
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "AWS Lambda compute service icon for core application logic"
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "Amazon DynamoDB database icon for persistence"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "CloudFront",
+      "arrow_direction": "bidirectional",
+      "description": "User requests route to CloudFront CDN and receive responses"
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3",
+      "arrow_direction": "pointing_to_target",
+      "description": "CloudFront fetches static web content from S3"
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "API Gateway",
+      "arrow_direction": "pointing_to_target",
+      "description": "CloudFront routes dynamic API calls to API Gateway"
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Authorizer Lambda",
+      "arrow_direction": "pointing_to_target",
+      "description": "API Gateway invokes Authorizer Lambda for token validation"
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "pointing_to_target",
+      "description": "API Gateway invokes backend Lambda function"
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "EC2",
+      "arrow_direction": "pointing_to_target",
+      "description": "Lambda communicates with backend EC2 instances"
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "pointing_to_target",
+      "description": "Lambda performs queries and updates on DynamoDB"
+    }
+  ]
+}

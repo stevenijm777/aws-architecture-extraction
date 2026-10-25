@@ -116,6 +116,36 @@ afirmación es "no distinguible del ruido", que es más débil que "igual".*
 
 ---
 
+## Ampliación de octubre de 2026
+
+Siete experimentos más sobre el panel de 30, cada uno con su notebook en
+[`notebooks/hipotesis/`](notebooks/hipotesis/). Ninguno gasta llamadas: leen las corridas
+guardadas en `results/`.
+
+| | Qué se midió | Resultado |
+|---|---|---|
+| H1 | Cambiar el modelo de la etapa 2 con la misma transcripción manual | Flash, Pro y Claude quedan entre 59,80 y 61,27 de F1 de aristas; Gemini 4 Argon, medido después, en 60,40 (`results/pro_vs_flash/argon_gemini-4-argon_stage1-manual/`) |
+| H2 | Un modelo más fuerte con el ground truth como entrada | Claude iguala a Flash (~83); Pro cae a ~70 |
+| H3 | Qué aristas pierde la etapa 2 con la respuesta delante | Retornos y pares repetidos; las aristas simples pasan |
+| H4 | Quitar la pizarra y el audio con el ground truth como entrada | Flash no cambia; Pro sube 16 puntos |
+| H5 | Por qué cae Pro, y su ruido entre corridas | Rehace el grafo desde la pizarra y el audio; se repite |
+| H6 | Cuánto lee la etapa 1 con cada modelo, con y sin audio | Seis lecturas automáticas entre 50,6 y 53,3; la humana, 57,6 |
+| H7 | Un prompt que declara autoritativas las conexiones recibidas (V9) | 100 con el ground truth como entrada y sin efecto en producción. Con V9 en producción, Pro, Claude y Argon quedan en 57,52, 56,18 y 59,19 (`results/prompt_v9/`, `results/claude_produccion_v9/`) |
+
+Las corridas están en `results/pro_vs_flash/` (Gemini), `results/claude*/` (Claude),
+`results/prompt_v9/`, `results/stage1_vs_manual/` y `results/permisivo_semana/`; los
+prompts nuevos, en `prompts/` con su hash en `MANIFEST.json`. Los notebooks se ejecutan
+con el ground truth bajado o apuntando `CLOUDSCAPE_GT` a una copia local:
+
+```bash
+CLOUDSCAPE_GT=data/cloudscape_gt python scripts/utils/ejecutar_notebooks.py notebooks/hipotesis/H*.ipynb
+```
+
+Las pizarras no se redistribuyen, así que las figuras de ejemplo muestran un aviso en su
+lugar.
+
+---
+
 ## Reproducir
 
 **Toda cifra del artículo sale de los quince notebooks de `notebooks/`, y ninguno gasta
@@ -193,8 +223,10 @@ la industria.
 
 ## Limitaciones declaradas
 
-- **Una sola API comercial.** Todo se midió sobre un modelo; el no-determinismo
-  reportado no se generaliza a otros proveedores sin volver a medirlo.
+- **Otros modelos, solo en el panel de 30.** Los resultados sobre las 321 arquitecturas
+  son de Gemini 3.6 Flash. Gemini 3.1 Pro, Claude Opus 5.5 y Gemini 4 Argon se midieron
+  sobre el panel, varias condiciones con una sola corrida, y a Claude no se le puede fijar
+  la temperatura.
 - **La consistencia del ground truth no está verificada.** No hay acuerdo
   inter-anotador (Fleiss's kappa) sobre Cloudscape, así que todo F1 se mide contra una
   referencia cuya consistencia interna se desconoce. No es una carencia sólo nuestra:
@@ -264,8 +296,10 @@ Es la fuente de dos limitaciones que el trabajo declara:
 ## Estructura
 
 ```
-notebooks/  los quince notebooks que producen cada cifra del artículo
-data/       grafos generados, world models transcritos a mano, y cómo bajar el GT
+notebooks/  los quince notebooks que producen cada cifra del artículo,
+            y en hipotesis/ los siete de la ampliación de octubre de 2026
+data/       grafos generados, world models transcritos a mano y leídos por cada
+            modelo (stage1_world_models/), y cómo bajar el GT
 prompts/    los prompts de las dos etapas, con SHA-256 de cada uno
 results/    corridas de evaluación, ablación, piso de ruido
 scripts/    evaluación, ablación, y la actualización de Santillán y Abad

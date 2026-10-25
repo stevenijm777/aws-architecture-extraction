@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerDeveloper",
+      "name": "CLI",
+      "type": "actor",
+      "rationale": "Developer CLI user icon on the left side of the diagram."
+    },
+    {
+      "service": "UserConsumerWeb",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "Group of users icon on the bottom-left side of the diagram."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DYNAMO DB",
+      "type": "database",
+      "rationale": "DynamoDB icon situated at the top middle of the diagram."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Top Left",
+      "type": "compute",
+      "rationale": "EC2 compute instance connected to CLI, DynamoDB, and SQS."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "queue",
+      "rationale": "SQS queue icon located in the center between two EC2 instances."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Top Right",
+      "type": "compute",
+      "rationale": "EC2 compute instance connected to SQS and Lambda."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Bottom",
+      "type": "compute",
+      "rationale": "EC2 compute instance connected to Users and Lambda."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "compute",
+      "rationale": "Lambda serverless function icon located on the far right side."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CLI",
+      "target_label": "EC2 Top Left",
+      "arrow_direction": "forward",
+      "description": "CLI interacts with the top-left EC2 instance."
+    },
+    {
+      "source_label": "EC2 Top Left",
+      "target_label": "DYNAMO DB",
+      "arrow_direction": "forward",
+      "description": "Top-left EC2 instance writes or reads to DynamoDB."
+    },
+    {
+      "source_label": "EC2 Top Left",
+      "target_label": "SQS",
+      "arrow_direction": "forward",
+      "description": "Top-left EC2 instance sends messages to SQS queue."
+    },
+    {
+      "source_label": "EC2 Top Right",
+      "target_label": "SQS",
+      "arrow_direction": "forward",
+      "description": "Top-right EC2 instance polls or sends messages to SQS."
+    },
+    {
+      "source_label": "EC2 Top Right",
+      "target_label": "LAMBDA",
+      "arrow_direction": "forward",
+      "description": "Top-right EC2 instance triggers or communicates with Lambda across the boundary."
+    },
+    {
+      "source_label": "Users",
+      "target_label": "EC2 Bottom",
+      "arrow_direction": "forward",
+      "description": "Users send requests to the bottom EC2 instance."
+    },
+    {
+      "source_label": "EC2 Bottom",
+      "target_label": "LAMBDA",
+      "arrow_direction": "forward",
+      "description": "Bottom EC2 instance connects to Lambda across the boundary."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "DEVELOPER",
+      "type": "actor",
+      "rationale": "Developer actor initiating code updates shown on the bottom left."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "GIT",
+      "type": "third_party",
+      "rationale": "Git repository hosting code and webhooks on the left side."
+    },
+    {
+      "service": "EKS",
+      "name": "LAGOON EKS",
+      "type": "service",
+      "rationale": "Lagoon deployment platform running inside an EKS cluster on the left side."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "service",
+      "rationale": "Target hosting EKS cluster shown at the top center-right."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "service",
+      "rationale": "Base EC2 instance infrastructure managed by EKS."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 SPOT",
+      "type": "service",
+      "rationale": "EC2 Spot instances used for non-production environments."
+    },
+    {
+      "service": "Aurora",
+      "name": "AURORA R6G",
+      "type": "database",
+      "rationale": "Amazon Aurora database deployed on Graviton2 R6g instances."
+    },
+    {
+      "service": "EBS",
+      "name": "EBS GP3",
+      "type": "storage",
+      "rationale": "Amazon EBS GP3 storage volume."
+    },
+    {
+      "service": "EFS",
+      "name": "EFS",
+      "type": "storage",
+      "rationale": "Amazon EFS shared file storage."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "DEVELOPER",
+      "target_label": "GIT",
+      "arrow_direction": "forward",
+      "description": "Developer pushes code updates to Git repository."
+    },
+    {
+      "source_label": "GIT",
+      "target_label": "LAGOON EKS",
+      "arrow_direction": "forward",
+      "description": "Git webhooks trigger deployment logic in Lagoon on EKS."
+    },
+    {
+      "source_label": "LAGOON EKS",
+      "target_label": "EKS",
+      "arrow_direction": "forward",
+      "description": "Lagoon provisions workloads onto the target EKS cluster."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2",
+      "arrow_direction": "forward",
+      "description": "EKS cluster runs workloads on standard EC2 instances."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2 SPOT",
+      "arrow_direction": "forward",
+      "description": "EKS cluster runs workloads on EC2 Spot instances."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "AURORA R6G",
+      "arrow_direction": "forward",
+      "description": "EC2 workloads connect to Aurora R6g database."
+    },
+    {
+      "source_label": "EC2 SPOT",
+      "target_label": "EBS GP3",
+      "arrow_direction": "forward",
+      "description": "EC2 Spot workloads connect to EBS GP3 volume storage."
+    },
+    {
+      "source_label": "EC2 SPOT",
+      "target_label": "EFS",
+      "arrow_direction": "forward",
+      "description": "EC2 Spot workloads connect to EFS file system."
+    }
+  ]
+}

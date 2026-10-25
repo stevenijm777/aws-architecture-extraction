@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "AWS",
+      "name": "Collect Kinesis Data Streams",
+      "type": "KinesisDataStream",
+      "rationale": "Top-left Kinesis Data Streams icon labeled 'COLLECT', used for ingesting real-time security event streams."
+    },
+    {
+      "service": "AWS",
+      "name": "Neptune",
+      "type": "Neptune",
+      "rationale": "Center Neptune icon, used as the primary graph database for resource exploration."
+    },
+    {
+      "service": "AWS",
+      "name": "Elasticsearch",
+      "type": "OpenSearch",
+      "rationale": "Top-right icon labeled 'ELASTICSEARCH', used as a backing store for search and aggregations. Mapped to OpenSearch."
+    },
+    {
+      "service": "AWS",
+      "name": "DynamoDB",
+      "type": "DynamoDB",
+      "rationale": "Bottom-right DynamoDB icon, used as a backing store and to persist security violations."
+    },
+    {
+      "service": "AWS",
+      "name": "Rules Kinesis Data Streams",
+      "type": "KinesisDataStream",
+      "rationale": "Bottom-left Kinesis Data Streams icon labeled 'RULES', used for the rule execution pipeline."
+    },
+    {
+      "service": "AWS",
+      "name": "CloudWatch",
+      "type": "CloudWatch",
+      "rationale": "Far-right CloudWatch icon, collects metrics from Neptune and Elasticsearch to determine shard capacity."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Shard",
+      "type": "ThirdParty",
+      "rationale": "Box labeled 'SHARD', represents the custom sharder service that load balances data."
+    },
+    {
+      "service": "AWS",
+      "name": "Email",
+      "type": "SES",
+      "rationale": "Envelope icon representing real-time email notifications."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Slack",
+      "type": "ThirdParty",
+      "rationale": "Slack logo representing real-time Slack notifications."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Collect Kinesis Data Streams",
+      "target_label": "Neptune",
+      "arrow_direction": "down-right",
+      "description": "Publishes 50M+ resources into the Neptune graph database."
+    },
+    {
+      "source_label": "Collect Kinesis Data Streams",
+      "target_label": "Rules Kinesis Data Streams",
+      "arrow_direction": "down",
+      "description": "Propagates incoming events and resource changes to the rule execution pipeline."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "Elasticsearch",
+      "arrow_direction": "up-right",
+      "description": "Syncs data to the Elasticsearch backing store."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "CloudWatch",
+      "arrow_direction": "right",
+      "description": "Sends metrics to CloudWatch."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "DynamoDB",
+      "arrow_direction": "down-right",
+      "description": "Syncs data to the DynamoDB backing store."
+    },
+    {
+      "source_label": "Elasticsearch",
+      "target_label": "CloudWatch",
+      "arrow_direction": "down-right",
+      "description": "Sends metrics to CloudWatch."
+    },
+    {
+      "source_label": "CloudWatch",
+      "target_label": "Shard",
+      "arrow_direction": "up",
+      "description": "Provides metrics to the Shard service to determine capacity."
+    },
+    {
+      "source_label": "Shard",
+      "target_label": "Collect Kinesis Data Streams",
+      "arrow_direction": "left",
+      "description": "Flows back decisions to load balance data at the collection front."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "Neptune",
+      "arrow_direction": "up-right",
+      "description": "Exercises rules over the Neptune graph database."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "DynamoDB",
+      "arrow_direction": "right",
+      "description": "Persists detected security violations."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "Email",
+      "arrow_direction": "right",
+      "description": "Sends real-time email notifications."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "Slack",
+      "arrow_direction": "down-right",
+      "description": "Sends real-time Slack notifications."
+    }
+  ]
+}

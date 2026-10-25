@@ -1,0 +1,156 @@
+{
+  "entities": [
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "AWS",
+      "rationale": "Icon at top center labeled CLOUDFRONT; distribution serving the static website and holding the certificate."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Sanofi Data Scientists",
+      "type": "User",
+      "rationale": "Group-of-users icon at top right; data scientists accessing the portal via CloudFront."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Sanofi SSO",
+      "type": "ThirdParty",
+      "rationale": "Box labeled SANOFI SSO at top left; external corporate identity provider federated with Cognito."
+    },
+    {
+      "service": "Cognito",
+      "name": "Cognito",
+      "type": "AWS",
+      "rationale": "Icon labeled COGNITO; authenticates users with identity federation to Sanofi SSO."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Static Website",
+      "type": "AWS",
+      "rationale": "Green bucket icon in the center row (unlabeled); hosts the static website portal."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "AWS",
+      "rationale": "Icon labeled API GATEWAY; dynamic part of the portal."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "AWS",
+      "rationale": "Icon labeled DYNAMO DB; stores user metadata and traceability of actions."
+    },
+    {
+      "service": "ServiceCatalog",
+      "name": "Service Catalog",
+      "type": "AWS",
+      "rationale": "Icon labeled SERVICE CATALOG; portfolio of products (SageMaker, RStudio) provisioned via CloudFormation."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "AWS",
+      "rationale": "Lambda icon; functions calling the Translate and Comprehend Medical SDKs."
+    },
+    {
+      "service": "EC2",
+      "name": "R Studio",
+      "type": "AWS",
+      "rationale": "EC2-style icon labeled R STUDIO; RStudio product provisioned through Service Catalog."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "AWS",
+      "rationale": "Icon labeled SAGEMAKER; encrypted per-user notebooks provisioned through Service Catalog."
+    },
+    {
+      "service": "Translate",
+      "name": "Translate",
+      "type": "AWS",
+      "rationale": "Icon labeled TRANSLATE; bulk translation of raw files invoked by Lambda."
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend Medical",
+      "type": "AWS",
+      "rationale": "Icon labeled COMPREHEND MEDICAL; entity identification in raw files and language detection, invoked by Lambda."
+    },
+    {
+      "service": "S3",
+      "name": "Data Lake",
+      "type": "AWS",
+      "rationale": "Bucket icon at the bottom labeled DATA LAKE (partly hidden by subtitles); sensitive data and per-user home buckets. No drawn lines to it are visible."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Sanofi Data Scientists",
+      "target_label": "CloudFront",
+      "arrow_direction": "bidirectional",
+      "description": "Curved double-headed arrow between the users and CloudFront; users access the portal."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3 Static Website",
+      "arrow_direction": "bidirectional",
+      "description": "Curved double-headed arrow; CloudFront serves the static website hosted on S3."
+    },
+    {
+      "source_label": "Sanofi SSO",
+      "target_label": "Cognito",
+      "arrow_direction": "bidirectional",
+      "description": "Vertical double-headed arrow; identity federation between Sanofi SSO and Cognito."
+    },
+    {
+      "source_label": "Cognito",
+      "target_label": "S3 Static Website",
+      "arrow_direction": "bidirectional",
+      "description": "Horizontal double-headed arrow; portal user authentication."
+    },
+    {
+      "source_label": "S3 Static Website",
+      "target_label": "API Gateway",
+      "arrow_direction": "bidirectional",
+      "description": "Horizontal double-headed arrow; the portal calls the dynamic API."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "DynamoDB",
+      "arrow_direction": "bidirectional",
+      "description": "Horizontal double-headed arrow; user metadata and traceability stored in and read from DynamoDB."
+    },
+    {
+      "source_label": "S3 Static Website",
+      "target_label": "Service Catalog",
+      "arrow_direction": "bidirectional",
+      "description": "Vertical double-headed arrow; users provision products from the portal."
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "R Studio",
+      "arrow_direction": "bidirectional",
+      "description": "Diagonal arrow from Service Catalog down-left to R Studio; provisions the RStudio product."
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "SageMaker",
+      "arrow_direction": "bidirectional",
+      "description": "Curved arrow from Service Catalog down to SageMaker; provisions SageMaker notebooks."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Translate",
+      "arrow_direction": "bidirectional",
+      "description": "Vertical double-headed arrow; Lambda calls the Translate SDK."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Comprehend Medical",
+      "arrow_direction": "bidirectional",
+      "description": "Diagonal double-headed arrow; Lambda calls the Comprehend Medical SDK."
+    }
+  ]
+}

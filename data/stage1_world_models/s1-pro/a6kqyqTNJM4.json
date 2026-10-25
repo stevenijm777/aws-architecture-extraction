@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWeb",
+      "name": "USER",
+      "type": "Actor",
+      "rationale": "Represents the end users accessing the platform, generating 300k requests per minute."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CLOUDFRONT",
+      "type": "AWS Service",
+      "rationale": "CDN used to serve customers and route traffic."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS Service",
+      "rationale": "Cost-efficient storage for static content and images."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "AWS Service",
+      "rationale": "Intelligent edge routing to decide traffic origin and device."
+    },
+    {
+      "service": "ELB",
+      "name": "LOAD BALANCER",
+      "type": "AWS Service",
+      "rationale": "Routes traffic between frontend/backend and legacy/new microservices."
+    },
+    {
+      "service": "EC2",
+      "name": "LEGACY",
+      "type": "AWS Service",
+      "rationale": "Monolithic legacy systems hosted on EC2."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "AWS Service",
+      "rationale": "Core for microservices, hosting both backend and frontend."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "MONGO/KAFKA",
+      "type": "Third Party Service",
+      "rationale": "Self-managed MongoDB and Kafka for NoSQL and event-driven architecture."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "AWS Service",
+      "rationale": "Managed relational database for services requiring SQL transactions."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "AWS Service",
+      "rationale": "Hosts internal monitoring tools like Prometheus and ELK stack."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CLOUDWATCH",
+      "type": "AWS Service",
+      "rationale": "Native AWS monitoring service for logs and metrics."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "USER",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "directed",
+      "description": "User traffic is directed to CloudFront."
+    },
+    {
+      "source_label": "CLOUDFRONT",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "CloudFront fetches static content from S3."
+    },
+    {
+      "source_label": "CLOUDFRONT",
+      "target_label": "LOAD BALANCER",
+      "arrow_direction": "directed",
+      "description": "CloudFront forwards dynamic requests to the Load Balancer."
+    },
+    {
+      "source_label": "LAMBDA",
+      "target_label": "CLOUDFRONT",
+      "arrow_direction": "directed",
+      "description": "Lambda@Edge provides intelligent routing logic for CloudFront."
+    },
+    {
+      "source_label": "LOAD BALANCER",
+      "target_label": "LEGACY",
+      "arrow_direction": "directed",
+      "description": "Load Balancer routes some traffic to legacy monolithic systems."
+    },
+    {
+      "source_label": "LOAD BALANCER",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "Load Balancer routes traffic to new microservices on EKS."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "MONGO/KAFKA",
+      "arrow_direction": "directed",
+      "description": "Microservices on EKS interact with self-managed MongoDB and Kafka."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "RDS",
+      "arrow_direction": "directed",
+      "description": "Microservices on EKS interact with RDS for transactional data."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "LOAD BALANCER",
+      "arrow_direction": "directed",
+      "description": "Monitoring tools on EC2 monitor the Load Balancer traffic."
+    },
+    {
+      "source_label": "CLOUDWATCH",
+      "target_label": "EC2",
+      "arrow_direction": "directed",
+      "description": "CloudWatch integrates with the monitoring stack on EC2."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDrone",
+      "name": "Drone",
+      "type": "UserCompanyDrone",
+      "rationale": "Represents the drones flown to capture well pad imagery."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "3rd Party Software",
+      "type": "ThirdParty",
+      "rationale": "Third-party computer/server that processes and stores drone imagery."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch Event",
+      "type": "CloudWatch",
+      "rationale": "Triggers the Step Functions on a scheduled basis."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "StepFunctions",
+      "rationale": "Orchestrates the Lambda functions."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Executes tasks such as checking for new images, transferring them, and creating raster proxies."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Stores the image files in the AWS environment."
+    },
+    {
+      "service": "StorageGateway",
+      "name": "Storage Gateway",
+      "type": "StorageGateway",
+      "rationale": "Allows on-premise software to read directly from the S3 bucket."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Prem Server",
+      "type": "OnPremDC",
+      "rationale": "Local server running mapping software. Contained within the On-Prem Environment box."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Prem Database",
+      "type": "OnPremDC",
+      "rationale": "Local database storing raster proxies. Contained within the On-Prem Environment box."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "On-Prem Environment",
+      "type": "OnPremDC",
+      "rationale": "Solid box representing the on-premise data center, containing the Server and Database."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Drone",
+      "target_label": "3rd Party Software",
+      "arrow_direction": "down",
+      "description": "Drones load imagery into the third-party software."
+    },
+    {
+      "source_label": "CloudWatch Event",
+      "target_label": "Step Functions",
+      "arrow_direction": "down",
+      "description": "CloudWatch event triggers the Step Functions."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Lambda",
+      "arrow_direction": "right",
+      "description": "Step Functions calls Lambda functions."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "3rd Party Software",
+      "arrow_direction": "left",
+      "description": "Lambda calls the third-party software via API to check for new images."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "S3",
+      "arrow_direction": "up-left",
+      "description": "Lambda transfers images to S3."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "On-Prem Database",
+      "arrow_direction": "down-right",
+      "description": "Lambda creates and stores raster proxies in the local database."
+    },
+    {
+      "source_label": "On-Prem Server",
+      "target_label": "Storage Gateway",
+      "arrow_direction": "left",
+      "description": "On-prem server accesses images via Storage Gateway."
+    },
+    {
+      "source_label": "Storage Gateway",
+      "target_label": "S3",
+      "arrow_direction": "left",
+      "description": "Storage Gateway retrieves images from S3."
+    },
+    {
+      "source_label": "3rd Party Software",
+      "target_label": "S3",
+      "arrow_direction": "up-right",
+      "description": "Images are transferred from the third-party software to S3."
+    }
+  ]
+}

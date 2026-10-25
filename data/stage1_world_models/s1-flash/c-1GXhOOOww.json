@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Tenant",
+      "type": "actor",
+      "rationale": "Stick figure on top left representing the tenant onboarding and management user."
+    },
+    {
+      "service": "User",
+      "name": "Customer",
+      "type": "actor",
+      "rationale": "Stick figure on bottom left representing the end customer purchasing or checking in."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CDN",
+      "type": "cdn",
+      "rationale": "Dashed vertical container labelled CDN acting as the entry edge layer."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "AWS S3 icon at top middle position (AWS_Icon_6)."
+    },
+    {
+      "service": "AppSync",
+      "name": "AppSync",
+      "type": "graphql",
+      "rationale": "AWS AppSync icon in center left position (AWS_Icon_5)."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "api",
+      "rationale": "AWS API Gateway icon at bottom left position (AWS_Icon_1)."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "AWS Lambda icon in center position (AWS_Icon_3)."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "AWS DynamoDB icon at center right position (AWS_Icon_4)."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "queue",
+      "rationale": "AWS SQS icon at bottom right position (AWS_Icon_2)."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Tenant",
+      "target_label": "CDN",
+      "arrow_direction": "right",
+      "description": "Tenant user sends onboarding web requests through CDN."
+    },
+    {
+      "source_label": "Customer",
+      "target_label": "CDN",
+      "arrow_direction": "right",
+      "description": "Customer sends booking/check-in requests through CDN."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "S3",
+      "arrow_direction": "both",
+      "description": "CDN serves static web content and assets stored in S3."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "AppSync",
+      "arrow_direction": "right",
+      "description": "CDN forwards GraphQL requests to AppSync gateway."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "API Gateway",
+      "arrow_direction": "right",
+      "description": "CDN forwards REST endpoint requests to API Gateway."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "Lambda",
+      "arrow_direction": "right",
+      "description": "AppSync invokes Lambda resolvers for business logic."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "DynamoDB",
+      "arrow_direction": "right",
+      "description": "AppSync uses direct pipeline resolvers connecting directly to DynamoDB."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "right",
+      "description": "API Gateway routes incoming API requests to Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "both",
+      "description": "Lambda queries and updates partitioned tenant data in DynamoDB."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "down",
+      "description": "Lambda places asynchronous tasks and post-experience messages into SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Lambda",
+      "arrow_direction": "up",
+      "description": "SQS messages trigger background reprocessing in Lambda."
+    }
+  ]
+}

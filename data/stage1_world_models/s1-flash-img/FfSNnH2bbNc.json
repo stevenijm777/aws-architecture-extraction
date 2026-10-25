@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerSatellite",
+      "name": "Satellite",
+      "type": "user",
+      "rationale": "Visible satellite icon drawn at the top left sending data into EC2 Spot"
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot",
+      "type": "compute",
+      "rationale": "Visible EC2 Spot icon on the left side"
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Visible S3 bucket icon in the top center"
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "Visible RDS database icon in the bottom center"
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ElastiCache",
+      "type": "database",
+      "rationale": "Visible ElastiCache icon at the top right"
+    },
+    {
+      "service": "Fargate",
+      "name": "AWS Fargate",
+      "type": "compute",
+      "rationale": "Visible AWS Fargate icon in the middle right"
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "Visible Lambda icon at the bottom right"
+    },
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "Users",
+      "type": "user",
+      "rationale": "Visible user group icon on the right side"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Satellite",
+      "target_label": "EC2 Spot",
+      "arrow_direction": "pointing_to_target",
+      "description": "Arrow pointing from Satellite to EC2 Spot"
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "Bidirectional arrow connecting EC2 Spot and S3"
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "RDS",
+      "arrow_direction": "bidirectional",
+      "description": "Bidirectional arrow connecting EC2 Spot and RDS"
+    },
+    {
+      "source_label": "S3",
+      "target_label": "AWS Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Bidirectional arrow connecting S3 and AWS Fargate"
+    },
+    {
+      "source_label": "RDS",
+      "target_label": "AWS Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Bidirectional arrow connecting RDS and AWS Fargate"
+    },
+    {
+      "source_label": "RDS",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "Bidirectional arrow connecting RDS and Lambda"
+    },
+    {
+      "source_label": "ElastiCache",
+      "target_label": "AWS Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Bidirectional arrow connecting ElastiCache and AWS Fargate"
+    },
+    {
+      "source_label": "AWS Fargate",
+      "target_label": "Users",
+      "arrow_direction": "bidirectional",
+      "description": "Bidirectional arrow connecting AWS Fargate and Users"
+    }
+  ]
+}

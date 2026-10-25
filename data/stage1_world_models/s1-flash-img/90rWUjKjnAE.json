@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "DEVELOPER",
+      "type": "Actor",
+      "rationale": "Visible user icon on the bottom left labeled DEVELOPER."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "GIT",
+      "type": "ThirdParty",
+      "rationale": "Visible code repository icon labeled GIT above DEVELOPER."
+    },
+    {
+      "service": "EKS",
+      "name": "LAGOON EKS",
+      "type": "Compute",
+      "rationale": "Visible EKS icon labeled LAGOON EKS on the upper left side."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "Compute",
+      "rationale": "Visible top-level EKS cluster icon on the right side of the dashed divider."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "Compute",
+      "rationale": "Visible EC2 instances icon beneath EKS on the left side."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 SPOT",
+      "type": "Compute",
+      "rationale": "Visible EC2 Spot instances icon beneath EKS on the right side."
+    },
+    {
+      "service": "Aurora",
+      "name": "AURORA R6G",
+      "type": "Database",
+      "rationale": "Visible Aurora database icon under EC2."
+    },
+    {
+      "service": "EBS",
+      "name": "EBS GP3",
+      "type": "Storage",
+      "rationale": "Visible EBS icon between Aurora and EFS under EC2 and EC2 Spot."
+    },
+    {
+      "service": "EFS",
+      "name": "EFS",
+      "type": "Storage",
+      "rationale": "Visible EFS storage icon under EC2 Spot."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "DEVELOPER",
+      "target_label": "GIT",
+      "arrow_direction": "FORWARD",
+      "description": "Upward arrow from DEVELOPER to GIT."
+    },
+    {
+      "source_label": "GIT",
+      "target_label": "LAGOON EKS",
+      "arrow_direction": "FORWARD",
+      "description": "Rightward arrow from GIT to LAGOON EKS."
+    },
+    {
+      "source_label": "LAGOON EKS",
+      "target_label": "EKS",
+      "arrow_direction": "FORWARD",
+      "description": "Rightward arrow crossing the dashed vertical divider from LAGOON EKS to production EKS."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2",
+      "arrow_direction": "FORWARD",
+      "description": "Line pointing down-left from EKS to EC2."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2 SPOT",
+      "arrow_direction": "FORWARD",
+      "description": "Line pointing down-right from EKS to EC2 SPOT."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "AURORA R6G",
+      "arrow_direction": "FORWARD",
+      "description": "Downward arrow from EC2 to AURORA R6G."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "EBS GP3",
+      "arrow_direction": "FORWARD",
+      "description": "Downward arrow from EC2 to EBS GP3."
+    },
+    {
+      "source_label": "EC2 SPOT",
+      "target_label": "EBS GP3",
+      "arrow_direction": "FORWARD",
+      "description": "Downward-left arrow from EC2 SPOT to EBS GP3."
+    },
+    {
+      "source_label": "EC2 SPOT",
+      "target_label": "EFS",
+      "arrow_direction": "FORWARD",
+      "description": "Downward-right arrow from EC2 SPOT to EFS."
+    }
+  ]
+}

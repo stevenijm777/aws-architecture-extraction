@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "User_Top",
+      "type": "actor",
+      "rationale": "Top stick figure representing a user interacting with the system."
+    },
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "User_Bottom",
+      "type": "actor",
+      "rationale": "Bottom stick figure representing a user interacting with the system."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CDN",
+      "type": "cloud service",
+      "rationale": "Dashed lines labeled 'CDN' representing a Content Delivery Network layer."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "cloud service",
+      "rationale": "AWS S3 icon labeled 'S3'."
+    },
+    {
+      "service": "AppSync",
+      "name": "AppSync",
+      "type": "cloud service",
+      "rationale": "AWS AppSync icon labeled 'APPSYNC'."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "cloud service",
+      "rationale": "AWS API Gateway icon labeled 'API GATEWAY'."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "cloud service",
+      "rationale": "AWS Lambda icon labeled 'LAMBDA'."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "cloud service",
+      "rationale": "AWS DynamoDB icon labeled 'DYNAMODB'."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "cloud service",
+      "rationale": "AWS SQS icon labeled 'SQS'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User_Top",
+      "target_label": "CDN",
+      "arrow_direction": "RIGHT",
+      "description": "Straight arrow from the top user to the CDN layer."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "User_Top",
+      "arrow_direction": "LEFT",
+      "description": "Curved arrow from the CDN layer back to the top user."
+    },
+    {
+      "source_label": "User_Bottom",
+      "target_label": "CDN",
+      "arrow_direction": "RIGHT",
+      "description": "Straight arrow from the bottom user to the CDN layer."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "S3",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "Bidirectional arrow between the CDN layer and S3."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "AppSync",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow from the CDN layer to AppSync."
+    },
+    {
+      "source_label": "CDN",
+      "target_label": "API Gateway",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow from the CDN layer to API Gateway."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "Lambda",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow from AppSync to Lambda."
+    },
+    {
+      "source_label": "AppSync",
+      "target_label": "DynamoDB",
+      "arrow_direction": "RIGHT",
+      "description": "Long arrow from AppSync bypassing Lambda to connect directly to DynamoDB."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "RIGHT",
+      "description": "Arrow from API Gateway to Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "Bidirectional arrow between Lambda and DynamoDB."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "DOWN",
+      "description": "Arrow pointing down from Lambda to SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Lambda",
+      "arrow_direction": "UP",
+      "description": "Arrow pointing up from SQS to Lambda."
+    }
+  ]
+}

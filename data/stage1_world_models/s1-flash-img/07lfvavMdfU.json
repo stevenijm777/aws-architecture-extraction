@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "S3 bucket icon shown at the top left of the workflow pipeline."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "orchestration",
+      "rationale": "Step Functions icon controlling the processing workflow."
+    },
+    {
+      "service": "MediaConvert",
+      "name": "Elemental MediaConvert",
+      "type": "media",
+      "rationale": "Elemental MediaConvert icon used for video transcoding."
+    },
+    {
+      "service": "Rekognition",
+      "name": "Rekognition",
+      "type": "ml",
+      "rationale": "Rekognition icon used for visual analysis."
+    },
+    {
+      "service": "Transcribe",
+      "name": "Transcribe",
+      "type": "ml",
+      "rationale": "Transcribe icon used for audio transcription."
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend",
+      "type": "ml",
+      "rationale": "Comprehend icon used for text analysis."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "DynamoDB icon storing processed metadata from all pipeline stages."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "compute",
+      "rationale": "Located inside the Reach Engine green container."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "containers",
+      "rationale": "Located inside the Reach Engine green container alongside EC2."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "S3",
+      "target_label": "Step Functions",
+      "arrow_direction": "forward",
+      "description": "Triggers Step Functions workflow execution upon upload."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Elemental MediaConvert",
+      "arrow_direction": "forward",
+      "description": "Orchestrates video transcoding job in MediaConvert."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Rekognition",
+      "arrow_direction": "forward",
+      "description": "Orchestrates image/video analysis job in Rekognition."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Transcribe",
+      "arrow_direction": "forward",
+      "description": "Orchestrates audio transcription job in Transcribe."
+    },
+    {
+      "source_label": "Elemental MediaConvert",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Sends transcoded media metadata to DynamoDB."
+    },
+    {
+      "source_label": "Rekognition",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Sends visual analysis metadata to DynamoDB."
+    },
+    {
+      "source_label": "Transcribe",
+      "target_label": "Comprehend",
+      "arrow_direction": "forward",
+      "description": "Sends generated transcription text to Comprehend for NLP analysis."
+    },
+    {
+      "source_label": "Transcribe",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Writes transcripts to DynamoDB."
+    },
+    {
+      "source_label": "Comprehend",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Writes text insights and entities to DynamoDB."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "DynamoDB",
+      "arrow_direction": "forward",
+      "description": "Reach Engine application queries or writes data to DynamoDB."
+    }
+  ]
+}

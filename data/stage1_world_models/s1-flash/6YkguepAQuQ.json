@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Dev",
+      "type": "user",
+      "rationale": "Written text 'Dev' representing the developer actor on the left side of the diagram."
+    },
+    {
+      "service": "CodePipeline",
+      "name": "CODEPIPELINE",
+      "type": "service",
+      "rationale": "AWS CodePipeline icon placed at the top center of the diagram."
+    },
+    {
+      "service": "CodeCommit",
+      "name": "CODECOMMIT",
+      "type": "service",
+      "rationale": "AWS CodeCommit icon located below CodePipeline."
+    },
+    {
+      "service": "CodeBuild",
+      "name": "CODEBUILD",
+      "type": "service",
+      "rationale": "AWS CodeBuild icon located to the right of CodeCommit."
+    },
+    {
+      "service": "CloudFormation",
+      "name": "CLOUDFORMATION",
+      "type": "service",
+      "rationale": "AWS CloudFormation icon located below CodeCommit."
+    },
+    {
+      "service": "ECR",
+      "name": "REGISTRY",
+      "type": "service",
+      "rationale": "Amazon ECR Registry icon located below CloudFormation."
+    },
+    {
+      "service": "VPC",
+      "name": "VPC",
+      "type": "container",
+      "rationale": "VPC icon and surrounding drawn box containing ECS, IAM, and ALB services."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "service",
+      "rationale": "AWS ECS icon drawn inside the VPC bounding box."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "service",
+      "rationale": "AWS IAM icon drawn inside the VPC bounding box."
+    },
+    {
+      "service": "ALB",
+      "name": "ALB",
+      "type": "service",
+      "rationale": "AWS ALB icon drawn inside the VPC bounding box."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Dev",
+      "target_label": "CODECOMMIT",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from developer text 'Dev' to CODECOMMIT icon."
+    },
+    {
+      "source_label": "CODECOMMIT",
+      "target_label": "CODEBUILD",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from CODECOMMIT to CODEBUILD icon."
+    },
+    {
+      "source_label": "CODEBUILD",
+      "target_label": "REGISTRY",
+      "arrow_direction": "down",
+      "description": "Green arrow pointing downwards from CODEBUILD to REGISTRY (ECR) icon."
+    },
+    {
+      "source_label": "CODEBUILD",
+      "target_label": "VPC",
+      "arrow_direction": "down_right",
+      "description": "Green arrow pointing from CODEBUILD into the VPC environment."
+    },
+    {
+      "source_label": "CLOUDFORMATION",
+      "target_label": "VPC",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from CLOUDFORMATION into the VPC environment."
+    }
+  ]
+}

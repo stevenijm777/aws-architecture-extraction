@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Migration Team",
+      "type": "actor",
+      "rationale": "Represents the migration team interacting with Slack."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Slack",
+      "type": "third_party",
+      "rationale": "Slack messaging interface used for migration commands and notifications."
+    },
+    {
+      "service": "OnPremDC",
+      "name": "ON-PREM",
+      "type": "on_prem",
+      "rationale": "On-premises environment containing source servers."
+    },
+    {
+      "service": "AppDiscovery",
+      "name": "App Discovery Service",
+      "type": "service",
+      "rationale": "AWS Application Discovery Service collecting data from on-premises."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "DynamoDB database storing migration state and metadata."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "compute",
+      "rationale": "Main orchestrator EC2 instance driving migration steps."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "CloudEndure",
+      "type": "third_party",
+      "rationale": "CloudEndure migration tool icon."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Hot Replica",
+      "type": "compute",
+      "rationale": "EC2 Hot Replica target instance on the left account."
+    },
+    {
+      "service": "EC2",
+      "name": "Target EC2",
+      "type": "compute",
+      "rationale": "EC2 instance deployed across the account boundary."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Migration Team",
+      "target_label": "Slack",
+      "arrow_direction": "right_to_left",
+      "description": "Migration team sends requests or commands into Slack."
+    },
+    {
+      "source_label": "Slack",
+      "target_label": "DynamoDB",
+      "arrow_direction": "top_to_bottom",
+      "description": "Slack integration triggers state updates in DynamoDB."
+    },
+    {
+      "source_label": "Slack",
+      "target_label": "EC2",
+      "arrow_direction": "top_to_bottom",
+      "description": "Slack commands trigger orchestration on EC2."
+    },
+    {
+      "source_label": "ON-PREM",
+      "target_label": "App Discovery Service",
+      "arrow_direction": "top_to_bottom",
+      "description": "Discovery data sent from on-premises to App Discovery Service."
+    },
+    {
+      "source_label": "ON-PREM",
+      "target_label": "EC2 Hot Replica",
+      "arrow_direction": "top_to_bottom",
+      "description": "On-premises server replicated to EC2 Hot Replica."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "App Discovery Service",
+      "arrow_direction": "right_to_left",
+      "description": "Orchestrator EC2 queries App Discovery Service."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "CloudEndure",
+      "arrow_direction": "top_to_bottom",
+      "description": "Orchestrator EC2 triggers CloudEndure replication tasks."
+    },
+    {
+      "source_label": "CloudEndure",
+      "target_label": "EC2 Hot Replica",
+      "arrow_direction": "right_to_left",
+      "description": "CloudEndure provisions and updates EC2 Hot Replica."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Target EC2",
+      "arrow_direction": "left_to_right",
+      "description": "Orchestrator EC2 deploys target EC2 across account boundary."
+    }
+  ]
+}

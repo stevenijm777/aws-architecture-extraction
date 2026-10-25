@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyAgent",
+      "name": "Agents",
+      "type": "actor",
+      "rationale": "Independent agents who access the application, as mentioned in the transcript."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "cloud service",
+      "rationale": "Serves the modernized single page application to the agents."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "cloud service",
+      "rationale": "Stores the single page application."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "cloud service",
+      "rationale": "Receives backend API calls from the agents."
+    },
+    {
+      "service": "Lambda",
+      "name": "Authorizer Lambda",
+      "type": "cloud service",
+      "rationale": "A modern Lambda authorizer used by API Gateway to validate user access."
+    },
+    {
+      "service": "Lambda",
+      "name": "Serverless Python Lambda",
+      "type": "cloud service",
+      "rationale": "Processes backend requests, scaling up and down easily."
+    },
+    {
+      "service": "EC2",
+      "name": "Legacy Tomcat App",
+      "type": "cloud service",
+      "rationale": "Represents the legacy Tomcat application components that have not yet been migrated to the serverless stack."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "cloud service",
+      "rationale": "A regional database used for caching user information."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Agents",
+      "target_label": "CloudFront",
+      "arrow_direction": "directed",
+      "description": "Agents request the single page application via CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "CloudFront fetches the single page application from the S3 bucket."
+    },
+    {
+      "source_label": "Agents",
+      "target_label": "API Gateway",
+      "arrow_direction": "directed",
+      "description": "Agents make backend API calls to the API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Authorizer Lambda",
+      "arrow_direction": "directed",
+      "description": "API Gateway uses the Authorizer Lambda to validate access."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Serverless Python Lambda",
+      "arrow_direction": "directed",
+      "description": "API Gateway routes validated requests to the serverless Python Lambda."
+    },
+    {
+      "source_label": "Serverless Python Lambda",
+      "target_label": "Legacy Tomcat App",
+      "arrow_direction": "directed",
+      "description": "The serverless Lambda calls the legacy Tomcat application for unmigrated functions."
+    },
+    {
+      "source_label": "Legacy Tomcat App",
+      "target_label": "Serverless Python Lambda",
+      "arrow_direction": "directed",
+      "description": "The legacy Tomcat application calls back down to the serverless Lambda."
+    },
+    {
+      "source_label": "Serverless Python Lambda",
+      "target_label": "DynamoDB",
+      "arrow_direction": "directed",
+      "description": "The serverless Lambda reads and writes cached user information to DynamoDB."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "Expedia Group",
+      "type": "ThirdParty",
+      "rationale": "Expedia Group logo drawn at top-left as the external/company data source; arrow points from it to the first S3 bucket. Not inside any container."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (source)",
+      "type": "S3",
+      "rationale": "Green bucket icon labeled 'S3' at (817,266), AWS_Icon_6. Receives data from Expedia Group and feeds EC2 and Glue. Not inside any box."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "Orange icon labeled 'EC2' at (989,161), AWS_Icon_8. Upper processing path between the two S3 buckets. Not inside any box."
+    },
+    {
+      "service": "Glue",
+      "name": "Glue",
+      "type": "Glue",
+      "rationale": "Purple funnel icon labeled 'GLUE' at (985,339), AWS_Icon_5. Lower processing path between the two S3 buckets. Not inside any box."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (CSV)",
+      "type": "S3",
+      "rationale": "Green bucket icon labeled 'S3 (CSV)' at (1157,256), AWS_Icon_7. Receives output from EC2 and Glue as CSV files. Not inside any box."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "ECS",
+      "rationale": "Orange icon labeled 'ECS' at (737,542), AWS_Icon_1. First element of the bottom row, below the orange horizontal separator line/arrow. Not inside any box."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora",
+      "type": "Aurora",
+      "rationale": "Blue database icon labeled 'AURORA' at (923,542), AWS_Icon_2. Second in the bottom row."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Orange icon labeled 'LAMBDA' at (1086,538), AWS_Icon_3. Third in the bottom row."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Pink queue icon labeled 'SQS' at (1259,537), AWS_Icon_4. Last in the bottom row; a curved arrow goes from it up to Salesforce."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Salesforce",
+      "type": "ThirdParty",
+      "rationale": "Salesforce cloud logo drawn at top-right as an external SaaS system; target of the curved arrow from SQS. Not inside any container."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Expedia Group",
+      "target_label": "S3 (source)",
+      "arrow_direction": "Expedia Group -> S3 (source)",
+      "description": "Orange arrow from the Expedia Group logo to the first S3 bucket."
+    },
+    {
+      "source_label": "S3 (source)",
+      "target_label": "EC2",
+      "arrow_direction": "S3 (source) -> EC2",
+      "description": "Orange arrow from the upper right of the first S3 bucket up to EC2."
+    },
+    {
+      "source_label": "S3 (source)",
+      "target_label": "Glue",
+      "arrow_direction": "S3 (source) -> Glue",
+      "description": "Orange arrow from the lower right of the first S3 bucket down to Glue."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "EC2 -> S3 (CSV)",
+      "description": "Orange curved arrow from EC2 down to the second S3 bucket (CSV)."
+    },
+    {
+      "source_label": "Glue",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "Glue -> S3 (CSV)",
+      "description": "Orange arrow from Glue up to the second S3 bucket (CSV)."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "Aurora",
+      "arrow_direction": "ECS -> Aurora",
+      "description": "Orange arrow from ECS to Aurora in the bottom row."
+    },
+    {
+      "source_label": "Aurora",
+      "target_label": "Lambda",
+      "arrow_direction": "Aurora -> Lambda",
+      "description": "Orange arrow from Aurora to Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "Lambda -> SQS",
+      "description": "Orange arrow from Lambda to SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Salesforce",
+      "arrow_direction": "SQS -> Salesforce",
+      "description": "Long curved orange arrow from the right of SQS up to the Salesforce cloud."
+    },
+    {
+      "source_label": "S3 (CSV)",
+      "target_label": "Salesforce",
+      "arrow_direction": "S3 (CSV) -> Salesforce",
+      "description": "Uncertain: a long horizontal orange line with an arrowhead runs left to right beneath the top group (under S3/Glue/S3 CSV) toward the right side where the Salesforce arrow rises. It may be only a separator between the batch flow and the bottom row, or it may indicate the top flow's output heading to Salesforce; its endpoints do not touch any icon."
+    }
+  ]
+}

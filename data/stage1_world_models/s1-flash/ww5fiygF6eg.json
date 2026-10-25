@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "3rd Party",
+      "type": "third_party",
+      "rationale": "Third-party drone software system represented on the left side of the diagram."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch Event",
+      "type": "service",
+      "rationale": "CloudWatch Event icon positioned to the right of the dashed third-party divider."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "service",
+      "rationale": "AWS Step Functions icon located below CloudWatch Event."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "AWS Lambda icon located at the bottom center of the AWS cloud architecture section."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Amazon S3 bucket icon located at top center of the architecture diagram."
+    },
+    {
+      "service": "StorageGateway",
+      "name": "Storage Gateway",
+      "type": "service",
+      "rationale": "AWS Storage Gateway icon located at top right between S3 and the on-premise box."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Server",
+      "type": "compute",
+      "rationale": "On-premise server located inside the outer rectangular box on the far right."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Database",
+      "type": "database",
+      "rationale": "On-premise database located inside the outer rectangular box on the far right, below the Server."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CloudWatch Event",
+      "target_label": "Step Functions",
+      "arrow_direction": "forward",
+      "description": "CloudWatch Event triggers Step Functions via a scheduled event."
+    },
+    {
+      "source_label": "3rd Party",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "Curved green arrow at the top representing image transfers from 3rd Party to S3."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "3rd Party",
+      "arrow_direction": "forward",
+      "description": "Curved arrow labeled API connecting Lambda back to the 3rd Party software."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from Lambda up to S3."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Database",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from Lambda to the on-premise Database."
+    },
+    {
+      "source_label": "Server",
+      "target_label": "Storage Gateway",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from Server to Storage Gateway."
+    },
+    {
+      "source_label": "Storage Gateway",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from Storage Gateway to S3."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "entities": [
+    {
+      "service": "KinesisDataStream",
+      "name": "Collect Kinesis Data Streams",
+      "type": "data_stream",
+      "rationale": "Located at top left labeled COLLECT and KINESIS DATA STREAMS."
+    },
+    {
+      "service": "KinesisDataStream",
+      "name": "Rules Kinesis Data Streams",
+      "type": "data_stream",
+      "rationale": "Located at bottom left labeled RULES and KINESIS DATA STREAMS."
+    },
+    {
+      "service": "Neptune",
+      "name": "Neptune",
+      "type": "database",
+      "rationale": "Located in the center labeled NEPTUNE."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "Elasticsearch",
+      "type": "analytics",
+      "rationale": "Located at upper right labeled ELASTICSEARCH."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "Located at bottom right center labeled DYNAMODB."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch",
+      "type": "monitoring",
+      "rationale": "Located at middle right labeled CLOUDWATCH."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Notification Channels",
+      "type": "third_party",
+      "rationale": "Located at bottom right showing Email and Slack icons."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Collect Kinesis Data Streams",
+      "target_label": "Neptune",
+      "arrow_direction": "right",
+      "description": "Flow from Collect stream to Neptune graph database labeled 50M+."
+    },
+    {
+      "source_label": "Collect Kinesis Data Streams",
+      "target_label": "Rules Kinesis Data Streams",
+      "arrow_direction": "down",
+      "description": "Event stream propagation from Collect to Rules pipeline."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "Elasticsearch",
+      "arrow_direction": "up_right",
+      "description": "Data replication/ingestion from Neptune to Elasticsearch."
+    },
+    {
+      "source_label": "Neptune",
+      "target_label": "DynamoDB",
+      "arrow_direction": "down_right",
+      "description": "Data persistence from Neptune to DynamoDB."
+    },
+    {
+      "source_label": "Elasticsearch",
+      "target_label": "CloudWatch",
+      "arrow_direction": "down_right",
+      "description": "Metrics flow from Elasticsearch into CloudWatch."
+    },
+    {
+      "source_label": "CloudWatch",
+      "target_label": "Collect Kinesis Data Streams",
+      "arrow_direction": "up_left",
+      "description": "Sharder feedback loop from CloudWatch metrics passing through SHARD block back to Collect."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "Neptune",
+      "arrow_direction": "up_right",
+      "description": "Rule execution query and validation against Neptune graph database."
+    },
+    {
+      "source_label": "Rules Kinesis Data Streams",
+      "target_label": "DynamoDB",
+      "arrow_direction": "right",
+      "description": "Security violations and findings written to DynamoDB."
+    },
+    {
+      "source_label": "DynamoDB",
+      "target_label": "Notification Channels",
+      "arrow_direction": "down_right",
+      "description": "Alerts and real-time notifications routed to Email and Slack channels."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "User",
+      "type": "UserConsumerWebMobile",
+      "rationale": "User icon at the left of the middle row, labelled USER; '300k' requests per minute written below it. Standalone, not inside any box."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "CloudFront",
+      "rationale": "CloudFront icon labelled CLOUDFRONT in the middle row; CDN receiving the user traffic. Standalone."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "S3 bucket icon labelled S3 in the top row above CloudFront; stores static content and images served via CloudFront. Standalone."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "LambdaAtEdge",
+      "rationale": "Lambda icon labelled LAMBDA in the bottom row below CloudFront; used at the edge to decide region/device routing for CloudFront traffic. Standalone."
+    },
+    {
+      "service": "ALB",
+      "name": "Load Balancer",
+      "type": "ALB",
+      "rationale": "Load balancer icon labelled LOAD BALANCER in the middle row, annotated '60' (about 60 load balancers); routes between backend/frontend and legacy/new. Standalone."
+    },
+    {
+      "service": "EC2",
+      "name": "Legacy",
+      "type": "EC2",
+      "rationale": "EC2 instances icon labelled LEGACY in the top row; legacy monolithic systems hosted on EC2. Standalone."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "EKS",
+      "rationale": "EKS icon labelled EKS in the middle row, annotated '80' and '250' (80% migrated, 250+ microservices); core for backend and micro frontend services. Standalone."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Mongo/Kafka",
+      "type": "ThirdParty",
+      "rationale": "Database icon labelled MONGO/KAFKA in the top right; self-managed MongoDB and Kafka running on EC2 per transcript. Drawn as a standalone icon, not inside a box."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "RDS",
+      "rationale": "RDS icon labelled RDS at the right of the middle row; transactional SQL databases for some services. Standalone."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "EC2 icon labelled EC2 in the bottom row; hosts self-managed monitoring tools (Prometheus, ELK) per transcript. Standalone."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch",
+      "type": "CloudWatch",
+      "rationale": "CloudWatch icon labelled CLOUDWATCH in the bottom row; monitors pod health. Standalone."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "User",
+      "target_label": "CloudFront",
+      "arrow_direction": "User -> CloudFront",
+      "description": "Curved pink arrow from above the User icon to the top of CloudFront; user traffic (300k requests/min) goes through CloudFront."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "CloudFront",
+      "arrow_direction": "S3 -> CloudFront",
+      "description": "Pink arrow from below the S3 icon down to CloudFront; S3 serves static content and images through CloudFront."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "CloudFront",
+      "arrow_direction": "Lambda -> CloudFront",
+      "description": "Pink arrow from the top of Lambda up to CloudFront; Lambda at the edge decides region/device routing."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "Load Balancer",
+      "arrow_direction": "CloudFront -> Load Balancer",
+      "description": "Curved pink arrow from CloudFront to the Load Balancer (annotated 60)."
+    },
+    {
+      "source_label": "Load Balancer",
+      "target_label": "Legacy",
+      "arrow_direction": "Load Balancer -> Legacy",
+      "description": "Pink arrow curving up from the Load Balancer to the LEGACY EC2 icon; routing to legacy systems."
+    },
+    {
+      "source_label": "Load Balancer",
+      "target_label": "EKS",
+      "arrow_direction": "Load Balancer -> EKS",
+      "description": "Pink arrow from the Load Balancer to EKS; routing to the new microservices."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "Mongo/Kafka",
+      "arrow_direction": "EKS -> Mongo/Kafka",
+      "description": "Pink arrow curving up from EKS to the MONGO/KAFKA icon; microservices use self-managed Mongo and Kafka."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "RDS",
+      "arrow_direction": "EKS -> RDS",
+      "description": "Pink arrow from EKS to RDS; some services use transactional SQL databases."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "CloudFront",
+      "arrow_direction": "none (undirected line)",
+      "description": "Thin pink curved line with no arrowhead running from the left side of the EC2 icon up toward the area below CloudFront / Load Balancer; endpoint is ambiguous, appears to be a monitoring bracket being drawn."
+    },
+    {
+      "source_label": "CloudWatch",
+      "target_label": "RDS",
+      "arrow_direction": "none (undirected line)",
+      "description": "Thin pink curved line with no arrowhead leaving the right side of CloudWatch and curving up toward the right edge below RDS; endpoint is ambiguous, appears to be part of a monitoring bracket around the services."
+    }
+  ]
+}

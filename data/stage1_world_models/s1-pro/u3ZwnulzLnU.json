@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Developers",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Developers who write code, push it to GitHub, and access the UI/API to view analysis results."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "GitHub",
+      "type": "ThirdParty",
+      "rationale": "External GitHub repository where developers push their code changes."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "Captures events triggered by code pushes to GitHub, performs triage, and creates analysis requests."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "Queue that receives analysis requests from Lambda to level the load and enable auto-scaling for the Fargate cluster."
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS Fargate (Analysis)",
+      "type": "Fargate",
+      "rationale": "Fargate cluster that pulls requests from SQS, clones code from GitHub, and performs the initial code analysis."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "Receives analysis reports from the Fargate cluster via an API, stores them in Aurora, and serves the UI/API to developers."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora",
+      "type": "Aurora",
+      "rationale": "Database used to store analysis reports and act as a temporary queuing mechanism for the Compute Engine."
+    },
+    {
+      "service": "Fargate",
+      "name": "ECS Fargate (Compute Engine)",
+      "type": "Fargate",
+      "rationale": "Compute Engine that pulls reports from Aurora, computes code quality metrics, and updates the database."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "ES",
+      "type": "OpenSearch",
+      "rationale": "In-house Elasticsearch service (represented with the AWS OpenSearch/Elasticsearch icon) used to store additional data in an optimized format for search."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Developers",
+      "target_label": "GitHub",
+      "arrow_direction": "->",
+      "description": "Developers push code changes to the GitHub repository."
+    },
+    {
+      "source_label": "GitHub",
+      "target_label": "Lambda",
+      "arrow_direction": "->",
+      "description": "Code push to GitHub triggers an event that is captured by Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "->",
+      "description": "Lambda sends the created analysis requests to the SQS queue."
+    },
+    {
+      "source_label": "ECS Fargate (Analysis)",
+      "target_label": "SQS",
+      "arrow_direction": "->",
+      "description": "The Fargate cluster pulls analysis requests from the SQS queue."
+    },
+    {
+      "source_label": "ECS Fargate (Analysis)",
+      "target_label": "GitHub",
+      "arrow_direction": "->",
+      "description": "The Fargate cluster clones the code repository from GitHub."
+    },
+    {
+      "source_label": "ECS Fargate (Analysis)",
+      "target_label": "EC2",
+      "arrow_direction": "->",
+      "description": "The Fargate cluster pushes the completed analysis reports to the EC2 instance."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Aurora",
+      "arrow_direction": "->",
+      "description": "The EC2 instance stores the received analysis reports into the Aurora database."
+    },
+    {
+      "source_label": "Aurora",
+      "target_label": "ECS Fargate (Compute Engine)",
+      "arrow_direction": "->",
+      "description": "The Compute Engine pulls analysis reports from the Aurora database."
+    },
+    {
+      "source_label": "ECS Fargate (Compute Engine)",
+      "target_label": "Aurora",
+      "arrow_direction": "->",
+      "description": "The Compute Engine updates the Aurora database with computed code quality metrics."
+    },
+    {
+      "source_label": "ECS Fargate (Compute Engine)",
+      "target_label": "ES",
+      "arrow_direction": "->",
+      "description": "The Compute Engine stores additional optimized search data into Elasticsearch."
+    },
+    {
+      "source_label": "Developers",
+      "target_label": "EC2",
+      "arrow_direction": "->",
+      "description": "Developers access the UI or API hosted on the EC2 instance to view analysis results."
+    }
+  ]
+}

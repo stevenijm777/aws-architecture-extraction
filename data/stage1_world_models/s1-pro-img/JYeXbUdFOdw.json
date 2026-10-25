@@ -1,0 +1,138 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "CSV & EC2",
+      "type": "ThirdParty",
+      "rationale": "A box labeled 'CSV & EC2' representing an external or on-premise data source."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Ingestion)",
+      "type": "S3",
+      "rationale": "An Amazon S3 bucket icon labeled 'Amazon S3' in the Data Ingestion section."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (Processing)",
+      "type": "Lambda",
+      "rationale": "An AWS Lambda icon labeled 'AWS Lambda' in the Data Ingestion section."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Storage)",
+      "type": "S3",
+      "rationale": "An Amazon S3 bucket icon labeled 'Amazon S3' in the Data Ingestion section."
+    },
+    {
+      "service": "Lambda",
+      "name": "AWS Lambda (Indexing)",
+      "type": "Lambda",
+      "rationale": "An AWS Lambda icon labeled 'AWS Lambda' in the Data Ingestion section."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (Ingestion)",
+      "type": "OpenSearch",
+      "rationale": "An AWS OpenSearch icon labeled 'AWS OpenSearch' with a 'Graviton2' badge in the Data Ingestion section."
+    },
+    {
+      "service": "UserConsumerWebMobile",
+      "name": "User",
+      "type": "User",
+      "rationale": "A user icon labeled 'User' representing the end user."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "FF (Frontend)",
+      "type": "ThirdParty",
+      "rationale": "A box labeled 'FF' representing the frontend application."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "BE (Backend)",
+      "type": "ThirdParty",
+      "rationale": "A box labeled 'BE' representing the backend application."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "AWS OpenSearch (Retrieval)",
+      "type": "OpenSearch",
+      "rationale": "An AWS OpenSearch icon labeled 'AWS OpenSearch' with a 'Graviton2' badge in the Data Retrieval section."
+    },
+    {
+      "service": "S3",
+      "name": "Amazon S3 (Retrieval)",
+      "type": "S3",
+      "rationale": "An Amazon S3 bucket icon labeled 'Amazon S3' in the Data Retrieval section."
+    },
+    {
+      "service": "RDS",
+      "name": "Amazon RDS",
+      "type": "RDS",
+      "rationale": "An Amazon RDS icon labeled 'Amazon RDS' in the Data Retrieval section."
+    },
+    {
+      "service": "SES",
+      "name": "Amazon SES",
+      "type": "SES",
+      "rationale": "An Amazon SES icon labeled 'Amazon SES' in the Data Retrieval section."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "CSV & EC2",
+      "target_label": "Amazon S3 (Ingestion)",
+      "arrow_direction": "directed",
+      "description": "Data flows from the external source to the first S3 bucket."
+    },
+    {
+      "source_label": "Amazon S3 (Ingestion)",
+      "target_label": "AWS Lambda (Processing)",
+      "arrow_direction": "directed",
+      "description": "S3 triggers the first Lambda function."
+    },
+    {
+      "source_label": "AWS Lambda (Processing)",
+      "target_label": "Amazon S3 (Storage)",
+      "arrow_direction": "directed",
+      "description": "The first Lambda function writes data to the second S3 bucket."
+    },
+    {
+      "source_label": "Amazon S3 (Storage)",
+      "target_label": "AWS Lambda (Indexing)",
+      "arrow_direction": "directed",
+      "description": "The second S3 bucket triggers the second Lambda function."
+    },
+    {
+      "source_label": "AWS Lambda (Indexing)",
+      "target_label": "AWS OpenSearch (Ingestion)",
+      "arrow_direction": "directed",
+      "description": "The second Lambda function indexes data into OpenSearch."
+    },
+    {
+      "source_label": "User",
+      "target_label": "FF (Frontend)",
+      "arrow_direction": "bidirectional",
+      "description": "User interacts with the frontend application."
+    },
+    {
+      "source_label": "User",
+      "target_label": "BE (Backend)",
+      "arrow_direction": "bidirectional",
+      "description": "User interacts with the backend application."
+    },
+    {
+      "source_label": "BE (Backend)",
+      "target_label": "AWS OpenSearch (Retrieval)",
+      "arrow_direction": "directed",
+      "description": "Backend queries OpenSearch."
+    },
+    {
+      "source_label": "BE (Backend)",
+      "target_label": "Amazon RDS",
+      "arrow_direction": "directed",
+      "description": "Backend queries RDS."
+    }
+  ]
+}

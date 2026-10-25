@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "DEVELOPERS",
+      "type": "actor",
+      "rationale": "Developer icon labeled 'DEVELOPERS' situated at top center of the diagram."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "GITHUB",
+      "type": "thirdparty",
+      "rationale": "GitHub cat logo labeled 'GITHUB' located below developers actor."
+    },
+    {
+      "service": "Lambda",
+      "name": "LAMBDA",
+      "type": "service",
+      "rationale": "AWS Lambda icon labeled 'LAMBDA' on the left side."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "service",
+      "rationale": "AWS SQS icon labeled 'SQS' positioned between Lambda and central ECS Fargate."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS FARGATE (Center)",
+      "type": "service",
+      "rationale": "AWS ECS Fargate icon labeled 'ECS FARGATE' in the middle row center."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "service",
+      "rationale": "AWS EC2 icon labeled 'EC2' in the middle right."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "ES",
+      "type": "service",
+      "rationale": "Amazon OpenSearch / Elasticsearch icon labeled 'ES' on the top right."
+    },
+    {
+      "service": "Aurora",
+      "name": "AURORA",
+      "type": "service",
+      "rationale": "Amazon Aurora icon labeled 'AURORA' on the lower middle right."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS FARGATE (Bottom)",
+      "type": "service",
+      "rationale": "AWS ECS Fargate icon labeled 'ECS FARGATE' in the lower right."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "DEVELOPERS",
+      "target_label": "GITHUB",
+      "arrow_direction": "forward",
+      "description": "Curved arrow pointing from DEVELOPERS to GITHUB."
+    },
+    {
+      "source_label": "DEVELOPERS",
+      "target_label": "EC2",
+      "arrow_direction": "forward",
+      "description": "Curved arrow pointing from DEVELOPERS to EC2."
+    },
+    {
+      "source_label": "GITHUB",
+      "target_label": "LAMBDA",
+      "arrow_direction": "forward",
+      "description": "Curved arrow pointing from GITHUB to LAMBDA."
+    },
+    {
+      "source_label": "GITHUB",
+      "target_label": "ECS FARGATE (Center)",
+      "arrow_direction": "forward",
+      "description": "Line pointing from GITHUB to central ECS FARGATE."
+    },
+    {
+      "source_label": "ECS FARGATE (Center)",
+      "target_label": "SQS",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing left from central ECS FARGATE to SQS."
+    },
+    {
+      "source_label": "ECS FARGATE (Center)",
+      "target_label": "EC2",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from central ECS FARGATE to EC2."
+    },
+    {
+      "source_label": "ECS FARGATE (Center)",
+      "target_label": "AURORA",
+      "arrow_direction": "forward",
+      "description": "Arrow pointing from central ECS FARGATE down to AURORA."
+    },
+    {
+      "source_label": "ECS FARGATE (Bottom)",
+      "target_label": "AURORA",
+      "arrow_direction": "forward",
+      "description": "Upper horizontal arrow pointing left from bottom ECS FARGATE to AURORA."
+    },
+    {
+      "source_label": "ECS FARGATE (Bottom)",
+      "target_label": "AURORA",
+      "arrow_direction": "forward",
+      "description": "Lower horizontal arrow pointing left from bottom ECS FARGATE to AURORA."
+    },
+    {
+      "source_label": "ECS FARGATE (Bottom)",
+      "target_label": "ES",
+      "arrow_direction": "forward",
+      "description": "Vertical arrow pointing upward from bottom ECS FARGATE towards ES."
+    }
+  ]
+}

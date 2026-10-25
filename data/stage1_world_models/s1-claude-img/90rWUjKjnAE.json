@@ -1,0 +1,108 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Developer",
+      "type": "UserCompanyDeveloper",
+      "rationale": "Icon of group of people labeled DEVELOPER at bottom-left (icon ~611,490). Left side of the dashed vertical divider. Pushes code to Git."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Git",
+      "type": "ThirdParty",
+      "rationale": "Cylinder icon labeled GIT (icon 9 at 622,277). External source code repository, left of the dashed divider; receives arrow from Developer and points to Lagoon EKS."
+    },
+    {
+      "service": "EKS",
+      "name": "Lagoon EKS",
+      "type": "EKS",
+      "rationale": "Orange EKS icon labeled EKS with the title LAGOON above it (icon 10 at 774,274). Left of the dashed vertical divider; the Lagoon control/build cluster that deploys to the right-hand side."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "EKS",
+      "rationale": "Orange EKS icon labeled EKS at top-right (icon 11 at 1149,187). Right of the dashed vertical divider; target workload cluster, top of a hierarchy fanning out to EC2 and EC2 Spot."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "EC2 instances icon labeled EC2 (icon 7 at 1059,373), below the right-hand EKS; on-demand worker nodes of the cluster. Points to Aurora R6G."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot",
+      "type": "EC2",
+      "rationale": "EC2 Spot icon labeled EC2 SPOT (icon 8 at 1233,371), below the right-hand EKS; spot worker nodes of the cluster. Points to EBS GP3 and EFS."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora R6G",
+      "type": "Aurora",
+      "rationale": "Blue Aurora icon labeled AURORA R6G (icon 4 at 988,555), bottom row on right side; database (Graviton R6G instances) under EC2."
+    },
+    {
+      "service": "EBS",
+      "name": "EBS GP3",
+      "type": "EBS",
+      "rationale": "Green EBS icon labeled EBS GP3 (icon 3 at 1140,557), bottom row on right side; block storage under EC2 Spot."
+    },
+    {
+      "service": "EFS",
+      "name": "EFS",
+      "type": "EFS",
+      "rationale": "Green EFS icon labeled EFS (icon 2 at 1298,558), bottom row on right side; shared file storage under EC2 Spot."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Developer",
+      "target_label": "Git",
+      "arrow_direction": "Developer -> Git",
+      "description": "Pink arrow pointing upward from the DEVELOPER icon to the GIT icon."
+    },
+    {
+      "source_label": "Git",
+      "target_label": "Lagoon EKS",
+      "arrow_direction": "Git -> Lagoon EKS",
+      "description": "Pink arrow pointing right from GIT to the Lagoon EKS icon."
+    },
+    {
+      "source_label": "Lagoon EKS",
+      "target_label": "EKS",
+      "arrow_direction": "Lagoon EKS -> EKS",
+      "description": "Pink arrow pointing right from the Lagoon EKS icon toward the dashed vertical divider, i.e. into the right-hand side environment headed by the EKS cluster (the arrow ends at the divider rather than on a specific icon)."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2",
+      "arrow_direction": "EKS -> EC2",
+      "description": "Pink arrow pointing down-left from the right-hand EKS to EC2."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "EC2 Spot",
+      "arrow_direction": "EKS -> EC2 Spot",
+      "description": "Pink arrow pointing down-right from the right-hand EKS to EC2 SPOT."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "Aurora R6G",
+      "arrow_direction": "EC2 -> Aurora R6G",
+      "description": "Pink arrow pointing down-left from EC2 to AURORA R6G."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "EBS GP3",
+      "arrow_direction": "EC2 Spot -> EBS GP3",
+      "description": "Pink arrow pointing down-left from EC2 SPOT to EBS GP3."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "EFS",
+      "arrow_direction": "EC2 Spot -> EFS",
+      "description": "Pink arrow pointing down from EC2 SPOT to EFS."
+    }
+  ]
+}

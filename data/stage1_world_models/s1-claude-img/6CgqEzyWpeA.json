@@ -1,0 +1,180 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "UserConsumerWebMobile",
+      "type": "UserConsumerWebMobile",
+      "rationale": "Mobile phone and desktop icons at left; client devices that call API Gateway and fetch content from CloudFront; receive playlist back."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "CloudFront",
+      "rationale": "Purple icon labeled CLOUDFRONT at top-left; serves content from S3 to clients."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "ApiGateway",
+      "rationale": "Red icon labeled API GATEWAY; receives requests from client devices."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (API handler)",
+      "type": "Lambda",
+      "rationale": "Small orange Lambda icon right of API Gateway; sends messages to SQS queues and returns playlist to client."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS (top queues)",
+      "type": "SQS",
+      "rationale": "Two overlapping pink SQS icons labeled SQS at top center; fed by Lambda and connected to EC2 Auto Scaling group."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS (bottom queue)",
+      "type": "SQS",
+      "rationale": "Single pink SQS icon labeled SQS below the first; fed by Lambda and connected to EC2 Auto Scaling group."
+    },
+    {
+      "service": "AutoScaling",
+      "name": "EC2 Auto Scaling",
+      "type": "AutoScaling",
+      "rationale": "Orange auto scaling icon inside the orange box labeled EC2 AUTO SCALING; container box also holds the EC2 instances icon."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Instances",
+      "type": "EC2",
+      "rationale": "White/orange EC2 instances icon drawn inside the orange EC2 AUTO SCALING box, alongside the Auto Scaling icon."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "S3",
+      "rationale": "Green bucket labeled S3 at top right; receives output from EC2 Auto Scaling group and is the origin for CloudFront."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (Step Functions)",
+      "type": "Lambda",
+      "rationale": "Orange Lambda icon above Step Functions; invoked by Step Functions, acts on the EC2 Auto Scaling group and points to CloudWatch."
+    },
+    {
+      "service": "StepFunctions",
+      "name": "Step Functions",
+      "type": "StepFunctions",
+      "rationale": "Pink icon labeled STEP FUNCTIONS at bottom center; orchestrates the Lambda above it."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (CloudWatch Events)",
+      "type": "Lambda",
+      "rationale": "Orange Lambda icon above CloudWatch Events; triggered by CloudWatch Events and acts on the EC2 Auto Scaling group."
+    },
+    {
+      "service": "CloudWatch",
+      "name": "CloudWatch Events",
+      "type": "CloudWatch",
+      "rationale": "Pink CloudWatch icon labeled CLOUDWATCH EVENTS at bottom right, with a small scheduled metrics/alarm icon attached at its top-right corner; receives metrics from the Auto Scaling group."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "UserConsumerWebMobile",
+      "target_label": "API Gateway",
+      "arrow_direction": "forward",
+      "description": "Green arrow from client devices to API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda (API handler)",
+      "arrow_direction": "forward",
+      "description": "Green arrow from API Gateway to the Lambda."
+    },
+    {
+      "source_label": "Lambda (API handler)",
+      "target_label": "SQS (top queues)",
+      "arrow_direction": "forward",
+      "description": "Green arrow from Lambda up to the top SQS queues."
+    },
+    {
+      "source_label": "Lambda (API handler)",
+      "target_label": "SQS (bottom queue)",
+      "arrow_direction": "forward",
+      "description": "Green arrow from Lambda down to the bottom SQS queue."
+    },
+    {
+      "source_label": "Lambda (API handler)",
+      "target_label": "UserConsumerWebMobile",
+      "arrow_direction": "forward",
+      "description": "Curved green arrow labeled 'playlist' going back from the Lambda/API area to the client devices."
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "SQS (top queues)",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the EC2 Auto Scaling box pointing to the top SQS queues (instances polling the queue)."
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "SQS (bottom queue)",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the EC2 Auto Scaling box pointing to the bottom SQS queue (instances polling the queue)."
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "S3",
+      "arrow_direction": "forward",
+      "description": "Curved green arrow from the EC2 Auto Scaling box up to the S3 bucket."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "CloudFront",
+      "arrow_direction": "forward",
+      "description": "Long curved green arrow labeled 'RaaS' from S3 to CloudFront."
+    },
+    {
+      "source_label": "UserConsumerWebMobile",
+      "target_label": "CloudFront",
+      "arrow_direction": "forward",
+      "description": "Curved green arrow from client devices up to CloudFront."
+    },
+    {
+      "source_label": "Step Functions",
+      "target_label": "Lambda (Step Functions)",
+      "arrow_direction": "forward",
+      "description": "Curved green arrow from Step Functions up to the Lambda above it."
+    },
+    {
+      "source_label": "Lambda (Step Functions)",
+      "target_label": "EC2 Auto Scaling",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the Lambda up to the EC2 Auto Scaling box."
+    },
+    {
+      "source_label": "Lambda (Step Functions)",
+      "target_label": "CloudWatch Events",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the Lambda diagonally down to CloudWatch."
+    },
+    {
+      "source_label": "EC2 Auto Scaling",
+      "target_label": "CloudWatch Events",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the EC2 Auto Scaling box down to CloudWatch (metrics)."
+    },
+    {
+      "source_label": "CloudWatch Events",
+      "target_label": "Lambda (CloudWatch Events)",
+      "arrow_direction": "forward",
+      "description": "Curved green arrow from the CloudWatch Events scheduled icon up to the Lambda."
+    },
+    {
+      "source_label": "Lambda (CloudWatch Events)",
+      "target_label": "EC2 Auto Scaling",
+      "arrow_direction": "forward",
+      "description": "Green arrow from the Lambda up to the EC2 Auto Scaling box."
+    }
+  ]
+}

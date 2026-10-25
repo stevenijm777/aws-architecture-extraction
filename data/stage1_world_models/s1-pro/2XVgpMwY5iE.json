@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDomainExpert",
+      "name": "Pathologist",
+      "type": "actor",
+      "rationale": "Person icon with a medical cross representing the pathologist who annotates the medical images."
+    },
+    {
+      "service": "UserConsumerHospital",
+      "name": "Hospital",
+      "type": "actor",
+      "rationale": "Building icon with a medical cross representing the hospital sending medical images."
+    },
+    {
+      "service": "S3",
+      "name": "S3_Ingest",
+      "type": "cloud service",
+      "rationale": "S3 bucket on the left used for ingesting and storing the raw medical images."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "cloud service",
+      "rationale": "EKS cluster hosting the labeling platform and inference application."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "cloud service",
+      "rationale": "SageMaker used for training the machine learning models."
+    },
+    {
+      "service": "S3",
+      "name": "S3_Model",
+      "type": "cloud service",
+      "rationale": "S3 bucket on the right used for storing the trained models."
+    },
+    {
+      "service": "FSX",
+      "name": "FSx",
+      "type": "cloud service",
+      "rationale": "FSx providing high-performance I/O storage for SageMaker during training."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "cloud service",
+      "rationale": "IAM used for security, access control, and compliance (HDS)."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Pathologist",
+      "target_label": "S3_Ingest",
+      "arrow_direction": "directed",
+      "description": "Line from the Pathologist merging with the Hospital line, pointing to the ingest S3 bucket."
+    },
+    {
+      "source_label": "Hospital",
+      "target_label": "S3_Ingest",
+      "arrow_direction": "directed",
+      "description": "Line from the Hospital merging with the Pathologist line, pointing to the ingest S3 bucket."
+    },
+    {
+      "source_label": "Pathologist",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "Line from the Pathologist pointing directly to the EKS cluster."
+    },
+    {
+      "source_label": "S3_Ingest",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "Curved line from the ingest S3 bucket pointing to the EKS cluster."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "S3_Ingest",
+      "arrow_direction": "directed",
+      "description": "Curved line from the EKS cluster pointing back to the ingest S3 bucket."
+    },
+    {
+      "source_label": "S3_Ingest",
+      "target_label": "SageMaker",
+      "arrow_direction": "directed",
+      "description": "Line from the ingest S3 bucket pointing to SageMaker."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "S3_Model",
+      "arrow_direction": "directed",
+      "description": "Line from SageMaker pointing to the model S3 bucket."
+    },
+    {
+      "source_label": "S3_Model",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "Line from the model S3 bucket pointing to the EKS cluster."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "FSx",
+      "arrow_direction": "undirected",
+      "description": "Straight line connecting SageMaker to FSx."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "IAM",
+      "arrow_direction": "undirected",
+      "description": "Straight line connecting SageMaker to IAM."
+    }
+  ]
+}

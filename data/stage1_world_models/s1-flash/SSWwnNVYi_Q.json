@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "service": "User",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "Represented by stick figures on the left side of the diagram."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Public Gateway",
+      "type": "compute",
+      "rationale": "Drawn as an EC2 icon on the left side of the vertical dashed line."
+    },
+    {
+      "service": "DirectoryService",
+      "name": "Active Directory (AD)",
+      "type": "security",
+      "rationale": "Drawn as a green Directory Service icon labeled AD at the bottom center."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "analytics",
+      "rationale": "Drawn as an EMR icon in the center right of the diagram."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "Drawn as an S3 icon in the middle right section."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "database",
+      "rationale": "Drawn as an RDS cylinder icon at the top center of the secure area."
+    },
+    {
+      "service": "KMS",
+      "name": "KMS",
+      "type": "security",
+      "rationale": "Drawn inside a box labeled KMS at the top right."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Sandbox",
+      "type": "compute",
+      "rationale": "Drawn as an EC2 icon at the bottom right of the secure area."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "EC2 Public Gateway",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from the user stick figure to the public gateway EC2 instance."
+    },
+    {
+      "source_label": "EC2 Public Gateway",
+      "target_label": "Active Directory (AD)",
+      "arrow_direction": "down-right",
+      "description": "Curved green arrow pointing from the public EC2 instance across the boundary to AD."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "S3",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from EMR to S3."
+    },
+    {
+      "source_label": "KMS",
+      "target_label": "RDS",
+      "arrow_direction": "left",
+      "description": "Green arrow pointing left from KMS to RDS."
+    },
+    {
+      "source_label": "KMS",
+      "target_label": "S3",
+      "arrow_direction": "down",
+      "description": "Green arrow pointing down from KMS to S3."
+    },
+    {
+      "source_label": "EC2 Sandbox",
+      "target_label": "S3",
+      "arrow_direction": "up",
+      "description": "Green arrow pointing up from the bottom-right EC2 instance to S3."
+    }
+  ]
+}

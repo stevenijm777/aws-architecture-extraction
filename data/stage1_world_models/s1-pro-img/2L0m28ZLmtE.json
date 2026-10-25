@@ -1,0 +1,162 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Users",
+      "type": "actor",
+      "rationale": "Users interacting with the system via CloudFront."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "service",
+      "rationale": "Serves the frontend application to the users."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Sanofi SSO",
+      "type": "service",
+      "rationale": "External Single Sign-On provider used for authentication."
+    },
+    {
+      "service": "Cognito",
+      "name": "Cognito",
+      "type": "service",
+      "rationale": "Handles user authentication and authorization, integrating with Sanofi SSO."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "service",
+      "rationale": "Hosts the static assets for the frontend application."
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "service",
+      "rationale": "Provides the API endpoint for the frontend to interact with backend services."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "service",
+      "rationale": "Stores metadata and configuration data for the application."
+    },
+    {
+      "service": "ServiceCatalog",
+      "name": "Service Catalog",
+      "type": "service",
+      "rationale": "Manages and provisions the analytical environments."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "service",
+      "rationale": "Executes backend logic, interacting with various services like Translate and Comprehend Medical."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "R Studio",
+      "type": "service",
+      "rationale": "One of the analytical environments provisioned by Service Catalog."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "service",
+      "rationale": "Another analytical environment provisioned by Service Catalog for machine learning."
+    },
+    {
+      "service": "Translate",
+      "name": "Translate",
+      "type": "service",
+      "rationale": "Used by Lambda to translate text data."
+    },
+    {
+      "service": "Comprehend",
+      "name": "Comprehend Medical",
+      "type": "service",
+      "rationale": "Used by Lambda to extract medical information from text."
+    },
+    {
+      "service": "S3",
+      "name": "Data Lake",
+      "type": "service",
+      "rationale": "Central repository for storing all data used in the environments."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Users",
+      "target_label": "CloudFront",
+      "arrow_direction": "bidirectional",
+      "description": "Users access the application through CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "CloudFront fetches static assets from S3."
+    },
+    {
+      "source_label": "Sanofi SSO",
+      "target_label": "Cognito",
+      "arrow_direction": "bidirectional",
+      "description": "Cognito integrates with Sanofi SSO for authentication."
+    },
+    {
+      "source_label": "Cognito",
+      "target_label": "S3",
+      "arrow_direction": "bidirectional",
+      "description": "Cognito provides authentication tokens to access resources in S3."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "API Gateway",
+      "arrow_direction": "bidirectional",
+      "description": "The frontend application hosted on S3 makes API calls to API Gateway."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "DynamoDB",
+      "arrow_direction": "bidirectional",
+      "description": "API Gateway interacts with DynamoDB to store and retrieve data."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Service Catalog",
+      "arrow_direction": "bidirectional",
+      "description": "Service Catalog provisions environments based on configurations stored in S3."
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "R Studio",
+      "arrow_direction": "bidirectional",
+      "description": "Service Catalog provisions R Studio environments."
+    },
+    {
+      "source_label": "Service Catalog",
+      "target_label": "SageMaker",
+      "arrow_direction": "bidirectional",
+      "description": "Service Catalog provisions SageMaker environments."
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "API Gateway triggers Lambda functions to execute backend logic."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Translate",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda calls Translate to process text data."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "Comprehend Medical",
+      "arrow_direction": "bidirectional",
+      "description": "Lambda calls Comprehend Medical to extract medical information."
+    }
+  ]
+}

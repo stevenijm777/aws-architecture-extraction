@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "SecurityEngineers",
+      "type": "actor",
+      "rationale": "Icon representing users, labeled 'Security Engineers', located in the main AWS Account box on the left."
+    },
+    {
+      "service": "QuickSight",
+      "name": "QuickSight",
+      "type": "cloud service",
+      "rationale": "Amazon QuickSight icon, located in the main AWS Account box."
+    },
+    {
+      "service": "Athena",
+      "name": "Athena",
+      "type": "cloud service",
+      "rationale": "Amazon Athena icon, located in the main AWS Account box."
+    },
+    {
+      "service": "RDS",
+      "name": "MySQL",
+      "type": "cloud service",
+      "rationale": "Database icon labeled 'MySQL', located in the main AWS Account box."
+    },
+    {
+      "service": "Glue",
+      "name": "Glue",
+      "type": "cloud service",
+      "rationale": "AWS Glue icon, located in the main AWS Account box."
+    },
+    {
+      "service": "S3",
+      "name": "CentralS3",
+      "type": "cloud service",
+      "rationale": "S3 bucket icon, located centrally in the main AWS Account box."
+    },
+    {
+      "service": "Macie",
+      "name": "CentralMacie",
+      "type": "cloud service",
+      "rationale": "Amazon Macie icon, located in the main AWS Account box."
+    },
+    {
+      "service": "Macie",
+      "name": "TopRightMacie",
+      "type": "cloud service",
+      "rationale": "Amazon Macie icon, located in the top right AWS Account box."
+    },
+    {
+      "service": "S3",
+      "name": "TopRightS3",
+      "type": "cloud service",
+      "rationale": "S3 bucket icon, located in the top right AWS Account box."
+    },
+    {
+      "service": "Macie",
+      "name": "BottomRightMacie",
+      "type": "cloud service",
+      "rationale": "Amazon Macie icon, located in the bottom right AWS Account box."
+    },
+    {
+      "service": "S3",
+      "name": "BottomRightS3",
+      "type": "cloud service",
+      "rationale": "S3 bucket icon, located in the bottom right AWS Account box."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "QuickSight",
+      "target_label": "Athena",
+      "arrow_direction": "directed",
+      "description": "A yellow line with an arrow points from QuickSight to Athena."
+    },
+    {
+      "source_label": "Athena",
+      "target_label": "CentralS3",
+      "arrow_direction": "directed",
+      "description": "A yellow line with an arrow points from Athena to the central S3 bucket."
+    },
+    {
+      "source_label": "Athena",
+      "target_label": "MySQL",
+      "arrow_direction": "directed",
+      "description": "A yellow line with an arrow points from Athena to MySQL."
+    },
+    {
+      "source_label": "CentralMacie",
+      "target_label": "CentralS3",
+      "arrow_direction": "directed",
+      "description": "A yellow line with an arrow points from the central Macie to the central S3 bucket."
+    }
+  ]
+}

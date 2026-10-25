@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "EKS",
+      "name": "EKS (Front End / Meta Manager)",
+      "type": "AWS",
+      "rationale": "Icon at (674,237) labeled EKS, inside a small blue-outlined box with 'F.E' on the left and 'Meta Manager' on the right; hosts the front end and meta manager components."
+    },
+    {
+      "service": "OpenSearch",
+      "name": "ElasticSearch / Neo4j",
+      "type": "AWS",
+      "rationale": "Icon at (675,420) labeled 'ElasticSearch Neo4j', directly below EKS; standalone, outside the dashed blue box."
+    },
+    {
+      "service": "S3",
+      "name": "S3 Data Lake",
+      "type": "AWS",
+      "rationale": "Icon at (985,268) labeled 'S3 Data Lake' with annotation '60tb'; drawn inside the dashed blue container together with Kafka and EMR."
+    },
+    {
+      "service": "MSK",
+      "name": "Kafka",
+      "type": "AWS",
+      "rationale": "Icon at (914,467) labeled 'Kafka' with annotation '600 topics'; drawn inside the dashed blue container together with S3 and EMR."
+    },
+    {
+      "service": "EMR",
+      "name": "EMR",
+      "type": "AWS",
+      "rationale": "Icon at (1079,468) labeled 'EMR'; drawn inside the dashed blue container together with S3 and Kafka."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "AWS",
+      "rationale": "Icon at (1299,305) labeled 'RDS'; to the right of and outside the dashed blue container, above the green dashed line."
+    },
+    {
+      "service": "EC2",
+      "name": "Vertica",
+      "type": "AWS",
+      "rationale": "EC2 icon at (1295,486) labeled 'Vertica'; Vertica runs on EC2, to the right of and outside the dashed blue container."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Multiple Data Sources",
+      "type": "ThirdParty",
+      "rationale": "Database icon at (851,713) labeled 'Multiple Data Sources'; below the green dashed line, i.e. external/on-premises sources."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Applications",
+      "type": "ThirdParty",
+      "rationale": "Puzzle icon at (1077,714) labeled 'Applications'; below the green dashed line, external applications."
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "DA/DS",
+      "type": "User",
+      "rationale": "User icon at (1293,715) labeled 'DA/DS' (data analysts / data scientists); below the green dashed line, no line drawn to it."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "EKS (Front End / Meta Manager)",
+      "target_label": "ElasticSearch / Neo4j",
+      "arrow_direction": "forward",
+      "description": "Short pink arrow from the Meta Manager side of EKS pointing down to ElasticSearch/Neo4j."
+    },
+    {
+      "source_label": "Multiple Data Sources",
+      "target_label": "EKS (Front End / Meta Manager)",
+      "arrow_direction": "forward",
+      "description": "Long pink line rising from the area beside Multiple Data Sources, across the green dashed line, with the arrowhead at Meta Manager on EKS."
+    },
+    {
+      "source_label": "Multiple Data Sources",
+      "target_label": "Kafka",
+      "arrow_direction": "bidirectional",
+      "description": "Pair of pink up/down arrows crossing the green dashed line between Multiple Data Sources and Kafka."
+    },
+    {
+      "source_label": "Applications",
+      "target_label": "EMR",
+      "arrow_direction": "bidirectional",
+      "description": "Pair of pink up/down arrows crossing the green dashed line between Applications and EMR."
+    },
+    {
+      "source_label": "Kafka",
+      "target_label": "S3 Data Lake",
+      "arrow_direction": "bidirectional",
+      "description": "Two pink arrows on the left of S3: one pointing into S3 and one pointing down toward Kafka / '600 topics'."
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "EMR",
+      "arrow_direction": "bidirectional",
+      "description": "Two pink arrows on the right of S3: one going down to EMR and one returning up into S3."
+    },
+    {
+      "source_label": "S3 Data Lake",
+      "target_label": "RDS",
+      "arrow_direction": "forward",
+      "description": "Pink arrow from the right edge of the dashed blue container (at S3 height) pointing to RDS."
+    },
+    {
+      "source_label": "EMR",
+      "target_label": "Vertica",
+      "arrow_direction": "forward",
+      "description": "Pink arrow from the right edge of the dashed blue container (at EMR height) pointing to Vertica."
+    },
+    {
+      "source_label": "External (off-board, unlabeled)",
+      "target_label": "EKS (Front End / Meta Manager)",
+      "arrow_direction": "forward",
+      "description": "Pink line coming from the top-left of the board down and right, with the arrowhead at the F.E side of the EKS box; its origin is not labeled."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "entities": [
+    {
+      "service": "Firehose",
+      "name": "Firehose",
+      "type": "service",
+      "rationale": "Fire hydrant drawing representing Kinesis Data Firehose"
+    },
+    {
+      "service": "ApiGateway",
+      "name": "API Gateway",
+      "type": "service",
+      "rationale": "API Gateway icon labeled API GATEWAY"
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "storage",
+      "rationale": "S3 icon labeled S3"
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "compute",
+      "rationale": "ECS icon labeled ECS"
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "service",
+      "rationale": "SageMaker icon labeled SAGEMAKER"
+    },
+    {
+      "service": "UserCompanyAnalyst",
+      "name": "Analyst",
+      "type": "user",
+      "rationale": "User icon labeled ANALYST"
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Firehose",
+      "target_label": "API Gateway",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from Firehose to API Gateway"
+    },
+    {
+      "source_label": "API Gateway",
+      "target_label": "S3",
+      "arrow_direction": "right",
+      "description": "Green arrow pointing from API Gateway to S3"
+    },
+    {
+      "source_label": "S3",
+      "target_label": "ECS",
+      "arrow_direction": "down",
+      "description": "Curved green arrow pointing from S3 to ECS"
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "SageMaker",
+      "arrow_direction": "right",
+      "description": "Curved green arrow pointing from ECS to SageMaker"
+    }
+  ]
+}

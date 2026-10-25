@@ -1,0 +1,78 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerWeb",
+      "name": "Web Browser",
+      "type": "actor",
+      "rationale": "A hand-drawn box labeled 'Web Browser' representing the user interface for accessing the service."
+    },
+    {
+      "service": "EC2",
+      "name": "Web Server / Job Manager",
+      "type": "cloud service",
+      "rationale": "An AWS EC2 icon labeled 'WEB SERVER / JOB MANAGER' representing the main application server."
+    },
+    {
+      "service": "RDS",
+      "name": "Database",
+      "type": "cloud service",
+      "rationale": "A generic blue database icon labeled 'DATABASE' used for caching metadata."
+    },
+    {
+      "service": "EC2",
+      "name": "IMF",
+      "type": "cloud service",
+      "rationale": "An AWS EC2 icon labeled 'IMF' representing the Interoperable Master Format processing node."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "cloud service",
+      "rationale": "An AWS S3 icon labeled 'S3' representing the customer's bucket for input and output video clips."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "cloud service",
+      "rationale": "An AWS Lambda icon labeled 'LAMBDA' used for extracting metadata from S3."
+    },
+    {
+      "service": "EC2",
+      "name": "G3",
+      "type": "cloud service",
+      "rationale": "An AWS EC2 icon labeled 'G3' representing the GPU-enabled cluster for video processing tasks like Wormhole, Spacetime, and Dark Energy."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Web Browser",
+      "target_label": "Web Server / Job Manager",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "A line connecting the Web Browser to the Web Server / Job Manager, representing user interaction and metadata retrieval."
+    },
+    {
+      "source_label": "Web Server / Job Manager",
+      "target_label": "Database",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "A line connecting the Web Server / Job Manager to the Database, representing the storing and fetching of cached metadata."
+    },
+    {
+      "source_label": "Web Server / Job Manager",
+      "target_label": "Lambda",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "A vertical line connecting the Web Server / Job Manager to Lambda, representing the job manager invoking Lambda to get metadata."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Lambda",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "A line connecting S3 to Lambda, representing Lambda reading metadata from the video clips in the S3 bucket."
+    },
+    {
+      "source_label": "G3",
+      "target_label": "S3",
+      "arrow_direction": "BIDIRECTIONAL",
+      "description": "A line connecting the G3 cluster to S3, representing the asset manager copying input clips from S3 to local disk and output clips back to S3."
+    }
+  ]
+}

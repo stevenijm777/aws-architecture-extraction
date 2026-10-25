@@ -1,0 +1,84 @@
+{
+  "entities": [
+    {
+      "service": "Kinesis",
+      "name": "Kinesis (input stream)",
+      "type": "AWS",
+      "rationale": "Icon labelled 'KINESIS' at top-left (~225,68). An arrow enters it from the left from an off-board source that is not drawn. Not inside any box or container."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (first, top)",
+      "type": "AWS",
+      "rationale": "Icon labelled 'LAMBDA' at top-centre (AWS_Icon_5, 309,68). Receives arrows from the top Kinesis and the top RDS, and points down to SQS. Not inside any container."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS (top, source/lookup)",
+      "type": "AWS",
+      "rationale": "Icon labelled 'RDS' at top-right (AWS_Icon_4, 393,68). An arrow points from it to the top Lambda; a curved arrow also enters it from above-left with no drawn source. Not inside any container."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS queue",
+      "type": "AWS",
+      "rationale": "Icon labelled 'SQS' in the centre (AWS_Icon_3, 310,139), between the two Lambdas. Not inside any container."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda (second, bottom)",
+      "type": "AWS",
+      "rationale": "Icon labelled 'LAMBDA' at lower-centre (AWS_Icon_2, 310,209). Fed by SQS and fans out to the bottom RDS and bottom Kinesis. Not inside any container."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS (bottom, destination)",
+      "type": "AWS",
+      "rationale": "Icon labelled 'RDS' at bottom-left (AWS_Icon_1, 249,262). Target of an arrow from the bottom Lambda. Not inside any container."
+    },
+    {
+      "service": "Kinesis",
+      "name": "Kinesis (output stream)",
+      "type": "AWS",
+      "rationale": "Icon labelled 'KINESIS' at bottom-right (~370,262). Target of an arrow from the bottom Lambda. Not inside any container."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Kinesis (input stream)",
+      "target_label": "Lambda (first, top)",
+      "arrow_direction": "source_to_target",
+      "description": "Green horizontal arrow from the top Kinesis to the top Lambda."
+    },
+    {
+      "source_label": "RDS (top, source/lookup)",
+      "target_label": "Lambda (first, top)",
+      "arrow_direction": "source_to_target",
+      "description": "Green horizontal arrow pointing left from the top RDS to the top Lambda."
+    },
+    {
+      "source_label": "Lambda (first, top)",
+      "target_label": "SQS queue",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrow pointing down from the top Lambda to SQS."
+    },
+    {
+      "source_label": "SQS queue",
+      "target_label": "Lambda (second, bottom)",
+      "arrow_direction": "source_to_target",
+      "description": "Green arrows fanning down from SQS to the bottom Lambda."
+    },
+    {
+      "source_label": "Lambda (second, bottom)",
+      "target_label": "RDS (bottom, destination)",
+      "arrow_direction": "source_to_target",
+      "description": "Green diagonal arrow down-left from the bottom Lambda to the bottom RDS."
+    },
+    {
+      "source_label": "Lambda (second, bottom)",
+      "target_label": "Kinesis (output stream)",
+      "arrow_direction": "source_to_target",
+      "description": "Green diagonal arrow down-right from the bottom Lambda to the bottom Kinesis."
+    }
+  ]
+}

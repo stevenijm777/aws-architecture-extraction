@@ -1,0 +1,108 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDomainExpert",
+      "name": "Doctor",
+      "type": "actor",
+      "rationale": "Icon representing a doctor or medical expert."
+    },
+    {
+      "service": "UserConsumerHospital",
+      "name": "Hospital",
+      "type": "actor",
+      "rationale": "Icon representing a hospital building."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "service",
+      "rationale": "AWS EKS icon labeled 'EKS'."
+    },
+    {
+      "service": "S3",
+      "name": "S3_Left",
+      "type": "service",
+      "rationale": "AWS S3 icon labeled 'S3' on the left."
+    },
+    {
+      "service": "SageMaker",
+      "name": "SageMaker",
+      "type": "service",
+      "rationale": "AWS SageMaker icon labeled 'SAGEMAKER'."
+    },
+    {
+      "service": "S3",
+      "name": "S3_Right",
+      "type": "service",
+      "rationale": "AWS S3 icon labeled 'S3' on the right."
+    },
+    {
+      "service": "FSX",
+      "name": "FSX",
+      "type": "service",
+      "rationale": "AWS FSx icon labeled 'FSx'."
+    },
+    {
+      "service": "IAM",
+      "name": "IAM",
+      "type": "service",
+      "rationale": "AWS IAM icon labeled 'IAM'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Doctor",
+      "target_label": "S3_Left",
+      "arrow_direction": "directed",
+      "description": "Arrow from Doctor to S3_Left."
+    },
+    {
+      "source_label": "Hospital",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "Arrow from Hospital to EKS."
+    },
+    {
+      "source_label": "S3_Left",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "Arrow from S3_Left to EKS."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "S3_Left",
+      "arrow_direction": "directed",
+      "description": "Arrow from EKS to S3_Left."
+    },
+    {
+      "source_label": "EKS",
+      "target_label": "SageMaker",
+      "arrow_direction": "directed",
+      "description": "Arrow from EKS to SageMaker."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "S3_Right",
+      "arrow_direction": "directed",
+      "description": "Arrow from SageMaker to S3_Right."
+    },
+    {
+      "source_label": "S3_Right",
+      "target_label": "EKS",
+      "arrow_direction": "directed",
+      "description": "Arrow from S3_Right to EKS."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "FSX",
+      "arrow_direction": "none",
+      "description": "Line connecting SageMaker and FSX."
+    },
+    {
+      "source_label": "SageMaker",
+      "target_label": "IAM",
+      "arrow_direction": "none",
+      "description": "Line connecting SageMaker and IAM."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerSatellite",
+      "name": "Satellite (NASA imagery)",
+      "type": "User",
+      "rationale": "Hand-drawn satellite icon at top-left; external source of imagery tiles (NASA satellites) feeding the EC2 Spot processing cluster. Not inside any container."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2 Spot",
+      "type": "AWS",
+      "rationale": "Orange icon labeled 'EC2 SPOT' on the left; cluster of spot instances that post-processes incoming satellite tiles and writes outputs to S3 and RDS. Standalone, no container box."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "AWS",
+      "rationale": "Green bucket icon labeled 'S3' with annotations '10yr, ~5 PB, 100GB/day' above it; stores bulk imagery data, read via HTTP range requests by Fargate and Lambda. Standalone."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS",
+      "type": "AWS",
+      "rationale": "Blue icon labeled 'RDS' below S3; stores metadata mapping tiles to source imagery, queried by Fargate and Lambda. Standalone."
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ElastiCache (Redis)",
+      "type": "AWS",
+      "rationale": "Blue icon labeled 'ELASTICACHE' at top-right; Redis central cache for already-generated tiles, read/written by Fargate. Standalone."
+    },
+    {
+      "service": "Fargate",
+      "name": "AWS Fargate",
+      "type": "AWS",
+      "rationale": "Orange icon labeled 'AWS FARGATE' in the center-right; cluster serving web map tiles to users, looks up RDS, reads S3, caches in ElastiCache. Standalone."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "AWS",
+      "rationale": "Orange icon labeled 'LAMBDA' at bottom-right; series of Lambda functions computing time series over a farmer's field area of interest, looking up RDS and reading S3. Standalone."
+    },
+    {
+      "service": "UserConsumerFarmer",
+      "name": "Users (Farmers)",
+      "type": "User",
+      "rationale": "White users icon to the right of Fargate; farmers/app users who load map tiles from Fargate. The hand-drawn field grid and time-series curve below it represent the farmer-supplied area of interest passed to Lambda. Standalone."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Satellite (NASA imagery)",
+      "target_label": "EC2 Spot",
+      "arrow_direction": "unidirectional (Satellite -> EC2 Spot)",
+      "description": "Pink curved arrow from the satellite down to EC2 Spot: imagery tiles arrive daily for post-processing."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "S3",
+      "arrow_direction": "unidirectional (EC2 Spot -> S3)",
+      "description": "Pink arrow from EC2 Spot up to S3: processed bulk imagery data is stored in S3."
+    },
+    {
+      "source_label": "EC2 Spot",
+      "target_label": "RDS",
+      "arrow_direction": "unidirectional (EC2 Spot -> RDS)",
+      "description": "Pink arrow from EC2 Spot down to RDS: imagery metadata is stored in RDS."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "AWS Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Pink double-headed arrow between S3 and Fargate: Fargate pulls partial objects from S3 using HTTP range requests."
+    },
+    {
+      "source_label": "RDS",
+      "target_label": "AWS Fargate",
+      "arrow_direction": "bidirectional",
+      "description": "Pink double-headed arrow between RDS and Fargate: Fargate looks up which source imagery corresponds to a tile."
+    },
+    {
+      "source_label": "AWS Fargate",
+      "target_label": "ElastiCache (Redis)",
+      "arrow_direction": "bidirectional",
+      "description": "Pink curved double-headed arrow between Fargate and ElastiCache: generated tiles are read from and written to the Redis cache."
+    },
+    {
+      "source_label": "AWS Fargate",
+      "target_label": "Users (Farmers)",
+      "arrow_direction": "bidirectional",
+      "description": "Pink double-headed arrow between Fargate and the users icon: users request map tiles and Fargate serves them back."
+    },
+    {
+      "source_label": "S3",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "Thin curved line from S3 down to Lambda: Lambda functions read imagery from S3."
+    },
+    {
+      "source_label": "RDS",
+      "target_label": "Lambda",
+      "arrow_direction": "bidirectional",
+      "description": "Pink double-headed arrow between RDS and Lambda: Lambda looks up imagery metadata in RDS."
+    },
+    {
+      "source_label": "Users (Farmers)",
+      "target_label": "Lambda",
+      "arrow_direction": "unidirectional (Users -> Lambda)",
+      "description": "Pink arrow from the hand-drawn field grid / area-of-interest sketch (farmer-supplied) to Lambda: the field boundary is passed to the Lambda functions to compute the time series."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "UserCompanyDeveloper",
+      "name": "Service Teams",
+      "type": "actor",
+      "rationale": "Icon on top left labeled SERVICE TEAMS representing internal developer teams."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "compute",
+      "rationale": "AWS ECS icon labeled ECS."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "compute",
+      "rationale": "AWS Lambda icon labeled LAMBDA x25."
+    },
+    {
+      "service": "RDS",
+      "name": "RDS PostgreSQL",
+      "type": "database",
+      "rationale": "AWS RDS icon labeled RDS POSTGRESQL."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "database",
+      "rationale": "AWS DynamoDB icon labeled DYNAMODB."
+    },
+    {
+      "service": "SNS",
+      "name": "SNS",
+      "type": "notification",
+      "rationale": "AWS SNS icon labeled SNS."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "NON-PROD",
+      "type": "container",
+      "rationale": "Dashed box labeled NON-PROD representing non-production environment."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "PROD",
+      "type": "container",
+      "rationale": "Dashed box labeled PROD representing production environment."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "ECS",
+      "target_label": "Lambda",
+      "arrow_direction": "right",
+      "description": "ECS triggers or sends requests to Lambda."
+    },
+    {
+      "source_label": "NON-PROD",
+      "target_label": "ECS",
+      "arrow_direction": "up",
+      "description": "Curved arrow from NON-PROD box pointing to ECS."
+    },
+    {
+      "source_label": "NON-PROD",
+      "target_label": "PROD",
+      "arrow_direction": "right",
+      "description": "Curved arrow from NON-PROD pointing towards PROD box."
+    }
+  ]
+}

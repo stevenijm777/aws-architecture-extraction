@@ -1,0 +1,138 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerMobile",
+      "name": "iOS",
+      "type": "actor",
+      "rationale": "Mobile phone icon labeled 'iOS' representing the client application."
+    },
+    {
+      "service": "UserConsumerMobile",
+      "name": "Android",
+      "type": "actor",
+      "rationale": "Mobile phone icon labeled 'Android' representing the client application."
+    },
+    {
+      "service": "EKS",
+      "name": "EKS",
+      "type": "group",
+      "rationale": "Dashed box labeled 'EKS' acting as a container for the gateway and microservices."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "GW",
+      "type": "component",
+      "rationale": "Box labeled 'GW' representing a gateway service, visually contained within the EKS dashed box."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Media",
+      "type": "component",
+      "rationale": "Hexagon icon labeled 'MEDIA' representing a microservice, visually contained within the EKS dashed box."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "MCS",
+      "type": "component",
+      "rationale": "Hexagon icon labeled 'MCS' representing a microservice, visually contained within the EKS dashed box."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Friend Graph",
+      "type": "component",
+      "rationale": "Hexagon icon labeled 'FRIEND GRAPH' representing a microservice, visually contained within the EKS dashed box."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Snap DB",
+      "type": "component",
+      "rationale": "Hexagon icon labeled 'SNAP DB' representing a microservice, visually contained within the EKS dashed box."
+    },
+    {
+      "service": "CloudFront",
+      "name": "CloudFront",
+      "type": "component",
+      "rationale": "Standard AWS CloudFront icon labeled 'CLOUDFRONT'."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "component",
+      "rationale": "Standard Amazon S3 bucket icon labeled 'S3'."
+    },
+    {
+      "service": "ElastiCache",
+      "name": "ElastiCache",
+      "type": "component",
+      "rationale": "Standard Amazon ElastiCache icon labeled 'ELASTICACHE'."
+    },
+    {
+      "service": "DynamoDB",
+      "name": "DynamoDB",
+      "type": "component",
+      "rationale": "Standard Amazon DynamoDB icon labeled 'DYNAMODB'."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "iOS",
+      "target_label": "GW",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from iOS to GW."
+    },
+    {
+      "source_label": "GW",
+      "target_label": "Media",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from GW to Media."
+    },
+    {
+      "source_label": "GW",
+      "target_label": "MCS",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from GW to MCS."
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "Android",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from MCS to Android."
+    },
+    {
+      "source_label": "Media",
+      "target_label": "CloudFront",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from Media to CloudFront."
+    },
+    {
+      "source_label": "CloudFront",
+      "target_label": "S3",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from CloudFront to S3."
+    },
+    {
+      "source_label": "Media",
+      "target_label": "Friend Graph",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from Media to Friend Graph."
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "Snap DB",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from MCS to Snap DB."
+    },
+    {
+      "source_label": "MCS",
+      "target_label": "ElastiCache",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from MCS to ElastiCache."
+    },
+    {
+      "source_label": "Snap DB",
+      "target_label": "DynamoDB",
+      "arrow_direction": "directed",
+      "description": "Solid line with an arrow pointing from Snap DB to DynamoDB."
+    }
+  ]
+}

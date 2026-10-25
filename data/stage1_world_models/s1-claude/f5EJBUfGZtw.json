@@ -1,0 +1,120 @@
+{
+  "entities": [
+    {
+      "service": "ThirdParty",
+      "name": "Expedia Group",
+      "type": "ThirdParty",
+      "rationale": "Expedia logo drawn top-left; source applications (booking, partner data, Kafka producer), some on-prem. Not inside any box."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (Data Lake / Ingestion)",
+      "type": "S3",
+      "rationale": "AWS_Icon_6 at (817,266), labelled S3. Ingestion layer for heterogeneous data (Parquet, CSV, JSON). Top batch section, above the orange dividing line."
+    },
+    {
+      "service": "EC2",
+      "name": "EC2",
+      "type": "EC2",
+      "rationale": "AWS_Icon_8 at (989,161), labelled EC2. Custom transformation (Parquet bookmark handling) in the top batch section."
+    },
+    {
+      "service": "Glue",
+      "name": "Glue",
+      "type": "Glue",
+      "rationale": "AWS_Icon_5 at (985,339), labelled GLUE. Serverless ETL in the top batch section."
+    },
+    {
+      "service": "S3",
+      "name": "S3 (CSV)",
+      "type": "S3",
+      "rationale": "AWS_Icon_7 at (1157,256), labelled S3 (CSV). Unified CSV output bucket for Salesforce Einstein Analytics, top batch section."
+    },
+    {
+      "service": "ECS",
+      "name": "ECS",
+      "type": "ECS",
+      "rationale": "AWS_Icon_1 at (737,542), labelled ECS. Runs Kafka consumer; bottom real-time section below the orange dividing line."
+    },
+    {
+      "service": "Aurora",
+      "name": "Aurora",
+      "type": "Aurora",
+      "rationale": "AWS_Icon_2 at (923,542), labelled AURORA. MySQL engine for aggregating/sorting events; bottom real-time section."
+    },
+    {
+      "service": "Lambda",
+      "name": "Lambda",
+      "type": "Lambda",
+      "rationale": "AWS_Icon_3 at (1086,538), labelled LAMBDA. Processes data and queues messages; bottom real-time section."
+    },
+    {
+      "service": "SQS",
+      "name": "SQS",
+      "type": "SQS",
+      "rationale": "AWS_Icon_4 at (1259,537), labelled SQS. Queues messages before being pushed to Salesforce; bottom real-time section."
+    },
+    {
+      "service": "ThirdParty",
+      "name": "Salesforce",
+      "type": "ThirdParty",
+      "rationale": "Cloud shape drawn top-right labelled salesforce; external SaaS target (Einstein Analytics). Not inside any box."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Expedia Group",
+      "target_label": "S3 (Data Lake / Ingestion)",
+      "arrow_direction": "Expedia Group -> S3 (Data Lake / Ingestion)",
+      "description": "Orange arrow from the Expedia Group logo to the first S3 bucket; daily batch data ingestion."
+    },
+    {
+      "source_label": "S3 (Data Lake / Ingestion)",
+      "target_label": "EC2",
+      "arrow_direction": "S3 (Data Lake / Ingestion) -> EC2",
+      "description": "Orange arrow going up-right from S3 to EC2 for custom transformation."
+    },
+    {
+      "source_label": "S3 (Data Lake / Ingestion)",
+      "target_label": "Glue",
+      "arrow_direction": "S3 (Data Lake / Ingestion) -> Glue",
+      "description": "Orange arrow going down-right from S3 to Glue for ETL."
+    },
+    {
+      "source_label": "EC2",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "EC2 -> S3 (CSV)",
+      "description": "Orange arrow going down-right from EC2 to the S3 (CSV) bucket."
+    },
+    {
+      "source_label": "Glue",
+      "target_label": "S3 (CSV)",
+      "arrow_direction": "Glue -> S3 (CSV)",
+      "description": "Orange arrow going up-right from Glue to the S3 (CSV) bucket."
+    },
+    {
+      "source_label": "ECS",
+      "target_label": "Aurora",
+      "arrow_direction": "ECS -> Aurora",
+      "description": "Orange arrow from ECS (Kafka consumer) to Aurora."
+    },
+    {
+      "source_label": "Aurora",
+      "target_label": "Lambda",
+      "arrow_direction": "Aurora -> Lambda",
+      "description": "Orange arrow from Aurora to Lambda."
+    },
+    {
+      "source_label": "Lambda",
+      "target_label": "SQS",
+      "arrow_direction": "Lambda -> SQS",
+      "description": "Orange arrow from Lambda to SQS."
+    },
+    {
+      "source_label": "SQS",
+      "target_label": "Salesforce",
+      "arrow_direction": "SQS -> Salesforce",
+      "description": "Curved orange arrow from SQS up to the Salesforce cloud."
+    }
+  ]
+}

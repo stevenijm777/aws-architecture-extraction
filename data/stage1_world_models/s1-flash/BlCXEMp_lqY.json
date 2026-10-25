@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "service": "UserConsumerTV",
+      "name": "Smart TV",
+      "type": "User",
+      "rationale": "Drawn TV icon sending logs, performance, and user telemetry data to the ingest pipeline."
+    },
+    {
+      "service": "Kinesis",
+      "name": "Kinesis",
+      "type": "Service",
+      "rationale": "AWS Kinesis icon labeled KINESIS, acting as the main ingest front door."
+    },
+    {
+      "service": "Firehose",
+      "name": "Kinesis Firehose",
+      "type": "Service",
+      "rationale": "AWS Kinesis Firehose icon labeled KINESIS FIREHOSE."
+    },
+    {
+      "service": "S3",
+      "name": "S3",
+      "type": "Storage",
+      "rationale": "AWS S3 icon labeled S3 used as long-term data store."
+    },
+    {
+      "service": "Redshift",
+      "name": "Redshift",
+      "type": "Database",
+      "rationale": "AWS Redshift icon labeled REDSHIFT used as data warehouse."
+    },
+    {
+      "service": "QuickSight",
+      "name": "QuickSight",
+      "type": "Analytics",
+      "rationale": "Amazon QuickSight icon labeled QUICKSIGHT used for visualization."
+    }
+  ],
+  "visual_connections": [
+    {
+      "source_label": "Smart TV",
+      "target_label": "Kinesis",
+      "arrow_direction": "RIGHT",
+      "description": "Orange arrow pointing from Smart TV to Kinesis."
+    },
+    {
+      "source_label": "Kinesis",
+      "target_label": "Kinesis Firehose",
+      "arrow_direction": "UP_RIGHT",
+      "description": "Orange arrow pointing up-right from Kinesis to Kinesis Firehose."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "S3",
+      "arrow_direction": "DOWN",
+      "description": "Orange arrow pointing down from Kinesis Firehose to S3."
+    },
+    {
+      "source_label": "Kinesis Firehose",
+      "target_label": "Redshift",
+      "arrow_direction": "RIGHT",
+      "description": "Orange arrow pointing right from Kinesis Firehose to Redshift."
+    },
+    {
+      "source_label": "Redshift",
+      "target_label": "QuickSight",
+      "arrow_direction": "DOWN",
+      "description": "Orange arrow pointing down from Redshift to QuickSight."
+    }
+  ]
+}
